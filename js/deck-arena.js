@@ -870,12 +870,14 @@ document.addEventListener('DOMContentLoaded', () => {
           `;
         }
 
-        // Draggable Zone Marker
+        // Draggable Zone Marker (Mouse and Touch)
         let startMouseX = 0, startMouseY = 0, startZoneX = 0, startZoneY = 0;
-        zoneEl.addEventListener('mousedown', (e) => {
+        zoneEl.addEventListener('pointerdown', (e) => {
           if (e.target.closest('.zone-header-btn')) return;
+          if (e.button !== undefined && e.button !== 0) return;
           e.stopPropagation();
-          e.preventDefault();
+          const pointerId = e.pointerId;
+          try { zoneEl.setPointerCapture(pointerId); } catch (_) {}
           startMouseX = e.clientX;
           startMouseY = e.clientY;
           startZoneX = zone.x;
@@ -892,7 +894,9 @@ document.addEventListener('DOMContentLoaded', () => {
             offsetY: dc.position.y - zone.y
           }));
 
-          function onZoneMouseMove(moveEv) {
+          function onZonePointerMove(moveEv) {
+            if (moveEv.pointerId !== pointerId) return;
+            if (moveEv.cancelable) moveEv.preventDefault();
             const dx = (moveEv.clientX - startMouseX) / state.arena.zoom;
             const dy = (moveEv.clientY - startMouseY) / state.arena.zoom;
             zone.x = Math.max(10, Math.round(startZoneX + dx));
@@ -910,14 +914,18 @@ document.addEventListener('DOMContentLoaded', () => {
             });
           }
 
-          function onZoneMouseUp() {
-            window.removeEventListener('mousemove', onZoneMouseMove);
-            window.removeEventListener('mouseup', onZoneMouseUp);
+          function onZonePointerUp(upEv) {
+            if (upEv.pointerId !== pointerId) return;
+            window.removeEventListener('pointermove', onZonePointerMove);
+            window.removeEventListener('pointerup', onZonePointerUp);
+            window.removeEventListener('pointercancel', onZonePointerUp);
+            try { zoneEl.releasePointerCapture(pointerId); } catch (_) {}
             renderArenaBoard();
           }
 
-          window.addEventListener('mousemove', onZoneMouseMove);
-          window.addEventListener('mouseup', onZoneMouseUp);
+          window.addEventListener('pointermove', onZonePointerMove, { passive: false });
+          window.addEventListener('pointerup', onZonePointerUp);
+          window.addEventListener('pointercancel', onZonePointerUp);
         });
 
         arenaCanvasMat.appendChild(zoneEl);
@@ -1110,7 +1118,18 @@ document.addEventListener('DOMContentLoaded', () => {
         if (window.openCardInspector) window.openCardInspector(card);
       });
 
+      // Freeform Dragging (Supports mouse, touch and pen)
+      let cardStartX = 0, cardStartY = 0;
+      let mouseStartX = 0, mouseStartY = 0;
+      let hasMoved = false;
+      let lastTapTime = 0;
+
       cardEl.addEventListener('click', (e) => {
+        if (hasMoved) {
+          e.stopPropagation();
+          e.preventDefault();
+          return;
+        }
         if (e.target.closest('.card-action-btn')) return;
         setActiveTopCard(cardEl);
       });
@@ -1120,16 +1139,15 @@ document.addEventListener('DOMContentLoaded', () => {
         if (window.openCardInspector) window.openCardInspector(card);
       });
 
-      // Freeform Dragging
-      let cardStartX = 0, cardStartY = 0;
-      let mouseStartX = 0, mouseStartY = 0;
-      let hasMoved = false;
-
-      cardEl.addEventListener('mousedown', (e) => {
+      cardEl.addEventListener('pointerdown', (e) => {
         if (e.target.closest('.card-action-btn')) return;
-        if (e.button !== 0) return;
+        if (e.button !== undefined && e.button !== 0) return;
         e.stopPropagation();
-        e.preventDefault();
+
+        const pointerId = e.pointerId;
+        try {
+          cardEl.setPointerCapture(pointerId);
+        } catch (_) {}
 
         mouseStartX = e.clientX;
         mouseStartY = e.clientY;
@@ -1142,15 +1160,20 @@ document.addEventListener('DOMContentLoaded', () => {
           return z.id === dc.pileId;
         }) : null;
 
-        cardEl.classList.add('dragging');
-
-        function onCardMouseMove(moveEv) {
+        function onCardPointerMove(moveEv) {
+          if (moveEv.pointerId !== pointerId) return;
           const dx = (moveEv.clientX - mouseStartX) / state.arena.zoom;
           const dy = (moveEv.clientY - mouseStartY) / state.arena.zoom;
 
           if (Math.abs(dx) > 3 || Math.abs(dy) > 3) {
-            hasMoved = true;
+            if (!hasMoved) {
+              hasMoved = true;
+              cardEl.classList.add('dragging');
+            }
           }
+          if (!hasMoved) return;
+
+          if (moveEv.cancelable) moveEv.preventDefault();
 
           const curX = Math.max(10, Math.round(cardStartX + dx));
           const curY = Math.max(10, Math.round(cardStartY + dy));
@@ -1225,9 +1248,14 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         }
 
-        function onCardMouseUp() {
-          window.removeEventListener('mousemove', onCardMouseMove);
-          window.removeEventListener('mouseup', onCardMouseUp);
+        function onCardPointerUp(upEv) {
+          if (upEv.pointerId !== pointerId) return;
+          window.removeEventListener('pointermove', onCardPointerMove);
+          window.removeEventListener('pointerup', onCardPointerUp);
+          window.removeEventListener('pointercancel', onCardPointerUp);
+          try {
+            cardEl.releasePointerCapture(pointerId);
+          } catch (_) {}
 
           cardEl.classList.remove('dragging');
           document.querySelectorAll('.arena-group-boundary').forEach(bEl => {
@@ -1240,7 +1268,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
           if (!hasMoved) {
             setActiveTopCard(cardEl);
+            const now = Date.now();
+            if (now - lastTapTime < 320) {
+              if (window.openCardInspector) window.openCardInspector(card);
+              lastTapTime = 0;
+            } else {
+              lastTapTime = now;
+            }
           } else {
+            setTimeout(() => { hasMoved = false; }, 80);
             const oldZoneId = sourceZone ? sourceZone.id : null;
 
             // Merge if dropped onto copy of same card
@@ -1344,8 +1380,9 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         }
 
-        window.addEventListener('mousemove', onCardMouseMove);
-        window.addEventListener('mouseup', onCardMouseUp);
+        window.addEventListener('pointermove', onCardPointerMove, { passive: false });
+        window.addEventListener('pointerup', onCardPointerUp);
+        window.addEventListener('pointercancel', onCardPointerUp);
       });
 
       arenaCanvasMat.appendChild(cardEl);
@@ -1386,6 +1423,7 @@ document.addEventListener('DOMContentLoaded', () => {
     updateArenaTransform();
   }, { passive: false });
 
+  // Desktop Mouse Panning
   let isPanningCanvas = false;
   let panStartX = 0;
   let panStartY = 0;
@@ -1412,6 +1450,78 @@ document.addEventListener('DOMContentLoaded', () => {
       isPanningCanvas = false;
       arenaCanvasMat?.classList.remove('panning');
     }
+  });
+
+  // Mobile Touch Panning & Pinch-to-Zoom
+  let isTouchPanning = false;
+  let isPinching = false;
+  let touchPanStartX = 0;
+  let touchPanStartY = 0;
+  let initialPinchDist = 0;
+  let initialPinchZoom = 1.0;
+
+  deckArenaView?.addEventListener('touchstart', (e) => {
+    const isCanvasBg = e.target === deckArenaView ||
+                       e.target === arenaCanvasMat ||
+                       e.target.classList.contains('arena-group-boundary') ||
+                       e.target.classList.contains('arena-zone-header-add');
+    if (!isCanvasBg) return;
+
+    if (e.touches.length === 1) {
+      setActiveTopCard(null);
+      isTouchPanning = true;
+      isPinching = false;
+      touchPanStartX = e.touches[0].clientX - state.arena.panX;
+      touchPanStartY = e.touches[0].clientY - state.arena.panY;
+      arenaCanvasMat?.classList.add('panning');
+    } else if (e.touches.length === 2) {
+      isTouchPanning = false;
+      isPinching = true;
+      initialPinchDist = Math.hypot(
+        e.touches[0].clientX - e.touches[1].clientX,
+        e.touches[0].clientY - e.touches[1].clientY
+      );
+      initialPinchZoom = state.arena.zoom;
+    }
+  }, { passive: false });
+
+  window.addEventListener('touchmove', (e) => {
+    if (isPinching && e.touches.length === 2) {
+      if (e.cancelable) e.preventDefault();
+      const currentDist = Math.hypot(
+        e.touches[0].clientX - e.touches[1].clientX,
+        e.touches[0].clientY - e.touches[1].clientY
+      );
+      if (initialPinchDist > 0) {
+        const factor = currentDist / initialPinchDist;
+        state.arena.zoom = Math.min(2.0, Math.max(0.4, Number((initialPinchZoom * factor).toFixed(2))));
+        updateArenaTransform();
+      }
+    } else if (isTouchPanning && e.touches.length === 1) {
+      if (e.cancelable) e.preventDefault();
+      state.arena.panX = e.touches[0].clientX - touchPanStartX;
+      state.arena.panY = e.touches[0].clientY - touchPanStartY;
+      updateArenaTransform();
+    }
+  }, { passive: false });
+
+  window.addEventListener('touchend', (e) => {
+    if (e.touches.length === 0) {
+      isTouchPanning = false;
+      isPinching = false;
+      arenaCanvasMat?.classList.remove('panning');
+    } else if (e.touches.length === 1 && isPinching) {
+      isPinching = false;
+      isTouchPanning = true;
+      touchPanStartX = e.touches[0].clientX - state.arena.panX;
+      touchPanStartY = e.touches[0].clientY - state.arena.panY;
+    }
+  });
+
+  window.addEventListener('touchcancel', () => {
+    isTouchPanning = false;
+    isPinching = false;
+    arenaCanvasMat?.classList.remove('panning');
   });
 
   document.getElementById('btn-arena-auto-organize')?.addEventListener('click', () => {

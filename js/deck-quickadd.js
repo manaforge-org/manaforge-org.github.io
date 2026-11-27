@@ -120,6 +120,105 @@ document.addEventListener('DOMContentLoaded', () => {
         tile.classList.remove('dragging-from-drawer');
       });
 
+      // Touch-based drag & drop for mobile devices
+      let touchStartX = 0, touchStartY = 0;
+      let isTouchDragging = false;
+      let touchDragGhost = null;
+
+      tile.addEventListener('touchstart', (e) => {
+        if (e.target.closest('.quick-add-btn')) return;
+        if (e.touches.length !== 1) return;
+        const touch = e.touches[0];
+        touchStartX = touch.clientX;
+        touchStartY = touch.clientY;
+        isTouchDragging = false;
+      }, { passive: true });
+
+      tile.addEventListener('touchmove', (e) => {
+        if (e.touches.length !== 1) return;
+        const touch = e.touches[0];
+        const dx = touch.clientX - touchStartX;
+        const dy = touch.clientY - touchStartY;
+
+        if (!isTouchDragging && (Math.abs(dx) > 15 || Math.abs(dy) > 15)) {
+          if (Math.abs(dy) > Math.abs(dx) && dx > -12) {
+            return;
+          }
+          isTouchDragging = true;
+          tile.classList.add('dragging-from-drawer');
+
+          touchDragGhost = document.createElement('div');
+          touchDragGhost.className = 'quick-add-touch-ghost';
+          touchDragGhost.innerHTML = `
+            <img src="${initialSrc}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 6px;">
+            <div style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.85); font-size: 10px; color: #fff; padding: 2px 4px; border-radius: 0 0 6px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${card.name}</div>
+          `;
+          touchDragGhost.style.left = `${touch.clientX - 40}px`;
+          touchDragGhost.style.top = `${touch.clientY - 56}px`;
+          document.body.appendChild(touchDragGhost);
+          if (window.triggerHaptic) window.triggerHaptic('light');
+        }
+
+        if (isTouchDragging && touchDragGhost) {
+          if (e.cancelable) e.preventDefault();
+          touchDragGhost.style.left = `${touch.clientX - 40}px`;
+          touchDragGhost.style.top = `${touch.clientY - 56}px`;
+
+          const targetUnder = document.elementFromPoint(touch.clientX, touch.clientY);
+          if (targetUnder && (targetUnder.closest('#deck-arena-view') || targetUnder.closest('#deck-list-view'))) {
+            touchDragGhost.style.borderColor = '#4caf50';
+          } else {
+            touchDragGhost.style.borderColor = 'var(--md-sys-color-primary, #6750a4)';
+          }
+        }
+      }, { passive: false });
+
+      tile.addEventListener('touchend', (e) => {
+        if (!isTouchDragging) return;
+        isTouchDragging = false;
+        tile.classList.remove('dragging-from-drawer');
+
+        if (touchDragGhost) {
+          touchDragGhost.remove();
+          touchDragGhost = null;
+        }
+
+        const touch = e.changedTouches[0];
+        if (!touch) return;
+
+        const targetUnder = document.elementFromPoint(touch.clientX, touch.clientY);
+        if (!targetUnder) return;
+
+        if (targetUnder.closest('#deck-arena-view')) {
+          const rect = arenaCanvasMat.getBoundingClientRect();
+          const dropX = Math.max(20, Math.round((touch.clientX - rect.left) / state.arena.zoom));
+          const dropY = Math.max(20, Math.round((touch.clientY - rect.top) / state.arena.zoom));
+
+          if (window.addCardToActiveDeck) {
+            window.addCardToActiveDeck(card.id, null, { x: dropX, y: dropY });
+          }
+          if (window.triggerHaptic) window.triggerHaptic('medium');
+          showToast(`Placed ${card.name} on board`);
+        } else if (targetUnder.closest('#deck-list-view')) {
+          if (window.addCardToActiveDeck) {
+            window.addCardToActiveDeck(card.id);
+          }
+          if (window.triggerHaptic) window.triggerHaptic('medium');
+          showToast(`Added ${card.name} to deck`);
+        }
+      });
+
+      tile.addEventListener('touchcancel', () => {
+        if (isTouchDragging) {
+          isTouchDragging = false;
+          tile.classList.remove('dragging-from-drawer');
+          if (touchDragGhost) {
+            touchDragGhost.remove();
+            touchDragGhost = null;
+          }
+        }
+      });
+
       quickAddCardsList.appendChild(tile);
     });
   }

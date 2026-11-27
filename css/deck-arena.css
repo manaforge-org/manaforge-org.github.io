@@ -9,6 +9,8 @@
   overflow: hidden;
   background: #0f0c18;
   user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
 }
 
 .deck-arena-view-container.active {
@@ -28,6 +30,7 @@
   background-size: 100% 100%, 40px 40px, 40px 40px;
   transform-origin: 0 0;
   cursor: grab;
+  touch-action: none;
 }
 
 .flutter-interactive-viewer-mat.panning {
@@ -41,6 +44,10 @@
   aspect-ratio: 5 / 7;
   border-radius: 9px;
   cursor: grab;
+  touch-action: none;
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
   transition: transform 0.16s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.12s ease, left 0.18s cubic-bezier(0.2, 0, 0, 1), top 0.18s cubic-bezier(0.2, 0, 0, 1);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
   background: #0b0914;
@@ -363,9 +370,11 @@
   color: var(--md-sys-color-on-surface);
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
   cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
   z-index: 5;
   transition: border-color 0.15s ease;
-  user-select: none;
 }
 
 .arena-zone-header:hover {
