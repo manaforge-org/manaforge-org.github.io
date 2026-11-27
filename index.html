@@ -10,10 +10,10 @@
   <!-- Mana Font by Andrew Gioia -->
   <link rel="stylesheet" href="mana-font/css/mana.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mana-font@latest/css/mana.min.css">
-  <link rel="stylesheet" href="style.css?v=40">
+  <link rel="stylesheet" href="style.css?v=41">
   <link rel="icon" type="image/svg+xml" href="logo.svg">
 </head>
-<body>
+<body data-deployed="true" class="standalone-mode">
 
   <!-- Top Host Bar & Flutter Device Frame Switcher -->
   <div class="flutter-viewport-host">
@@ -1978,8 +1978,8 @@
     <div class="m3-dialog slot-linker-modal-dialog" style="display: flex; flex-direction: column;">
       <div class="m3-dialog-header">
         <div>
-          <h3 class="m3-dialog-title" id="slot-linker-modal-title">Physical Card Binder Links</h3>
-          <p style="font-size: 0.78rem; color: var(--md-sys-color-on-surface-variant); margin-top: 2px;" id="slot-linker-modal-subtitle">Assign each deck copy to a physical card from your binders</p>
+          <h3 class="m3-dialog-title" id="slot-linker-modal-title">Physical Card Assignment</h3>
+          <p style="font-size: 0.78rem; color: var(--md-sys-color-on-surface-variant); margin-top: 2px;" id="slot-linker-modal-subtitle">Assign each deck copy to a physical card from your collection (checked out from storage)</p>
         </div>
         <button class="m3-icon-btn" id="btn-close-slot-linker" style="width: 28px; height: 28px;">&times;</button>
       </div>
@@ -1987,8 +1987,8 @@
         <!-- Dynamically generated slot cards with binder pickers -->
       </div>
       <div class="m3-dialog-actions" style="border-top: 1px solid var(--md-sys-color-outline-variant); padding-top: 10px;">
-        <span style="font-size: 0.78rem; color: var(--md-sys-color-on-surface-variant); margin-right: auto;" id="slot-linker-status-summary">4/4 Copies Linked</span>
-        <button class="m3-btn-outlined" id="btn-auto-link-slots" style="height: 34px; padding: 0 12px; font-size: 0.76rem;">Auto-Link All</button>
+        <span style="font-size: 0.78rem; color: var(--md-sys-color-on-surface-variant); margin-right: auto;" id="slot-linker-status-summary">4/4 Copies Assigned</span>
+        <button class="m3-btn-outlined" id="btn-auto-link-slots" style="height: 34px; padding: 0 12px; font-size: 0.76rem;">Auto-Assign All</button>
         <button class="m3-btn-filled" id="btn-done-slot-linker" style="height: 34px; padding: 0 16px; font-size: 0.76rem;">Done</button>
       </div>
     </div>
@@ -2688,23 +2688,23 @@
   </div> <!-- /flutter-screen-wrapper -->
 
   <!-- Scripts -->
-  <script src="cards-data.js?v=45"></script>
+  <script src="cards-data.js?v=46"></script>
   <script src="js/precons-data.js?v=45"></script>
   <script src="js/sets-data.js?v=45"></script>
   <script src="js/state.js?v=55"></script>
   <script src="js/scryfall-images.js?v=45"></script>
-  <script src="js/inspector.js?v=45"></script>
+  <script src="js/inspector.js?v=46"></script>
   <script src="js/binder-overview.js?v=48"></script>
-  <script src="js/collection.js?v=48"></script>
+  <script src="js/collection.js?v=49"></script>
   <script src="js/search.js?v=51"></script>
   <script src="js/deck-overview.js?v=55"></script>
-  <script src="js/deck-list.js?v=56"></script>
-  <script src="js/deck-arena.js?v=56"></script>
+  <script src="js/deck-list.js?v=58"></script>
+  <script src="js/deck-arena.js?v=58"></script>
   <script src="js/deck-quickadd.js?v=55"></script>
-  <script src="js/deck-stats.js?v=48"></script>
+  <script src="js/deck-stats.js?v=49"></script>
   <script src="js/precons.js?v=48"></script>
   <script src="js/sets.js?v=48"></script>
-  <script src="js/main.js?v=48"></script>
+  <script src="js/main.js?v=49"></script>
   <script src="js/deck-legality.js?v=48"></script>
   <script src="js/financial-trading.js?v=48"></script>
   <script src="js/powersync-offline.js?v=55"></script>

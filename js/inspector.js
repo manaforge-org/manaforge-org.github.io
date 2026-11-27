@@ -773,24 +773,25 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!slot.isUnlinked) {
         locationHtml = `
           <div class="deck-slot-location">
+            <span style="font-size: 0.72rem; color: var(--md-sys-color-on-surface-variant);">Home Binder:</span>
             <span class="storage-badge binder">${slot.binderName || 'Binder'}</span>
-            <span>Page ${slot.pageNumber || 1}, Pocket #${slot.pocketNumber || slot.slotIndex}</span>
+            <span>(Page ${slot.pageNumber || 1}, Pocket #${slot.pocketNumber || slot.slotIndex})</span>
           </div>
           <div class="deck-slot-subtext">${slot.condition || 'NM'} • ${slot.finish || 'Regular'} • $${(slot.price || 0).toFixed(2)}</div>
         `;
         actionsHtml = `
           <button class="m3-btn-text btn-change-slot" style="font-size: 0.74rem;">Change Copy</button>
-          <button class="m3-btn-text btn-unlink-slot" style="font-size: 0.74rem; color: #e57373;">Unlink</button>
+          <button class="m3-btn-text btn-unlink-slot" style="font-size: 0.74rem; color: #e57373;">Unassign</button>
         `;
       } else {
         locationHtml = `
           <div class="deck-slot-location" style="color: var(--md-sys-color-on-surface-variant); font-style: italic;">
             Unassigned (Proxy / Need to acquire)
           </div>
-          <div class="deck-slot-subtext">No physical card from collection linked to this slot</div>
+          <div class="deck-slot-subtext">No physical card from collection assigned to this slot</div>
         `;
         actionsHtml = `
-          <button class="m3-btn-outlined btn-link-slot" style="height: 30px; font-size: 0.72rem; padding: 0 10px;">Link to Owned Card</button>
+          <button class="m3-btn-outlined btn-link-slot" style="height: 30px; font-size: 0.72rem; padding: 0 10px;">Assign Physical Copy</button>
         `;
       }
 
@@ -875,12 +876,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 renderSlotsContainer(container, deckEntry, activeDeck);
                 if (inspectorDeckSlotsSummary) {
                   const linked = (deckEntry.physicalSlots || []).filter(s => !s.isUnlinked).length;
-                  inspectorDeckSlotsSummary.textContent = `${linked}/${slots.length} Linked`;
+                  inspectorDeckSlotsSummary.textContent = `${linked}/${slots.length} Assigned`;
                   inspectorDeckSlotsSummary.className = `coll-badge coll-linked-badge ${linked === slots.length ? 'full' : (linked > 0 ? 'partial' : 'none')}`;
                 }
                 if (slotLinkerStatusSummary) {
                   const linked = (deckEntry.physicalSlots || []).filter(s => !s.isUnlinked).length;
-                  slotLinkerStatusSummary.textContent = `${linked}/${deckEntry.count} Copies Linked to Binders`;
+                  slotLinkerStatusSummary.textContent = `${linked}/${deckEntry.count} Physical Copies Assigned`;
                 }
                 if (window.renderDeckBuilder) window.renderDeckBuilder();
                 if (window.renderCollection) window.renderCollection();
@@ -911,12 +912,12 @@ document.addEventListener('DOMContentLoaded', () => {
           renderSlotsContainer(container, deckEntry, activeDeck);
           if (inspectorDeckSlotsSummary) {
             const linked = (deckEntry.physicalSlots || []).filter(s => !s.isUnlinked).length;
-            inspectorDeckSlotsSummary.textContent = `${linked}/${slots.length} Linked`;
+            inspectorDeckSlotsSummary.textContent = `${linked}/${slots.length} Assigned`;
             inspectorDeckSlotsSummary.className = `coll-badge coll-linked-badge ${linked === slots.length ? 'full' : (linked > 0 ? 'partial' : 'none')}`;
           }
           if (slotLinkerStatusSummary) {
             const linked = (deckEntry.physicalSlots || []).filter(s => !s.isUnlinked).length;
-            slotLinkerStatusSummary.textContent = `${linked}/${deckEntry.count} Copies Linked to Binders`;
+            slotLinkerStatusSummary.textContent = `${linked}/${deckEntry.count} Physical Copies Assigned`;
           }
           if (window.renderDeckBuilder) window.renderDeckBuilder();
           if (window.renderCollection) window.renderCollection();
@@ -947,13 +948,13 @@ document.addEventListener('DOMContentLoaded', () => {
     activeModalDeckCard = deckCard;
     window.ensureDeckCardPhysicalSlots(deckCard, activeDeck);
 
-    if (slotLinkerModalTitle) slotLinkerModalTitle.textContent = `Physical Binder Links — ${deckCard.name}`;
-    if (slotLinkerModalSubtitle) slotLinkerModalSubtitle.textContent = `Assign each of the ${deckCard.count} deck copies to physical cards in your binders`;
+    if (slotLinkerModalTitle) slotLinkerModalTitle.textContent = `Physical Card Assignment — ${deckCard.name}`;
+    if (slotLinkerModalSubtitle) slotLinkerModalSubtitle.textContent = `Assign physical copies from your collection to this deck (checked out from storage)`;
 
     const updateModalSummary = () => {
       const linked = (deckCard.physicalSlots || []).filter(s => !s.isUnlinked).length;
       if (slotLinkerStatusSummary) {
-        slotLinkerStatusSummary.textContent = `${linked}/${deckCard.count} Copies Linked to Binders`;
+        slotLinkerStatusSummary.textContent = `${linked}/${deckCard.count} Physical Copies Assigned`;
       }
     };
 
@@ -984,10 +985,10 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       const linked = (activeModalDeckCard.physicalSlots || []).filter(s => !s.isUnlinked).length;
       if (slotLinkerStatusSummary) {
-        slotLinkerStatusSummary.textContent = `${linked}/${activeModalDeckCard.count} Copies Linked to Binders`;
+        slotLinkerStatusSummary.textContent = `${linked}/${activeModalDeckCard.count} Physical Copies Assigned`;
       }
       if (window.renderDeckBuilder) window.renderDeckBuilder();
-      showToast(`Auto-linked ${linked} copies from binders`);
+      showToast(`Auto-assigned ${linked} physical copies to deck`);
     }
   });
 

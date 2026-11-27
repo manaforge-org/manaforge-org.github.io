@@ -130,11 +130,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const colorPipCounts = { W: 0, U: 0, B: 0, R: 0, G: 0, C: 0 };
     const typeCounts = {
       Creatures: 0,
+      Planeswalkers: 0,
+      Battles: 0,
       Instants: 0,
       Sorceries: 0,
       Artifacts: 0,
       Enchantments: 0,
-      Planeswalkers: 0,
       Lands: 0
     };
     const rarityCounts = { mythic: 0, rare: 0, uncommon: 0, common: 0 };
@@ -174,12 +175,13 @@ document.addEventListener('DOMContentLoaded', () => {
       // Types
       const tl = card.type_line || '';
       if (tl.includes('Creature')) typeCounts.Creatures += count;
-      if (tl.includes('Instant')) typeCounts.Instants += count;
-      if (tl.includes('Sorcery')) typeCounts.Sorceries += count;
-      if (tl.includes('Artifact') && !tl.includes('Creature')) typeCounts.Artifacts += count;
-      if (tl.includes('Enchantment') && !tl.includes('Creature')) typeCounts.Enchantments += count;
-      if (tl.includes('Planeswalker')) typeCounts.Planeswalkers += count;
-      if (isLand) typeCounts.Lands += count;
+      else if (tl.includes('Planeswalker')) typeCounts.Planeswalkers += count;
+      else if (tl.includes('Battle')) typeCounts.Battles += count;
+      else if (tl.includes('Instant')) typeCounts.Instants += count;
+      else if (tl.includes('Sorcery')) typeCounts.Sorceries += count;
+      else if (isLand) typeCounts.Lands += count;
+      else if (tl.includes('Artifact')) typeCounts.Artifacts += count;
+      else if (tl.includes('Enchantment')) typeCounts.Enchantments += count;
 
       // Rarity
       const r = (card.rarity || 'common').toLowerCase();

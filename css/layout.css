@@ -23,6 +23,51 @@ body {
 /* ============================================================
    TOP FRAME BAR & DEVICE SWITCHER
    ============================================================ */
+/* Standalone / Deployed Production Mode (GitHub Pages & End Devices) */
+body.standalone-mode .flutter-viewport-host,
+[data-deployed="true"] .flutter-viewport-host {
+  display: none !important;
+}
+
+body.standalone-mode,
+[data-deployed="true"] {
+  height: 100% !important;
+  height: 100dvh !important;
+  overflow: hidden !important;
+}
+
+body.standalone-mode .flutter-screen-wrapper,
+[data-deployed="true"] .flutter-screen-wrapper {
+  background: var(--md-sys-color-surface) !important;
+  width: 100% !important;
+  height: 100% !important;
+  height: 100dvh !important;
+}
+
+/* Remove fake iPhone bezel, borders, and box shadow on actual devices */
+body.standalone-mode .flutter-app-scaffold,
+body.standalone-mode.mobile-mode .flutter-app-scaffold,
+body.standalone-mode .flutter-screen-wrapper.mobile-mode .flutter-app-scaffold,
+[data-deployed="true"] .flutter-app-scaffold,
+[data-deployed="true"].mobile-mode .flutter-app-scaffold,
+[data-deployed="true"] .flutter-screen-wrapper.mobile-mode .flutter-app-scaffold {
+  width: 100% !important;
+  height: 100% !important;
+  height: 100dvh !important;
+  max-height: 100% !important;
+  border-radius: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Hide fake notch and simulated status bar on actual end devices */
+body.standalone-mode .mobile-status-bar,
+body.standalone-mode .flutter-screen-wrapper.mobile-mode .mobile-status-bar,
+[data-deployed="true"] .mobile-status-bar,
+[data-deployed="true"] .flutter-screen-wrapper.mobile-mode .mobile-status-bar {
+  display: none !important;
+}
+
 .flutter-viewport-host {
   height: 44px;
   background: var(--md-sys-color-surface-container-lowest);

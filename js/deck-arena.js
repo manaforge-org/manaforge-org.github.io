@@ -209,30 +209,70 @@ document.addEventListener('DOMContentLoaded', () => {
         break;
       }
 
-      case 'type':
+      case 'type': {
+        const getCardTypeGroup = (c) => {
+          if (!c) return 'other';
+          const tl = c.type_line || '';
+          if (tl.includes('Creature')) return 'creatures';
+          if (tl.includes('Planeswalker')) return 'planeswalkers';
+          if (tl.includes('Battle')) return 'battles';
+          if (tl.includes('Instant')) return 'instants';
+          if (tl.includes('Sorcery')) return 'sorceries';
+          if (tl.includes('Land')) return 'lands';
+          if (tl.includes('Artifact')) return 'artifacts';
+          if (tl.includes('Enchantment')) return 'enchantments';
+          return 'other';
+        };
+
         groups.push(
           {
             id: "pile_creatures",
             title: "Creatures",
-            test: (c, dc) => !dc.isSideboard && !dc.isCommander && c.id !== deck.commanderId && c.type_line?.includes('Creature')
+            test: (c, dc) => !dc.isSideboard && !dc.isCommander && c.id !== deck.commanderId && getCardTypeGroup(c) === 'creatures'
           },
           {
-            id: "pile_spells",
-            title: "Instants & Sorceries",
-            test: (c, dc) => !dc.isSideboard && !dc.isCommander && c.id !== deck.commanderId && !c.type_line?.includes('Creature') && (c.type_line?.includes('Instant') || c.type_line?.includes('Sorcery'))
+            id: "pile_planeswalkers",
+            title: "Planeswalkers",
+            test: (c, dc) => !dc.isSideboard && !dc.isCommander && c.id !== deck.commanderId && getCardTypeGroup(c) === 'planeswalkers'
           },
           {
-            id: "pile_permanents",
-            title: "Artifacts & Enchantments",
-            test: (c, dc) => !dc.isSideboard && !dc.isCommander && c.id !== deck.commanderId && !c.type_line?.includes('Creature') && !c.type_line?.includes('Land') && (c.type_line?.includes('Artifact') || c.type_line?.includes('Enchantment') || c.type_line?.includes('Planeswalker') || c.type_line?.includes('Battle'))
+            id: "pile_battles",
+            title: "Battles",
+            test: (c, dc) => !dc.isSideboard && !dc.isCommander && c.id !== deck.commanderId && getCardTypeGroup(c) === 'battles'
+          },
+          {
+            id: "pile_instants",
+            title: "Instants",
+            test: (c, dc) => !dc.isSideboard && !dc.isCommander && c.id !== deck.commanderId && getCardTypeGroup(c) === 'instants'
+          },
+          {
+            id: "pile_sorceries",
+            title: "Sorceries",
+            test: (c, dc) => !dc.isSideboard && !dc.isCommander && c.id !== deck.commanderId && getCardTypeGroup(c) === 'sorceries'
+          },
+          {
+            id: "pile_artifacts",
+            title: "Artifacts",
+            test: (c, dc) => !dc.isSideboard && !dc.isCommander && c.id !== deck.commanderId && getCardTypeGroup(c) === 'artifacts'
+          },
+          {
+            id: "pile_enchantments",
+            title: "Enchantments",
+            test: (c, dc) => !dc.isSideboard && !dc.isCommander && c.id !== deck.commanderId && getCardTypeGroup(c) === 'enchantments'
           },
           {
             id: "pile_lands",
             title: "Lands",
-            test: (c, dc) => !dc.isSideboard && !dc.isCommander && c.id !== deck.commanderId && c.type_line?.includes('Land')
+            test: (c, dc) => !dc.isSideboard && !dc.isCommander && c.id !== deck.commanderId && getCardTypeGroup(c) === 'lands'
+          },
+          {
+            id: "pile_other",
+            title: "Other",
+            test: (c, dc) => !dc.isSideboard && !dc.isCommander && c.id !== deck.commanderId && getCardTypeGroup(c) === 'other'
           }
         );
         break;
+      }
 
       case 'cmc':
         groups.push(
@@ -398,7 +438,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const spacingX = 190;
     deck.zones = [];
 
-    const validGroupDefs = groupDefs.filter(g => !g.isUngrouped);
+    // Filter to groups that have cards in this deck, unless it is custom grouping (where users define empty categories to drop into)
+    const validGroupDefs = groupDefs.filter(g => {
+      if (g.isUngrouped) return false;
+      if (state.deckGrouping === 'custom') return true;
+      return deck.cards.some(dc => {
+        const card = (window.findCardById ? window.findCardById(dc.cardId) : null) || state.cards.find(c => c.id === dc.cardId);
+        return card && g.test(card, dc);
+      });
+    });
 
     validGroupDefs.forEach((g, idx) => {
       const colX = startX + idx * spacingX;
@@ -483,6 +531,18 @@ document.addEventListener('DOMContentLoaded', () => {
           const cardsInCol = deck.cards.filter(c => c.position && Math.abs(c.position.x - matchingZone.x) < 50);
           posX = matchingZone.x;
           posY = ARENA_CASCADE_START_Y + cardsInCol.length * ARENA_CASCADE_STEP;
+        } else if (matched) {
+          const maxZoneX = deck.zones.length > 0 ? Math.max(...deck.zones.map(z => z.x)) : (40 - 190);
+          const newX = maxZoneX + 190;
+          posX = newX;
+          posY = ARENA_CASCADE_START_Y;
+          deck.zones.push({
+            id: matched.id,
+            title: matched.title,
+            x: newX,
+            y: 28,
+            count: 1
+          });
         }
       }
 
@@ -938,7 +998,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="arena-card-image-wrap ${dc.isSideboard ? 'has-sb' : ''}">
           <img src="${initialSrc}" data-scryfall-src="${liveImg}" data-fallback="${card.image_url || 'logo.svg'}" alt="${card.name}" loading="lazy" class="scryfall-card-img" onerror="if(window.Scryfall) window.Scryfall.handleError(this); else this.src='logo.svg';">
           ${dc.count > 1 ? `<span class="arena-card-count-badge multi" title="${dc.count} copies in deck">${dc.count}x</span>` : ''}
-          <button class="arena-card-link-badge ${linkStatus}" title="${linkedCount}/${dc.count} Physical binder copies linked (Click to manage physical cards)">
+          <button class="arena-card-link-badge ${linkStatus}" title="${linkedCount}/${dc.count} Physical copies assigned to this deck (Click to manage physical cards)">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="9" height="9"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
             ${linkedCount}/${dc.count}
           </button>

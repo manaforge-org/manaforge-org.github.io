@@ -2878,24 +2878,25 @@ const INITIAL_DECKS = [
       { cardId: "card_ragavan", count: 4, isSideboard: false, position: { x: 40, y: 50 }, pileId: "pile_creatures" },
       { cardId: "card_drc", count: 4, isSideboard: false, position: { x: 40, y: 150 }, pileId: "pile_creatures" },
       { cardId: "card_murktide", count: 2, isSideboard: false, position: { x: 40, y: 250 }, pileId: "pile_creatures" },
-      { cardId: "card_lightning_bolt", count: 4, isSideboard: false, position: { x: 260, y: 50 }, pileId: "pile_spells" },
-      { cardId: "card_counterspell", count: 4, isSideboard: false, position: { x: 260, y: 150 }, pileId: "pile_spells" },
-      { cardId: "card_brainstorm", count: 4, isSideboard: false, position: { x: 260, y: 250 }, pileId: "pile_spells" },
-      { cardId: "card_force_of_will", count: 2, isSideboard: false, position: { x: 480, y: 50 }, pileId: "pile_interaction" },
-      { cardId: "card_blood_moon", count: 2, isSideboard: false, position: { x: 480, y: 150 }, pileId: "pile_interaction" },
-      { cardId: "card_the_one_ring", count: 2, isSideboard: false, position: { x: 480, y: 250 }, pileId: "pile_interaction" },
-      { cardId: "card_scalding_tarn", count: 4, isSideboard: false, position: { x: 700, y: 50 }, pileId: "pile_lands" },
-      { cardId: "card_steam_vents", count: 4, isSideboard: false, position: { x: 700, y: 150 }, pileId: "pile_lands" },
-      { cardId: "card_island", count: 6, isSideboard: false, position: { x: 700, y: 250 }, pileId: "pile_lands" },
-      { cardId: "card_mountain", count: 4, isSideboard: false, position: { x: 700, y: 350 }, pileId: "pile_lands" },
-      { cardId: "card_thoughtseize", count: 3, isSideboard: true, position: { x: 920, y: 50 }, pileId: "pile_sideboard" }
+      { cardId: "card_lightning_bolt", count: 4, isSideboard: false, position: { x: 230, y: 50 }, pileId: "pile_instants" },
+      { cardId: "card_counterspell", count: 4, isSideboard: false, position: { x: 230, y: 150 }, pileId: "pile_instants" },
+      { cardId: "card_brainstorm", count: 4, isSideboard: false, position: { x: 230, y: 250 }, pileId: "pile_instants" },
+      { cardId: "card_force_of_will", count: 2, isSideboard: false, position: { x: 230, y: 350 }, pileId: "pile_instants" },
+      { cardId: "card_the_one_ring", count: 2, isSideboard: false, position: { x: 420, y: 50 }, pileId: "pile_artifacts" },
+      { cardId: "card_blood_moon", count: 2, isSideboard: false, position: { x: 610, y: 50 }, pileId: "pile_enchantments" },
+      { cardId: "card_scalding_tarn", count: 4, isSideboard: false, position: { x: 800, y: 50 }, pileId: "pile_lands" },
+      { cardId: "card_steam_vents", count: 4, isSideboard: false, position: { x: 800, y: 150 }, pileId: "pile_lands" },
+      { cardId: "card_island", count: 6, isSideboard: false, position: { x: 800, y: 250 }, pileId: "pile_lands" },
+      { cardId: "card_mountain", count: 4, isSideboard: false, position: { x: 800, y: 350 }, pileId: "pile_lands" },
+      { cardId: "card_thoughtseize", count: 3, isSideboard: true, position: { x: 990, y: 50 }, pileId: "pile_sideboard" }
     ],
     piles: [
-      { id: "pile_creatures", title: "Creatures (10)", x: 40, y: 50 },
-      { id: "pile_spells", title: "Spells (12)", x: 260, y: 50 },
-      { id: "pile_interaction", title: "Tech & Engine (6)", x: 480, y: 50 },
-      { id: "pile_lands", title: "Mana Base (18)", x: 700, y: 50 },
-      { id: "pile_sideboard", title: "Sideboard (3)", x: 920, y: 50 }
+      { id: "pile_creatures", title: "Creatures", x: 40, y: 50 },
+      { id: "pile_instants", title: "Instants", x: 230, y: 50 },
+      { id: "pile_artifacts", title: "Artifacts", x: 420, y: 50 },
+      { id: "pile_enchantments", title: "Enchantments", x: 610, y: 50 },
+      { id: "pile_lands", title: "Lands", x: 800, y: 50 },
+      { id: "pile_sideboard", title: "Sideboard", x: 990, y: 50 }
     ]
   },
   {

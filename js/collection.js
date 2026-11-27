@@ -258,12 +258,13 @@ document.addEventListener('DOMContentLoaded', () => {
       const tl = (card.type_line || '').toLowerCase();
       if (tl.includes('creature')) return { id: 'creature', title: 'Creatures', order: 1, badge: 'Creature' };
       if (tl.includes('planeswalker')) return { id: 'planeswalker', title: 'Planeswalkers', order: 2, badge: 'Planeswalker' };
-      if (tl.includes('instant')) return { id: 'instant', title: 'Instants', order: 3, badge: 'Instant' };
-      if (tl.includes('sorcery')) return { id: 'sorcery', title: 'Sorceries', order: 4, badge: 'Sorcery' };
-      if (tl.includes('artifact')) return { id: 'artifact', title: 'Artifacts', order: 5, badge: 'Artifact' };
-      if (tl.includes('enchantment')) return { id: 'enchantment', title: 'Enchantments', order: 6, badge: 'Enchantment' };
-      if (tl.includes('land')) return { id: 'land', title: 'Lands', order: 7, badge: 'Land' };
-      return { id: 'other', title: 'Other Spells', order: 8, badge: 'Other' };
+      if (tl.includes('battle')) return { id: 'battle', title: 'Battles', order: 3, badge: 'Battle' };
+      if (tl.includes('instant')) return { id: 'instant', title: 'Instants', order: 4, badge: 'Instant' };
+      if (tl.includes('sorcery')) return { id: 'sorcery', title: 'Sorceries', order: 5, badge: 'Sorcery' };
+      if (tl.includes('land')) return { id: 'land', title: 'Lands', order: 6, badge: 'Land' };
+      if (tl.includes('artifact')) return { id: 'artifact', title: 'Artifacts', order: 7, badge: 'Artifact' };
+      if (tl.includes('enchantment')) return { id: 'enchantment', title: 'Enchantments', order: 8, badge: 'Enchantment' };
+      return { id: 'other', title: 'Other Spells', order: 9, badge: 'Other' };
     } else if (groupingMode === 'color') {
       const colors = card.colors || [];
       const isLand = (card.type_line && card.type_line.includes('Land')) || (card.main_types && card.main_types.includes('Land'));

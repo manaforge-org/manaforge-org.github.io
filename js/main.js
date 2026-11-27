@@ -7,6 +7,41 @@ document.addEventListener('DOMContentLoaded', () => {
   const screenWrapper = document.getElementById('screen-wrapper');
   const btnDeviceWeb = document.getElementById('btn-device-web');
   const btnDeviceMobile = document.getElementById('btn-device-mobile');
+  const viewportHost = document.querySelector('.flutter-viewport-host');
+
+  // Check if deployed to GitHub Pages or running in standalone mode (for real end devices)
+  const isDeployed = document.body.dataset.deployed === 'true'
+    || document.body.classList.contains('standalone-mode')
+    || window.location.hostname.endsWith('github.io')
+    || window.location.hostname.includes('pages.dev')
+    || new URLSearchParams(window.location.search).has('standalone')
+    || new URLSearchParams(window.location.search).get('frame') === 'false';
+
+  function updateResponsiveMode() {
+    const isMobile = window.matchMedia('(max-width: 768px)').matches;
+    state.deviceMode = isMobile ? 'mobile' : 'web';
+    if (isMobile) {
+      screenWrapper?.classList.remove('web-mode');
+      screenWrapper?.classList.add('mobile-mode');
+      document.body.classList.add('mobile-mode');
+      btnDeviceMobile?.classList.add('active');
+      btnDeviceWeb?.classList.remove('active');
+    } else {
+      screenWrapper?.classList.remove('mobile-mode');
+      screenWrapper?.classList.add('web-mode');
+      document.body.classList.remove('mobile-mode');
+      btnDeviceWeb?.classList.add('active');
+      btnDeviceMobile?.classList.remove('active');
+    }
+  }
+
+  if (isDeployed) {
+    document.body.classList.add('standalone-mode');
+    document.body.dataset.deployed = 'true';
+    if (viewportHost) viewportHost.style.display = 'none';
+    updateResponsiveMode();
+    window.addEventListener('resize', updateResponsiveMode);
+  }
 
   btnDeviceWeb?.addEventListener('click', () => {
     state.deviceMode = "web";

@@ -86,9 +86,6 @@ document.addEventListener('DOMContentLoaded', () => {
           ? `<span class="coll-badge owned owned-badge"><span class="badge-long">Owned (${ownedCount}x)</span><span class="badge-short">${ownedCount}x</span></span>`
           : `<span class="coll-badge missing missing-badge"><span class="badge-long">Need ${dc.count - ownedCount} (Have ${ownedCount})</span><span class="badge-short">Need ${dc.count - ownedCount}</span></span>`;
         const condBadgeHtml = `<span class="coll-badge cond cond-badge">${card.condition || 'NM'}</span>`;
-        const binderBadgeHtml = card.binder
-          ? `<span class="coll-badge binder binder-badge">${card.binder}</span>`
-          : `<span class="coll-badge cond unassigned-badge">Unassigned</span>`;
         const foilBadgeHtml = (card.is_foil || (card.owned_foil && card.owned_foil > 0))
           ? `<span class="coll-badge owned foil-badge">Foil</span>`
           : '';
@@ -97,11 +94,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const linkedCount = slots.filter(s => !s.isUnlinked).length;
         let linkedBadgeHtml = '';
         if (linkedCount === dc.count) {
-          linkedBadgeHtml = `<button class="coll-badge coll-linked-badge full btn-deck-slot-link" title="All ${dc.count} copies linked to physical collection binders"><span class="badge-long">${linkedCount}/${dc.count} Linked</span><span class="badge-short">${linkedCount}/${dc.count}</span></button>`;
+          linkedBadgeHtml = `<button class="coll-badge coll-linked-badge full btn-deck-slot-link" title="All ${dc.count} physical copies assigned to this deck"><span class="badge-long">${linkedCount}/${dc.count} Assigned</span><span class="badge-short">${linkedCount}/${dc.count}</span></button>`;
         } else if (linkedCount > 0) {
-          linkedBadgeHtml = `<button class="coll-badge coll-linked-badge partial btn-deck-slot-link" title="${linkedCount} of ${dc.count} copies linked to physical collection binders"><span class="badge-long">${linkedCount}/${dc.count} Linked</span><span class="badge-short">${linkedCount}/${dc.count}</span></button>`;
+          linkedBadgeHtml = `<button class="coll-badge coll-linked-badge partial btn-deck-slot-link" title="${linkedCount} of ${dc.count} physical copies assigned to this deck"><span class="badge-long">${linkedCount}/${dc.count} Assigned</span><span class="badge-short">${linkedCount}/${dc.count}</span></button>`;
         } else {
-          linkedBadgeHtml = `<button class="coll-badge coll-linked-badge none btn-deck-slot-link" title="No physical copies linked to binders. Click to link."><span class="badge-long">0/${dc.count} Linked</span><span class="badge-short">0/${dc.count}</span></button>`;
+          linkedBadgeHtml = `<button class="coll-badge coll-linked-badge none btn-deck-slot-link" title="Marked as proxy (no physical copies assigned to this deck). Click to assign."><span class="badge-long">0/${dc.count} Assigned</span><span class="badge-short">0/${dc.count}</span></button>`;
         }
 
         const tile = document.createElement('div');
@@ -123,7 +120,6 @@ document.addEventListener('DOMContentLoaded', () => {
               ${ownedBadgeHtml}
               ${linkedBadgeHtml}
               ${condBadgeHtml}
-              ${binderBadgeHtml}
               ${foilBadgeHtml}
             </div>
           </div>
