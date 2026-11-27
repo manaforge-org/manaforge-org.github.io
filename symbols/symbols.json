@@ -1,0 +1,1030 @@
+[
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 0.0,
+    "colors": [],
+    "english": "zero mana",
+    "filename": "0.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/0.svg",
+    "symbol": "{0}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 1000000.0,
+    "colors": [],
+    "english": "one million generic mana",
+    "filename": "1000000.svg",
+    "funny": true,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/1000000.svg",
+    "symbol": "{1000000}"
+  },
+  {
+    "appears_in_mana_costs": false,
+    "cmc": 100.0,
+    "colors": [],
+    "english": "one hundred generic mana",
+    "filename": "100.svg",
+    "funny": true,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/100.svg",
+    "symbol": "{100}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 10.0,
+    "colors": [],
+    "english": "ten generic mana",
+    "filename": "10.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/10.svg",
+    "symbol": "{10}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 11.0,
+    "colors": [],
+    "english": "eleven generic mana",
+    "filename": "11.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/11.svg",
+    "symbol": "{11}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 12.0,
+    "colors": [],
+    "english": "twelve generic mana",
+    "filename": "12.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/12.svg",
+    "symbol": "{12}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 13.0,
+    "colors": [],
+    "english": "thirteen generic mana",
+    "filename": "13.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/13.svg",
+    "symbol": "{13}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 14.0,
+    "colors": [],
+    "english": "fourteen generic mana",
+    "filename": "14.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/14.svg",
+    "symbol": "{14}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 15.0,
+    "colors": [],
+    "english": "fifteen generic mana",
+    "filename": "15.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/15.svg",
+    "symbol": "{15}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 16.0,
+    "colors": [],
+    "english": "sixteen generic mana",
+    "filename": "16.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/16.svg",
+    "symbol": "{16}"
+  },
+  {
+    "appears_in_mana_costs": false,
+    "cmc": 17.0,
+    "colors": [],
+    "english": "seventeen generic mana",
+    "filename": "17.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/17.svg",
+    "symbol": "{17}"
+  },
+  {
+    "appears_in_mana_costs": false,
+    "cmc": 18.0,
+    "colors": [],
+    "english": "eighteen generic mana",
+    "filename": "18.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/18.svg",
+    "symbol": "{18}"
+  },
+  {
+    "appears_in_mana_costs": false,
+    "cmc": 19.0,
+    "colors": [],
+    "english": "nineteen generic mana",
+    "filename": "19.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/19.svg",
+    "symbol": "{19}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 1.0,
+    "colors": [],
+    "english": "one generic mana",
+    "filename": "1.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/1.svg",
+    "symbol": "{1}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 2.0,
+    "colors": [
+      "B"
+    ],
+    "english": "two generic mana or one black mana",
+    "filename": "2-b.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/2B.svg",
+    "symbol": "{2/B}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 2.0,
+    "colors": [
+      "G"
+    ],
+    "english": "two generic mana or one green mana",
+    "filename": "2-g.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/2G.svg",
+    "symbol": "{2/G}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 2.0,
+    "colors": [
+      "R"
+    ],
+    "english": "two generic mana or one red mana",
+    "filename": "2-r.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/2R.svg",
+    "symbol": "{2/R}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 2.0,
+    "colors": [
+      "U"
+    ],
+    "english": "two generic mana or one blue mana",
+    "filename": "2-u.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/2U.svg",
+    "symbol": "{2/U}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 2.0,
+    "colors": [
+      "W"
+    ],
+    "english": "two generic mana or one white mana",
+    "filename": "2-w.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/2W.svg",
+    "symbol": "{2/W}"
+  },
+  {
+    "appears_in_mana_costs": false,
+    "cmc": 20.0,
+    "colors": [],
+    "english": "twenty generic mana",
+    "filename": "20.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/20.svg",
+    "symbol": "{20}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 2.0,
+    "colors": [],
+    "english": "two generic mana",
+    "filename": "2.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/2.svg",
+    "symbol": "{2}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 3.0,
+    "colors": [],
+    "english": "three generic mana",
+    "filename": "3.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/3.svg",
+    "symbol": "{3}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 4.0,
+    "colors": [],
+    "english": "four generic mana",
+    "filename": "4.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/4.svg",
+    "symbol": "{4}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 5.0,
+    "colors": [],
+    "english": "five generic mana",
+    "filename": "5.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/5.svg",
+    "symbol": "{5}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 6.0,
+    "colors": [],
+    "english": "six generic mana",
+    "filename": "6.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/6.svg",
+    "symbol": "{6}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 7.0,
+    "colors": [],
+    "english": "seven generic mana",
+    "filename": "7.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/7.svg",
+    "symbol": "{7}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 8.0,
+    "colors": [],
+    "english": "eight generic mana",
+    "filename": "8.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/8.svg",
+    "symbol": "{8}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 9.0,
+    "colors": [],
+    "english": "nine generic mana",
+    "filename": "9.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/9.svg",
+    "symbol": "{9}"
+  },
+  {
+    "appears_in_mana_costs": false,
+    "cmc": 0.0,
+    "colors": [],
+    "english": "an acorn counter",
+    "filename": "a.svg",
+    "funny": true,
+    "represents_mana": false,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/A.svg",
+    "symbol": "{A}"
+  },
+  {
+    "appears_in_mana_costs": false,
+    "cmc": 1.0,
+    "colors": [
+      "B",
+      "G"
+    ],
+    "english": "one black mana, one green mana, or 2 life",
+    "filename": "b-g-p.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/BGP.svg",
+    "symbol": "{B/G/P}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 1.0,
+    "colors": [
+      "B",
+      "G"
+    ],
+    "english": "one black or green mana",
+    "filename": "b-g.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/BG.svg",
+    "symbol": "{B/G}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 1.0,
+    "colors": [
+      "B"
+    ],
+    "english": "one black mana or two life",
+    "filename": "b-p.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/BP.svg",
+    "symbol": "{B/P}"
+  },
+  {
+    "appears_in_mana_costs": false,
+    "cmc": 1.0,
+    "colors": [
+      "B",
+      "R"
+    ],
+    "english": "one black mana, one red mana, or 2 life",
+    "filename": "b-r-p.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/BRP.svg",
+    "symbol": "{B/R/P}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 1.0,
+    "colors": [
+      "B",
+      "R"
+    ],
+    "english": "one black or red mana",
+    "filename": "b-r.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/BR.svg",
+    "symbol": "{B/R}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 1.0,
+    "colors": [
+      "B"
+    ],
+    "english": "one black mana",
+    "filename": "b.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/B.svg",
+    "symbol": "{B}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 1.0,
+    "colors": [
+      "B"
+    ],
+    "english": "one colorless mana or one black mana",
+    "filename": "c-b.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/CB.svg",
+    "symbol": "{C/B}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 1.0,
+    "colors": [
+      "G"
+    ],
+    "english": "one colorless mana or one green mana",
+    "filename": "c-g.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/CG.svg",
+    "symbol": "{C/G}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 1.0,
+    "colors": [],
+    "english": "one colorless mana or two life",
+    "filename": "c-p.svg",
+    "funny": true,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/CP.svg",
+    "symbol": "{C/P}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 1.0,
+    "colors": [
+      "R"
+    ],
+    "english": "one colorless mana or one red mana",
+    "filename": "c-r.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/CR.svg",
+    "symbol": "{C/R}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 1.0,
+    "colors": [
+      "U"
+    ],
+    "english": "one colorless mana or one blue mana",
+    "filename": "c-u.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/CU.svg",
+    "symbol": "{C/U}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 1.0,
+    "colors": [
+      "W"
+    ],
+    "english": "one colorless mana or one white mana",
+    "filename": "c-w.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/CW.svg",
+    "symbol": "{C/W}"
+  },
+  {
+    "appears_in_mana_costs": false,
+    "cmc": 0.0,
+    "colors": [],
+    "english": "chaos",
+    "filename": "chaos.svg",
+    "funny": false,
+    "represents_mana": false,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/CHAOS.svg",
+    "symbol": "{CHAOS}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 1.0,
+    "colors": [],
+    "english": "one colorless mana",
+    "filename": "c.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/C.svg",
+    "symbol": "{C}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 0,
+    "colors": [],
+    "english": "one potential land drop",
+    "filename": "d.svg",
+    "funny": true,
+    "represents_mana": false,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/D.svg",
+    "symbol": "{D}"
+  },
+  {
+    "appears_in_mana_costs": false,
+    "cmc": 0.0,
+    "colors": [],
+    "english": "an energy counter",
+    "filename": "e.svg",
+    "funny": false,
+    "represents_mana": false,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/E.svg",
+    "symbol": "{E}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 1.0,
+    "colors": [
+      "G"
+    ],
+    "english": "one green mana or two life",
+    "filename": "g-p.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/GP.svg",
+    "symbol": "{G/P}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 1.0,
+    "colors": [
+      "U",
+      "G"
+    ],
+    "english": "one green mana, one blue mana, or 2 life",
+    "filename": "g-u-p.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/GUP.svg",
+    "symbol": "{G/U/P}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 1.0,
+    "colors": [
+      "U",
+      "G"
+    ],
+    "english": "one green or blue mana",
+    "filename": "g-u.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/GU.svg",
+    "symbol": "{G/U}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 1.0,
+    "colors": [
+      "W",
+      "G"
+    ],
+    "english": "one green mana, one white mana, or 2 life",
+    "filename": "g-w-p.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/GWP.svg",
+    "symbol": "{G/W/P}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 1.0,
+    "colors": [
+      "W",
+      "G"
+    ],
+    "english": "one green or white mana",
+    "filename": "g-w.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/GW.svg",
+    "symbol": "{G/W}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 1.0,
+    "colors": [
+      "G"
+    ],
+    "english": "one green mana",
+    "filename": "g.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/G.svg",
+    "symbol": "{G}"
+  },
+  {
+    "appears_in_mana_costs": false,
+    "cmc": 0.5,
+    "colors": [
+      "R"
+    ],
+    "english": "one-half red mana",
+    "filename": "hr.svg",
+    "funny": true,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/HR.svg",
+    "symbol": "{HR}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 0.5,
+    "colors": [
+      "W"
+    ],
+    "english": "one-half white mana",
+    "filename": "hw.svg",
+    "funny": true,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/HW.svg",
+    "symbol": "{HW}"
+  },
+  {
+    "appears_in_mana_costs": false,
+    "cmc": 1.0,
+    "colors": [],
+    "english": "one colored mana or two life",
+    "filename": "h.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/H.svg",
+    "symbol": "{H}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 1.0,
+    "colors": [],
+    "english": "one mana from a legendary source",
+    "filename": "l.svg",
+    "funny": true,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/L.svg",
+    "symbol": "{L}"
+  },
+  {
+    "appears_in_mana_costs": false,
+    "cmc": 0.0,
+    "colors": [],
+    "english": "planeswalker",
+    "filename": "pw.svg",
+    "funny": false,
+    "represents_mana": false,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/PW.svg",
+    "symbol": "{PW}"
+  },
+  {
+    "appears_in_mana_costs": false,
+    "cmc": 0.0,
+    "colors": [],
+    "english": "modal budget pawprint",
+    "filename": "p.svg",
+    "funny": false,
+    "represents_mana": false,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/P.svg",
+    "symbol": "{P}"
+  },
+  {
+    "appears_in_mana_costs": false,
+    "cmc": 0.0,
+    "colors": [],
+    "english": "untap this permanent",
+    "filename": "q.svg",
+    "funny": false,
+    "represents_mana": false,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/Q.svg",
+    "symbol": "{Q}"
+  },
+  {
+    "appears_in_mana_costs": false,
+    "cmc": 1.0,
+    "colors": [
+      "R",
+      "G"
+    ],
+    "english": "one red mana, one green mana, or 2 life",
+    "filename": "r-g-p.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/RGP.svg",
+    "symbol": "{R/G/P}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 1.0,
+    "colors": [
+      "R",
+      "G"
+    ],
+    "english": "one red or green mana",
+    "filename": "r-g.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/RG.svg",
+    "symbol": "{R/G}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 1.0,
+    "colors": [
+      "R"
+    ],
+    "english": "one red mana or two life",
+    "filename": "r-p.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/RP.svg",
+    "symbol": "{R/P}"
+  },
+  {
+    "appears_in_mana_costs": false,
+    "cmc": 1.0,
+    "colors": [
+      "W",
+      "R"
+    ],
+    "english": "one red mana, one white mana, or 2 life",
+    "filename": "r-w-p.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/RWP.svg",
+    "symbol": "{R/W/P}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 1.0,
+    "colors": [
+      "W",
+      "R"
+    ],
+    "english": "one red or white mana",
+    "filename": "r-w.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/RW.svg",
+    "symbol": "{R/W}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 1.0,
+    "colors": [
+      "R"
+    ],
+    "english": "one red mana",
+    "filename": "r.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/R.svg",
+    "symbol": "{R}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 1.0,
+    "colors": [],
+    "english": "one snow mana",
+    "filename": "s.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/S.svg",
+    "symbol": "{S}"
+  },
+  {
+    "appears_in_mana_costs": false,
+    "cmc": 0.0,
+    "colors": [],
+    "english": "a ticket counter",
+    "filename": "tk.svg",
+    "funny": false,
+    "represents_mana": false,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/TK.svg",
+    "symbol": "{TK}"
+  },
+  {
+    "appears_in_mana_costs": false,
+    "cmc": 0.0,
+    "colors": [],
+    "english": "tap this permanent",
+    "filename": "t.svg",
+    "funny": false,
+    "represents_mana": false,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/T.svg",
+    "symbol": "{T}"
+  },
+  {
+    "appears_in_mana_costs": false,
+    "cmc": 1.0,
+    "colors": [
+      "U",
+      "B"
+    ],
+    "english": "one blue mana, one black mana, or 2 life",
+    "filename": "u-b-p.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/UBP.svg",
+    "symbol": "{U/B/P}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 1.0,
+    "colors": [
+      "U",
+      "B"
+    ],
+    "english": "one blue or black mana",
+    "filename": "u-b.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/UB.svg",
+    "symbol": "{U/B}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 1.0,
+    "colors": [
+      "U"
+    ],
+    "english": "one blue mana or two life",
+    "filename": "u-p.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/UP.svg",
+    "symbol": "{U/P}"
+  },
+  {
+    "appears_in_mana_costs": false,
+    "cmc": 1.0,
+    "colors": [
+      "U",
+      "R"
+    ],
+    "english": "one blue mana, one red mana, or 2 life",
+    "filename": "u-r-p.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/URP.svg",
+    "symbol": "{U/R/P}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 1.0,
+    "colors": [
+      "U",
+      "R"
+    ],
+    "english": "one blue or red mana",
+    "filename": "u-r.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/UR.svg",
+    "symbol": "{U/R}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 1.0,
+    "colors": [
+      "U"
+    ],
+    "english": "one blue mana",
+    "filename": "u.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/U.svg",
+    "symbol": "{U}"
+  },
+  {
+    "appears_in_mana_costs": false,
+    "cmc": 1.0,
+    "colors": [
+      "W",
+      "B"
+    ],
+    "english": "one white mana, one black mana, or 2 life",
+    "filename": "w-b-p.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/WBP.svg",
+    "symbol": "{W/B/P}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 1.0,
+    "colors": [
+      "W",
+      "B"
+    ],
+    "english": "one white or black mana",
+    "filename": "w-b.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/WB.svg",
+    "symbol": "{W/B}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 1.0,
+    "colors": [
+      "W"
+    ],
+    "english": "one white mana or two life",
+    "filename": "w-p.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/WP.svg",
+    "symbol": "{W/P}"
+  },
+  {
+    "appears_in_mana_costs": false,
+    "cmc": 1.0,
+    "colors": [
+      "W",
+      "U"
+    ],
+    "english": "one white mana, one blue mana, or 2 life",
+    "filename": "w-u-p.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/WUP.svg",
+    "symbol": "{W/U/P}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 1.0,
+    "colors": [
+      "W",
+      "U"
+    ],
+    "english": "one white or blue mana",
+    "filename": "w-u.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/WU.svg",
+    "symbol": "{W/U}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 1.0,
+    "colors": [
+      "W"
+    ],
+    "english": "one white mana",
+    "filename": "w.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/W.svg",
+    "symbol": "{W}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 0.0,
+    "colors": [],
+    "english": "X generic mana",
+    "filename": "x.svg",
+    "funny": false,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/X.svg",
+    "symbol": "{X}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 0.0,
+    "colors": [],
+    "english": "Y generic mana",
+    "filename": "y.svg",
+    "funny": true,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/Y.svg",
+    "symbol": "{Y}"
+  },
+  {
+    "appears_in_mana_costs": true,
+    "cmc": 0.0,
+    "colors": [],
+    "english": "Z generic mana",
+    "filename": "z.svg",
+    "funny": true,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/Z.svg",
+    "symbol": "{Z}"
+  },
+  {
+    "appears_in_mana_costs": false,
+    "cmc": 0.5,
+    "colors": [],
+    "english": "one-half generic mana",
+    "filename": "one-half.svg",
+    "funny": true,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/HALF.svg",
+    "symbol": "{½}"
+  },
+  {
+    "appears_in_mana_costs": false,
+    "cmc": null,
+    "colors": [],
+    "english": "infinite generic mana",
+    "filename": "infinity.svg",
+    "funny": true,
+    "represents_mana": true,
+    "svg_uri": "https://svgs.scryfall.io/card-symbols/INFINITY.svg",
+    "symbol": "{∞}"
+  }
+]

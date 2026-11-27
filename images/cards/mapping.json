@@ -1,0 +1,226 @@
+{
+  "card_stp": {
+    "name": "Swords to Plowshares",
+    "normal_cdn": "https://cards.scryfall.io/normal/front/4/6/4645eebf-c9fc-4ee7-b646-61dc1205b4b0.jpg?1793111861",
+    "art_cdn": "https://cards.scryfall.io/art_crop/front/4/6/4645eebf-c9fc-4ee7-b646-61dc1205b4b0.jpg?1793111861",
+    "local_normal": "images/cards/card_stp.jpg",
+    "local_art": "images/cards/card_stp_art.jpg"
+  },
+  "card_esper_sentinel": {
+    "name": "Esper Sentinel",
+    "normal_cdn": "https://cards.scryfall.io/normal/front/f/3/f3537373-ef54-4578-9d05-6216420ee349.jpg?1783926893",
+    "art_cdn": "https://cards.scryfall.io/art_crop/front/f/3/f3537373-ef54-4578-9d05-6216420ee349.jpg?1783926893",
+    "local_normal": "images/cards/card_esper_sentinel.jpg",
+    "local_art": "images/cards/card_esper_sentinel_art.jpg"
+  },
+  "card_wrath_of_god": {
+    "name": "Wrath of God",
+    "normal_cdn": "https://cards.scryfall.io/normal/front/1/e/1eac116d-bc78-4585-8b97-2775c3d0bdb4.jpg?1793281330",
+    "art_cdn": "https://cards.scryfall.io/art_crop/front/1/e/1eac116d-bc78-4585-8b97-2775c3d0bdb4.jpg?1793281330",
+    "local_normal": "images/cards/card_wrath_of_god.jpg",
+    "local_art": "images/cards/card_wrath_of_god_art.jpg"
+  },
+  "card_teferis_prot": {
+    "name": "Teferi's Protection",
+    "normal_cdn": "https://cards.scryfall.io/normal/front/4/8/483fa1cb-1e35-44f2-a143-98c0f107f5ca.jpg?1783921926",
+    "art_cdn": "https://cards.scryfall.io/art_crop/front/4/8/483fa1cb-1e35-44f2-a143-98c0f107f5ca.jpg?1783921926",
+    "local_normal": "images/cards/card_teferis_prot.jpg",
+    "local_art": "images/cards/card_teferis_prot_art.jpg"
+  },
+  "card_smothering_tithe": {
+    "name": "Smothering Tithe",
+    "normal_cdn": "https://cards.scryfall.io/normal/front/8/6/861b5889-0183-4bee-afeb-a4b2aa700a8e.jpg?1783915712",
+    "art_cdn": "https://cards.scryfall.io/art_crop/front/8/6/861b5889-0183-4bee-afeb-a4b2aa700a8e.jpg?1783915712",
+    "local_normal": "images/cards/card_smothering_tithe.jpg",
+    "local_art": "images/cards/card_smothering_tithe_art.jpg"
+  },
+  "card_counterspell": {
+    "name": "Counterspell",
+    "normal_cdn": "https://cards.scryfall.io/normal/front/4/f/4f616706-ec97-4923-bb1e-11a69fbaa1f8.jpg?1783909630",
+    "art_cdn": "https://cards.scryfall.io/art_crop/front/4/f/4f616706-ec97-4923-bb1e-11a69fbaa1f8.jpg?1783909630",
+    "local_normal": "images/cards/card_counterspell.jpg",
+    "local_art": "images/cards/card_counterspell_art.jpg"
+  },
+  "card_force_of_will": {
+    "name": "Force of Will",
+    "normal_cdn": "https://cards.scryfall.io/normal/front/8/9/89f612d6-7c59-4a7b-a87d-45f789e88ba5.jpg?1789015964",
+    "art_cdn": "https://cards.scryfall.io/art_crop/front/8/9/89f612d6-7c59-4a7b-a87d-45f789e88ba5.jpg?1789015964",
+    "local_normal": "images/cards/card_force_of_will.jpg",
+    "local_art": "images/cards/card_force_of_will_art.jpg"
+  },
+  "card_rhystic_study": {
+    "name": "Rhystic Study",
+    "normal_cdn": "https://cards.scryfall.io/normal/front/9/f/9f37c5b6-a59c-45cd-9a99-e9357fe9ea1b.jpg?1783919146",
+    "art_cdn": "https://cards.scryfall.io/art_crop/front/9/f/9f37c5b6-a59c-45cd-9a99-e9357fe9ea1b.jpg?1783919146",
+    "local_normal": "images/cards/card_rhystic_study.jpg",
+    "local_art": "images/cards/card_rhystic_study_art.jpg"
+  },
+  "card_brainstorm": {
+    "name": "Brainstorm",
+    "normal_cdn": "https://cards.scryfall.io/normal/front/1/e/1ede3080-8c47-48a0-b757-92c3fa91fac0.jpg?1793281332",
+    "art_cdn": "https://cards.scryfall.io/art_crop/front/1/e/1ede3080-8c47-48a0-b757-92c3fa91fac0.jpg?1793281332",
+    "local_normal": "images/cards/card_brainstorm.jpg",
+    "local_art": "images/cards/card_brainstorm_art.jpg"
+  },
+  "card_cyclonic_rift": {
+    "name": "Cyclonic Rift",
+    "normal_cdn": "https://cards.scryfall.io/normal/front/d/f/dfb7c4b9-f2f4-4d4e-baf2-86551c8150fe.jpg?1783913339",
+    "art_cdn": "https://cards.scryfall.io/art_crop/front/d/f/dfb7c4b9-f2f4-4d4e-baf2-86551c8150fe.jpg?1783913339",
+    "local_normal": "images/cards/card_cyclonic_rift.jpg",
+    "local_art": "images/cards/card_cyclonic_rift_art.jpg"
+  },
+  "card_murktide": {
+    "name": "Murktide Regent",
+    "normal_cdn": "https://cards.scryfall.io/normal/front/2/0/20c4aae1-7665-4df7-bd51-a1d95bf8a17d.jpg?1783926875",
+    "art_cdn": "https://cards.scryfall.io/art_crop/front/2/0/20c4aae1-7665-4df7-bd51-a1d95bf8a17d.jpg?1783926875",
+    "local_normal": "images/cards/card_murktide.jpg",
+    "local_art": "images/cards/card_murktide_art.jpg"
+  },
+  "card_dark_rit": {
+    "name": "Dark Ritual",
+    "normal_cdn": "https://cards.scryfall.io/normal/front/1/1/11e12a84-e7be-4afc-a230-c2e644743fa8.jpg?1783903013",
+    "art_cdn": "https://cards.scryfall.io/art_crop/front/1/1/11e12a84-e7be-4afc-a230-c2e644743fa8.jpg?1783903013",
+    "local_normal": "images/cards/card_dark_rit.jpg",
+    "local_art": "images/cards/card_dark_rit_art.jpg"
+  },
+  "card_demonic_tutor": {
+    "name": "Demonic Tutor",
+    "normal_cdn": "https://cards.scryfall.io/normal/front/a/2/a24b4cb6-cebb-428b-8654-74347a6a8d63.jpg?1783915679",
+    "art_cdn": "https://cards.scryfall.io/art_crop/front/a/2/a24b4cb6-cebb-428b-8654-74347a6a8d63.jpg?1783915679",
+    "local_normal": "images/cards/card_demonic_tutor.jpg",
+    "local_art": "images/cards/card_demonic_tutor_art.jpg"
+  },
+  "card_thoughtseize": {
+    "name": "Thoughtseize",
+    "normal_cdn": "https://cards.scryfall.io/normal/front/b/2/b281a308-ab6b-47b6-bec7-632c9aaecede.jpg?1783930173",
+    "art_cdn": "https://cards.scryfall.io/art_crop/front/b/2/b281a308-ab6b-47b6-bec7-632c9aaecede.jpg?1783930173",
+    "local_normal": "images/cards/card_thoughtseize.jpg",
+    "local_art": "images/cards/card_thoughtseize_art.jpg"
+  },
+  "card_sheoldred": {
+    "name": "Sheoldred, the Apocalypse",
+    "normal_cdn": "https://cards.scryfall.io/normal/front/d/6/d67be074-cdd4-41d9-ac89-0a0456c4e4b2.jpg?1783921327",
+    "art_cdn": "https://cards.scryfall.io/art_crop/front/d/6/d67be074-cdd4-41d9-ac89-0a0456c4e4b2.jpg?1783921327",
+    "local_normal": "images/cards/card_sheoldred.jpg",
+    "local_art": "images/cards/card_sheoldred_art.jpg"
+  },
+  "card_lightning_bolt": {
+    "name": "Lightning Bolt",
+    "normal_cdn": "https://cards.scryfall.io/normal/front/7/6/7673784e-db4b-43a1-8d55-1bb9fc1e284f.jpg?1783903008",
+    "art_cdn": "https://cards.scryfall.io/art_crop/front/7/6/7673784e-db4b-43a1-8d55-1bb9fc1e284f.jpg?1783903008",
+    "local_normal": "images/cards/card_lightning_bolt.jpg",
+    "local_art": "images/cards/card_lightning_bolt_art.jpg"
+  },
+  "card_ragavan": {
+    "name": "Ragavan, Nimble Pilferer",
+    "normal_cdn": "https://cards.scryfall.io/normal/front/a/9/a9738cda-adb1-47fb-9f4c-ecd930228c4d.jpg?1791803835",
+    "art_cdn": "https://cards.scryfall.io/art_crop/front/a/9/a9738cda-adb1-47fb-9f4c-ecd930228c4d.jpg?1791803835",
+    "local_normal": "images/cards/card_ragavan.jpg",
+    "local_art": "images/cards/card_ragavan_art.jpg"
+  },
+  "card_drc": {
+    "name": "Dragon's Rage Channeler",
+    "normal_cdn": "https://cards.scryfall.io/normal/front/4/c/4ced112a-e775-4f97-97b3-74877e9dce12.jpg?1783926848",
+    "art_cdn": "https://cards.scryfall.io/art_crop/front/4/c/4ced112a-e775-4f97-97b3-74877e9dce12.jpg?1783926848",
+    "local_normal": "images/cards/card_drc.jpg",
+    "local_art": "images/cards/card_drc_art.jpg"
+  },
+  "card_blood_moon": {
+    "name": "Blood Moon",
+    "normal_cdn": "https://cards.scryfall.io/normal/front/d/0/d072e9ca-aae7-45dc-8025-3ce590bae63f.jpg?1783930171",
+    "art_cdn": "https://cards.scryfall.io/art_crop/front/d/0/d072e9ca-aae7-45dc-8025-3ce590bae63f.jpg?1783930171",
+    "local_normal": "images/cards/card_blood_moon.jpg",
+    "local_art": "images/cards/card_blood_moon_art.jpg"
+  },
+  "card_birds_of_par": {
+    "name": "Birds of Paradise",
+    "normal_cdn": "https://cards.scryfall.io/normal/front/4/9/492c2f9a-51e7-4e0f-9899-23bf43ea988b.jpg?1783903230",
+    "art_cdn": "https://cards.scryfall.io/art_crop/front/4/9/492c2f9a-51e7-4e0f-9899-23bf43ea988b.jpg?1783903230",
+    "local_normal": "images/cards/card_birds_of_par.jpg",
+    "local_art": "images/cards/card_birds_of_par_art.jpg"
+  },
+  "card_craterhoof": {
+    "name": "Craterhoof Behemoth",
+    "normal_cdn": "https://cards.scryfall.io/normal/front/2/7/276f5cee-a501-4658-bd4d-7a044bf1ccbc.jpg?1783907345",
+    "art_cdn": "https://cards.scryfall.io/art_crop/front/2/7/276f5cee-a501-4658-bd4d-7a044bf1ccbc.jpg?1783907345",
+    "local_normal": "images/cards/card_craterhoof.jpg",
+    "local_art": "images/cards/card_craterhoof_art.jpg"
+  },
+  "card_atraxa": {
+    "name": "Atraxa, Praetors' Voice",
+    "normal_cdn": "https://cards.scryfall.io/normal/front/d/0/d0d33d52-3d28-4635-b985-51e126289259.jpg?1783930136",
+    "art_cdn": "https://cards.scryfall.io/art_crop/front/d/0/d0d33d52-3d28-4635-b985-51e126289259.jpg?1783930136",
+    "local_normal": "images/cards/card_atraxa.jpg",
+    "local_art": "images/cards/card_atraxa_art.jpg"
+  },
+  "card_teferi_tr": {
+    "name": "Teferi, Time Raveler",
+    "normal_cdn": "https://cards.scryfall.io/normal/front/6/6/662fe50f-d75c-422c-8c6c-1f9b5c4ba21f.jpg?1783913271",
+    "art_cdn": "https://cards.scryfall.io/art_crop/front/6/6/662fe50f-d75c-422c-8c6c-1f9b5c4ba21f.jpg?1783913271",
+    "local_normal": "images/cards/card_teferi_tr.jpg",
+    "local_art": "images/cards/card_teferi_tr_art.jpg"
+  },
+  "card_nicol_bolas": {
+    "name": "Nicol Bolas, Dragon-God",
+    "normal_cdn": "https://cards.scryfall.io/normal/front/c/5/c5408607-af8f-48fe-bc40-32828d1976de.jpg?1783913282",
+    "art_cdn": "https://cards.scryfall.io/art_crop/front/c/5/c5408607-af8f-48fe-bc40-32828d1976de.jpg?1783913282",
+    "local_normal": "images/cards/card_nicol_bolas.jpg",
+    "local_art": "images/cards/card_nicol_bolas_art.jpg"
+  },
+  "card_sol_ring": {
+    "name": "Sol Ring",
+    "normal_cdn": "https://cards.scryfall.io/normal/front/f/c/fc817e07-c1f3-469f-9cf7-0945dea7400f.jpg?1793021181",
+    "art_cdn": "https://cards.scryfall.io/art_crop/front/f/c/fc817e07-c1f3-469f-9cf7-0945dea7400f.jpg?1793021181",
+    "local_normal": "images/cards/card_sol_ring.jpg",
+    "local_art": "images/cards/card_sol_ring_art.jpg"
+  },
+  "card_the_one_ring": {
+    "name": "The One Ring",
+    "normal_cdn": "https://cards.scryfall.io/normal/front/d/5/d5806e68-1054-458e-866d-1f2470f682b2.jpg?1790212038",
+    "art_cdn": "https://cards.scryfall.io/art_crop/front/d/5/d5806e68-1054-458e-866d-1f2470f682b2.jpg?1790212038",
+    "local_normal": "images/cards/card_the_one_ring.jpg",
+    "local_art": "images/cards/card_the_one_ring_art.jpg"
+  },
+  "card_black_lotus": {
+    "name": "Black Lotus",
+    "normal_cdn": "https://cards.scryfall.io/normal/front/b/d/bd8fa327-dd41-4737-8f19-2cf5eb1f7cdd.jpg?1783939332",
+    "art_cdn": "https://cards.scryfall.io/art_crop/front/b/d/bd8fa327-dd41-4737-8f19-2cf5eb1f7cdd.jpg?1783939332",
+    "local_normal": "images/cards/card_black_lotus.jpg",
+    "local_art": "images/cards/card_black_lotus_art.jpg"
+  },
+  "card_command_tower": {
+    "name": "Command Tower",
+    "normal_cdn": "https://cards.scryfall.io/normal/front/a/7/a73297d2-580c-4174-a427-265f6916d09f.jpg?1793021256",
+    "art_cdn": "https://cards.scryfall.io/art_crop/front/a/7/a73297d2-580c-4174-a427-265f6916d09f.jpg?1793021256",
+    "local_normal": "images/cards/card_command_tower.jpg",
+    "local_art": "images/cards/card_command_tower_art.jpg"
+  },
+  "card_scalding_tarn": {
+    "name": "Scalding Tarn",
+    "normal_cdn": "https://cards.scryfall.io/normal/front/7/1/71e491c5-8c07-449b-b2f1-ffa052e6d311.jpg?1783926793",
+    "art_cdn": "https://cards.scryfall.io/art_crop/front/7/1/71e491c5-8c07-449b-b2f1-ffa052e6d311.jpg?1783926793",
+    "local_normal": "images/cards/card_scalding_tarn.jpg",
+    "local_art": "images/cards/card_scalding_tarn_art.jpg"
+  },
+  "card_steam_vents": {
+    "name": "Steam Vents",
+    "normal_cdn": "https://cards.scryfall.io/normal/front/a/8/a83903c7-fd51-4526-aed2-359e946fea36.jpg?1784036844",
+    "art_cdn": "https://cards.scryfall.io/art_crop/front/a/8/a83903c7-fd51-4526-aed2-359e946fea36.jpg?1784036844",
+    "local_normal": "images/cards/card_steam_vents.jpg",
+    "local_art": "images/cards/card_steam_vents_art.jpg"
+  },
+  "card_island": {
+    "name": "Island",
+    "normal_cdn": "https://cards.scryfall.io/normal/front/1/3/1335d293-3dd2-4f13-bd2c-22181f4528ee.jpg?1791578424",
+    "art_cdn": "https://cards.scryfall.io/art_crop/front/1/3/1335d293-3dd2-4f13-bd2c-22181f4528ee.jpg?1791578424",
+    "local_normal": "images/cards/card_island.jpg",
+    "local_art": "images/cards/card_island_art.jpg"
+  },
+  "card_mountain": {
+    "name": "Mountain",
+    "normal_cdn": "https://cards.scryfall.io/normal/front/8/5/85177bd7-6c50-48da-b692-ae5fe7bd357c.jpg?1791578439",
+    "art_cdn": "https://cards.scryfall.io/art_crop/front/8/5/85177bd7-6c50-48da-b692-ae5fe7bd357c.jpg?1791578439",
+    "local_normal": "images/cards/card_mountain.jpg",
+    "local_art": "images/cards/card_mountain_art.jpg"
+  }
+}

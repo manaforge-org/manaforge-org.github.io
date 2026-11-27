@@ -1,0 +1,481 @@
+/* ============================================================
+   DECK BUILDER HEADER, TOOLBAR & DIALOGS
+   ============================================================ */
+
+.deck-builder-header {
+  padding: 8px 16px;
+  background: var(--md-sys-color-surface-container-low);
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.deck-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+}
+
+.deck-header-top-row {
+  min-height: 38px;
+}
+
+.deck-header-bottom-row {
+  min-height: 34px;
+}
+
+.deck-identity-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.deck-workspace-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--md-sys-color-on-surface);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+}
+
+.deck-meta-pill {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: var(--md-shape-corner-full);
+  background: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+  white-space: nowrap;
+}
+
+.deck-total-val {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--md-sys-color-tertiary);
+  white-space: nowrap;
+}
+
+.deck-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.deck-group-sort-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.deck-header-select {
+  height: 34px;
+  padding: 0 10px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+/* ============================================================
+   MOBILE MODE COMPACT DECK BUILDER HEADER
+   ============================================================ */
+.flutter-screen-wrapper.mobile-mode .deck-builder-header,
+.mobile-mode .deck-builder-header {
+  padding: 6px 10px !important;
+  gap: 6px !important;
+}
+
+.flutter-screen-wrapper.mobile-mode .deck-header-row,
+.mobile-mode .deck-header-row {
+  gap: 6px !important;
+  min-height: auto !important;
+}
+
+.flutter-screen-wrapper.mobile-mode .deck-workspace-back-btn,
+.mobile-mode .deck-workspace-back-btn {
+  width: 30px !important;
+  min-width: 30px !important;
+  height: 30px !important;
+  padding: 0 !important;
+  justify-content: center !important;
+  border-radius: 8px !important;
+}
+
+.flutter-screen-wrapper.mobile-mode .deck-workspace-back-btn .back-btn-text,
+.mobile-mode .deck-workspace-back-btn .back-btn-text {
+  display: none !important;
+}
+
+.flutter-screen-wrapper.mobile-mode .deck-identity-card,
+.mobile-mode .deck-identity-card {
+  gap: 5px !important;
+  min-width: 0 !important;
+  flex: 1 !important;
+}
+
+.flutter-screen-wrapper.mobile-mode .deck-workspace-title,
+.mobile-mode .deck-workspace-title {
+  font-size: 0.8rem !important;
+  max-width: 120px !important;
+}
+
+.flutter-screen-wrapper.mobile-mode #select-active-deck,
+.mobile-mode #select-active-deck {
+  height: 30px !important;
+  padding: 0 6px !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  min-width: 0 !important;
+  flex: 1 !important;
+  max-width: 130px !important;
+}
+
+.flutter-screen-wrapper.mobile-mode .deck-meta-pill,
+.mobile-mode .deck-meta-pill {
+  font-size: 0.68rem !important;
+  padding: 2px 6px !important;
+  height: 20px !important;
+  line-height: 16px !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+.flutter-screen-wrapper.mobile-mode .deck-total-val,
+.mobile-mode .deck-total-val {
+  font-size: 0.74rem !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+.flutter-screen-wrapper.mobile-mode #btn-deck-legality,
+.mobile-mode #btn-deck-legality,
+.flutter-screen-wrapper.mobile-mode #btn-deck-shopping,
+.mobile-mode #btn-deck-shopping {
+  display: none !important;
+}
+
+.flutter-screen-wrapper.mobile-mode .deck-header-actions,
+.mobile-mode .deck-header-actions {
+  gap: 4px !important;
+}
+
+.flutter-screen-wrapper.mobile-mode #btn-toggle-quick-add,
+.mobile-mode #btn-toggle-quick-add {
+  height: 30px !important;
+  padding: 0 8px !important;
+  font-size: 0.75rem !important;
+  gap: 4px !important;
+  border-radius: 15px !important;
+  white-space: nowrap !important;
+}
+
+.flutter-screen-wrapper.mobile-mode .deck-action-btn,
+.mobile-mode .deck-action-btn {
+  width: 28px !important;
+  height: 28px !important;
+  padding: 0 !important;
+}
+
+.flutter-screen-wrapper.mobile-mode .deck-mode-toggle.m3-segmented-button,
+.mobile-mode .deck-mode-toggle.m3-segmented-button {
+  height: 28px !important;
+  padding: 2px !important;
+  flex-shrink: 0 !important;
+}
+
+.flutter-screen-wrapper.mobile-mode .deck-mode-toggle .m3-segment-btn,
+.mobile-mode .deck-mode-toggle .m3-segment-btn {
+  height: 24px !important;
+  padding: 0 8px !important;
+  font-size: 0.72rem !important;
+  gap: 4px !important;
+}
+
+.flutter-screen-wrapper.mobile-mode .deck-group-sort-row,
+.mobile-mode .deck-group-sort-row {
+  gap: 4px !important;
+  flex: 1 !important;
+  justify-content: flex-end !important;
+  min-width: 0 !important;
+}
+
+.flutter-screen-wrapper.mobile-mode .deck-header-select,
+.mobile-mode .deck-header-select {
+  height: 28px !important;
+  padding: 0 4px !important;
+  font-size: 0.72rem !important;
+  min-width: 0 !important;
+  flex: 1 !important;
+  max-width: 110px !important;
+}
+
+@media (max-width: 650px) {
+  .deck-builder-header {
+    padding: 6px 10px !important;
+    gap: 6px !important;
+  }
+  .deck-header-row {
+    gap: 6px !important;
+    min-height: auto !important;
+  }
+  .deck-workspace-back-btn {
+    width: 30px !important;
+    min-width: 30px !important;
+    height: 30px !important;
+    padding: 0 !important;
+    justify-content: center !important;
+    border-radius: 8px !important;
+  }
+  .deck-workspace-back-btn .back-btn-text {
+    display: none !important;
+  }
+  .deck-identity-card {
+    gap: 5px !important;
+    min-width: 0 !important;
+    flex: 1 !important;
+  }
+  .deck-workspace-title {
+    font-size: 0.8rem !important;
+    max-width: 120px !important;
+  }
+  #select-active-deck {
+    height: 30px !important;
+    padding: 0 6px !important;
+    font-size: 0.78rem !important;
+    font-weight: 600 !important;
+    min-width: 0 !important;
+    flex: 1 !important;
+    max-width: 130px !important;
+  }
+  .deck-meta-pill {
+    font-size: 0.68rem !important;
+    padding: 2px 6px !important;
+    height: 20px !important;
+    line-height: 16px !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+  .deck-total-val {
+    font-size: 0.74rem !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+  #btn-deck-legality,
+  #btn-deck-shopping {
+    display: none !important;
+  }
+  .deck-header-actions {
+    gap: 4px !important;
+  }
+  #btn-toggle-quick-add {
+    height: 30px !important;
+    padding: 0 8px !important;
+    font-size: 0.75rem !important;
+    gap: 4px !important;
+    border-radius: 15px !important;
+    white-space: nowrap !important;
+  }
+  .deck-action-btn {
+    width: 28px !important;
+    height: 28px !important;
+    padding: 0 !important;
+  }
+  .deck-mode-toggle.m3-segmented-button {
+    height: 28px !important;
+    padding: 2px !important;
+    flex-shrink: 0 !important;
+  }
+  .deck-mode-toggle .m3-segment-btn {
+    height: 24px !important;
+    padding: 0 8px !important;
+    font-size: 0.72rem !important;
+    gap: 4px !important;
+  }
+  .deck-group-sort-row {
+    gap: 4px !important;
+    flex: 1 !important;
+    justify-content: flex-end !important;
+    min-width: 0 !important;
+  }
+  .deck-header-select {
+    height: 28px !important;
+    padding: 0 4px !important;
+    font-size: 0.72rem !important;
+    min-width: 0 !important;
+    flex: 1 !important;
+    max-width: 110px !important;
+  }
+}
+
+.deck-workspace-body {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  position: relative;
+  min-height: 0;
+}
+
+.deck-main-view-pane {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  min-width: 0;
+}
+
+/* Material 3 Dialog (Custom Categories & Confirmations) */
+.m3-dialog-scrim {
+  display: none;
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 300;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(3px);
+}
+
+.m3-dialog-scrim.open {
+  display: flex;
+}
+
+.m3-dialog {
+  background: var(--md-sys-color-surface-container-high);
+  border-radius: var(--md-shape-corner-extra-large);
+  max-width: 440px;
+  width: 90%;
+  box-shadow: var(--md-elevation-3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  animation: m3DialogPop 0.2s cubic-bezier(0.2, 0, 0, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.custom-group-dialog {
+  max-width: 440px;
+  width: 90%;
+}
+
+.create-deck-dialog {
+  max-width: 480px;
+  width: 92%;
+}
+
+@keyframes m3DialogPop {
+  from { transform: scale(0.92); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.m3-dialog-header {
+  padding: 16px 20px 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.m3-dialog-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--md-sys-color-on-surface);
+}
+
+.m3-dialog-content {
+  padding: 0 20px 16px 20px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+.m3-dialog-actions {
+  padding: 12px 20px 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  flex-shrink: 0;
+}
+
+/* Base Dialog Mobile Modes & Adjustments */
+.mobile-mode .m3-dialog,
+.flutter-screen-wrapper.mobile-mode .m3-dialog {
+  width: calc(100% - 20px) !important;
+  max-width: 366px !important;
+  max-height: calc(100% - 40px) !important;
+  margin: auto !important;
+  border-radius: 20px !important;
+}
+
+.mobile-mode .m3-dialog-header,
+.flutter-screen-wrapper.mobile-mode .m3-dialog-header {
+  padding: 10px 14px 6px 14px !important;
+}
+
+.mobile-mode .m3-dialog-title,
+.flutter-screen-wrapper.mobile-mode .m3-dialog-title {
+  font-size: 0.98rem !important;
+}
+
+.mobile-mode .m3-dialog-content,
+.flutter-screen-wrapper.mobile-mode .m3-dialog-content {
+  padding: 0 14px 10px 14px !important;
+}
+
+.mobile-mode .m3-dialog-actions,
+.flutter-screen-wrapper.mobile-mode .m3-dialog-actions {
+  padding: 8px 14px !important;
+  gap: 6px !important;
+}
+
+@media (max-width: 600px) {
+  .m3-dialog {
+    width: calc(100% - 20px) !important;
+    max-width: 366px !important;
+    max-height: calc(100% - 40px) !important;
+    margin: auto !important;
+    border-radius: 20px !important;
+  }
+  .m3-dialog-header {
+    padding: 10px 14px 6px 14px !important;
+  }
+  .m3-dialog-title {
+    font-size: 0.98rem !important;
+  }
+  .m3-dialog-content {
+    padding: 0 14px 10px 14px !important;
+  }
+  .m3-dialog-actions {
+    padding: 8px 14px !important;
+    gap: 6px !important;
+  }
+}
+
+.group-suggestion-chip {
+  height: 26px;
+  padding: 0 10px;
+  font-size: 0.72rem;
+  background: var(--md-sys-color-surface-container);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-shape-corner-full);
+  color: var(--md-sys-color-on-surface-variant);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.group-suggestion-chip:hover {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}

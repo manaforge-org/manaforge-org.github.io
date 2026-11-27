@@ -1,0 +1,1910 @@
+/* ============================================================
+   MANAFORGE UNIFIED TOOLBARS & FILTERS STYLESHEET
+   Standardizes search bars, filter toolbars, color buttons,
+   filter chips, dropdowns, and count pills across all screens.
+   ============================================================ */
+
+/* 1. UNIFIED TOOLBAR CONTAINERS */
+.cards-filter-toolbar,
+.set-filter-toolbar,
+.binder-filter-toolbar {
+  padding: 8px 16px;
+  background: var(--md-sys-color-surface-container);
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  box-sizing: border-box;
+}
+
+.decks-controls-row,
+.binders-controls-row,
+.precon-viewer-toolbar {
+  padding: 8px 16px;
+  background: var(--md-sys-color-surface-container);
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-height: 48px;
+  box-sizing: border-box;
+}
+
+/* 1b. FILTER TOOLBAR ROWS & QUICK FILTERS TRACK */
+.filter-toolbar-top-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.quick-filters-scroll-track {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  width: 100%;
+  transition: opacity 0.2s ease, max-height 0.25s ease;
+}
+
+.quick-filters-scroll-track.collapsed {
+  display: none !important;
+}
+
+/* Quick Filter Toggle Pill Button */
+.quick-filter-toggle-btn {
+  height: 34px;
+  padding: 0 10px;
+  border-radius: var(--md-shape-corner-full);
+  background: var(--md-sys-color-surface-container-high);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 0.74rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.quick-filter-toggle-btn:hover {
+  background: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface);
+  border-color: var(--md-sys-color-primary);
+}
+
+.quick-filter-toggle-btn.active {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  border-color: var(--md-sys-color-primary);
+}
+
+.quick-filter-active-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--md-sys-color-primary);
+  display: inline-block;
+  box-shadow: 0 0 4px var(--md-sys-color-primary);
+}
+
+/* 2. UNIFIED SEARCH BOXES */
+.cards-filter-search-box,
+.set-filter-search-box,
+.binder-filter-search-box,
+.decks-search-box,
+.binders-search-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 220px;
+  max-width: 360px;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.cards-filter-search-box > svg:first-child,
+.set-filter-search-box > svg:first-child,
+.binder-filter-search-box > svg:first-child,
+.decks-search-box > svg:first-child,
+.binders-search-box > svg:first-child {
+  position: absolute;
+  left: 10px;
+  color: var(--md-sys-color-on-surface-variant);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* 3. UNIFIED SEARCH INPUTS */
+.cards-filter-search-input,
+.set-filter-search-input,
+.binder-filter-search-input,
+.decks-search-input,
+.binders-search-input {
+  width: 100%;
+  height: 34px;
+  padding: 0 12px 0 32px;
+  border-radius: var(--md-shape-corner-full);
+  background: var(--md-sys-color-surface-container-high);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  color: var(--md-sys-color-on-surface);
+  font-size: 0.8rem;
+  font-family: var(--font-family);
+  outline: none;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.cards-filter-search-input:focus,
+.set-filter-search-input:focus,
+.binder-filter-search-input:focus,
+.decks-search-input:focus,
+.binders-search-input:focus {
+  border-color: var(--md-sys-color-primary);
+  background: var(--md-sys-color-surface-container-highest);
+  box-shadow: 0 0 0 2px rgba(103, 80, 164, 0.25);
+}
+
+.cards-filter-search-input::placeholder,
+.set-filter-search-input::placeholder,
+.binder-filter-search-input::placeholder,
+.decks-search-input::placeholder,
+.binders-search-input::placeholder {
+  color: var(--md-sys-color-on-surface-variant);
+  opacity: 0.85;
+}
+
+/* 4. UNIFIED ADVANCED FILTERS ACTION BUTTON */
+.m3-filter-btn,
+.set-filter-btn,
+.binder-filter-btn {
+  height: 34px;
+  padding: 0 10px;
+  border-radius: var(--md-shape-corner-full);
+  background: var(--md-sys-color-surface-container-high);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  color: var(--md-sys-color-on-surface);
+  font-size: 0.76rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+.m3-filter-btn:hover,
+.set-filter-btn:hover,
+.binder-filter-btn:hover {
+  background: var(--md-sys-color-surface-container-highest);
+  border-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-primary);
+}
+
+/* 5. UNIFIED MANA COLOR BUTTONS */
+.binder-filter-mana-row,
+.mana-symbols-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.mana-symbol-btn,
+.set-color-btn,
+.binder-color-btn,
+.m3-color-chip,
+.quick-color-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  opacity: 0.65;
+  transition: all 0.15s ease;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.mana-symbol-btn:hover,
+.set-color-btn:hover,
+.binder-color-btn:hover,
+.m3-color-chip:hover,
+.quick-color-btn:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.mana-symbol-btn.active,
+.set-color-btn.active,
+.binder-color-btn.active,
+.m3-color-chip.active,
+.quick-color-btn.active {
+  opacity: 1;
+  border-color: var(--md-sys-color-primary);
+  background: var(--md-sys-color-primary-container);
+  box-shadow: 0 0 6px rgba(103, 80, 164, 0.45);
+}
+
+/* 6. UNIFIED FILTER CHIPS */
+.binder-filter-chips,
+.decks-format-chips,
+.m3-chips-scroll-row,
+.binder-type-chips-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  overflow-x: auto;
+  flex-shrink: 0;
+}
+
+.m3-chip,
+.set-type-chip,
+.binder-type-chip,
+.m3-type-chip,
+.decks-format-chip,
+.binder-overview-chip,
+.quick-type-chip {
+  height: 30px;
+  padding: 0 11px;
+  border-radius: var(--md-shape-corner-full);
+  background: var(--md-sys-color-surface-container-high);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 0.76rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+.m3-chip:hover,
+.set-type-chip:hover,
+.binder-type-chip:hover,
+.m3-type-chip:hover,
+.decks-format-chip:hover,
+.binder-overview-chip:hover,
+.quick-type-chip:hover {
+  background: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface);
+}
+
+.m3-chip.active,
+.set-type-chip.active,
+.binder-type-chip.active,
+.m3-type-chip.active,
+.decks-format-chip.active,
+.binder-overview-chip.active,
+.quick-type-chip.active {
+  background: var(--md-sys-color-secondary-container);
+  border-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-secondary-container);
+  font-weight: 600;
+}
+
+/* 7. UNIFIED FILTER DROPDOWN SELECTS */
+.cards-filter-toolbar select.m3-input,
+.set-filter-toolbar select.m3-input,
+.binder-filter-toolbar select.m3-input,
+.decks-controls-row select.m3-input,
+.binders-controls-row select.m3-input {
+  height: 32px;
+  padding: 0 8px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  border-radius: var(--md-shape-corner-small);
+  background: var(--md-sys-color-surface-container-high);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  color: var(--md-sys-color-on-surface);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.cards-filter-toolbar select.m3-input:focus,
+.set-filter-toolbar select.m3-input:focus,
+.binder-filter-toolbar select.m3-input:focus,
+.decks-controls-row select.m3-input:focus,
+.binders-controls-row select.m3-input:focus {
+  border-color: var(--md-sys-color-primary);
+  background: var(--md-sys-color-surface-container-highest);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(103, 80, 164, 0.2);
+}
+
+/* 8. UNIFIED TOOLBAR DIVIDER */
+.filter-toolbar-divider {
+  height: 18px;
+  width: 1px;
+  background: var(--md-sys-color-outline-variant);
+  margin: 0 4px;
+  flex-shrink: 0;
+}
+
+/* 9. UNIFIED RESET BUTTON */
+.filter-toolbar-reset-btn,
+#btn-clear-cards-filters,
+#btn-clear-set-filters,
+#btn-clear-binder-filters {
+  height: 32px;
+  padding: 0 8px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--md-sys-color-primary);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  border-radius: var(--md-shape-corner-small);
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.filter-toolbar-reset-btn:hover,
+#btn-clear-cards-filters:hover,
+#btn-clear-set-filters:hover,
+#btn-clear-binder-filters:hover {
+  background: rgba(103, 80, 164, 0.12);
+}
+
+/* 10. UNIFIED MATCH COUNT PILL */
+.cards-filter-match-count,
+.set-filter-match-count,
+.binder-filter-match-count {
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 10px;
+  border-radius: var(--md-shape-corner-full);
+  background: var(--md-sys-color-surface-container-highest);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--md-sys-color-on-surface-variant);
+  white-space: nowrap;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* 11. SEARCH UNIQUE MODE TOGGLE SWITCH (CARDS VS PRINTS) */
+.m3-switch-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface);
+  padding: 0 10px;
+  border-radius: var(--md-shape-corner-full);
+  background: var(--md-sys-color-surface-container-high);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  height: 32px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.m3-switch-toggle:hover {
+  background: var(--md-sys-color-surface-container-highest);
+  border-color: var(--md-sys-color-outline);
+}
+
+.m3-switch-toggle input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  margin: 0;
+}
+
+.m3-switch-slider {
+  position: relative;
+  display: inline-block;
+  width: 32px;
+  height: 18px;
+  background-color: var(--md-sys-color-surface-container-highest);
+  border: 1.5px solid var(--md-sys-color-outline);
+  border-radius: 18px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-sizing: border-box;
+}
+
+.m3-switch-slider::before {
+  content: "";
+  position: absolute;
+  height: 10px;
+  width: 10px;
+  left: 2px;
+  top: 2.5px;
+  background-color: var(--md-sys-color-outline);
+  border-radius: 50%;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.m3-switch-toggle input:checked + .m3-switch-slider {
+  background-color: var(--md-sys-color-primary);
+  border-color: var(--md-sys-color-primary);
+}
+
+.m3-switch-toggle input:checked + .m3-switch-slider::before {
+  transform: translateX(14px);
+  background-color: var(--md-sys-color-on-primary);
+  height: 12px;
+  width: 12px;
+  top: 1.5px;
+  left: 1px;
+}
+
+.search-view-mode-toggle {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  background: var(--md-sys-color-surface-container-high);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-shape-corner-full);
+  padding: 2px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  gap: 2px;
+}
+
+.search-view-mode-toggle .m3-segment-btn {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: var(--md-shape-corner-full);
+  border: none;
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.search-view-mode-toggle .m3-segment-btn:hover {
+  color: var(--md-sys-color-on-surface);
+}
+
+.search-view-mode-toggle .m3-segment-btn.active {
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* 12. PRINTS PILL BADGE & DECK VERSION CHIP */
+.coll-badge.prints-pill {
+  background: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-primary);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  padding: 2px 7px;
+  border-radius: var(--md-shape-corner-full);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.coll-badge.prints-pill:hover {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  border-color: var(--md-sys-color-primary);
+}
+
+.deck-version-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: var(--md-sys-color-surface-container-high);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 0.70rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.deck-version-chip:hover {
+  background: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-primary);
+  border-color: var(--md-sys-color-primary);
+}
+
+.coll-badge.coll-linked-badge {
+  cursor: pointer;
+  transition: all 0.15s ease;
+  padding: 2px 7px;
+  border-radius: var(--md-shape-corner-full);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.coll-badge.coll-linked-badge.full {
+  background: rgba(76, 175, 80, 0.15);
+  color: #81c784;
+  border: 1px solid rgba(76, 175, 80, 0.35);
+}
+
+.coll-badge.coll-linked-badge.full:hover {
+  background: rgba(76, 175, 80, 0.25);
+  box-shadow: 0 0 6px rgba(76, 175, 80, 0.4);
+}
+
+.coll-badge.coll-linked-badge.partial {
+  background: rgba(255, 179, 0, 0.15);
+  color: #ffb74d;
+  border: 1px solid rgba(255, 179, 0, 0.35);
+}
+
+.coll-badge.coll-linked-badge.partial:hover {
+  background: rgba(255, 179, 0, 0.25);
+  box-shadow: 0 0 6px rgba(255, 179, 0, 0.4);
+}
+
+.coll-badge.coll-linked-badge.none {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--md-sys-color-on-surface-variant);
+  border: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.coll-badge.coll-linked-badge.none:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--md-sys-color-on-surface);
+}
+
+/* 13. ADVANCED FILTER SHEET SECTIONS & ATTRIBUTE CHIPS */
+.sheet-section-title {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--md-sys-color-primary);
+  margin: 14px 0 6px 0;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+
+/* 13b. MULTIPLE FILTER ROWS COMPONENT */
+.sheet-section-header-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 14px 0 6px 0;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sheet-section-subtitle-tag {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--md-sys-color-primary);
+  background: var(--md-sys-color-primary-container);
+  padding: 2px 8px;
+  border-radius: var(--md-shape-corner-full);
+  letter-spacing: 0.3px;
+}
+
+.sheet-filter-groups-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 6px;
+}
+
+/* Option 1: Compact Inline Filter Row */
+.sheet-inline-filter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--md-sys-color-surface-container);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-shape-corner-small);
+  padding: 4px 8px;
+  min-height: 38px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.sheet-inline-filter-row:hover {
+  border-color: var(--md-sys-color-outline);
+  background: var(--md-sys-color-surface-container-high);
+}
+
+.sheet-inline-field-label-wrap {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 90px;
+}
+
+.sheet-inline-field-name {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--md-sys-color-on-surface);
+  letter-spacing: 0.1px;
+}
+
+.sheet-inline-tokens-track {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
+}
+
+/* Condition Pill Token */
+.sheet-condition-pill {
+  display: inline-flex;
+  align-items: center;
+  background: var(--md-sys-color-surface-container-highest);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-shape-corner-full);
+  padding: 1px 4px 1px 6px;
+  height: 28px;
+  gap: 2px;
+  transition: all 0.15s ease;
+}
+
+.sheet-condition-pill:hover {
+  border-color: var(--md-sys-color-outline);
+}
+
+.sheet-condition-pill:focus-within {
+  border-color: var(--md-sys-color-primary);
+  box-shadow: 0 0 0 1px var(--md-sys-color-primary);
+}
+
+.sheet-pill-op-select {
+  border: none;
+  background: transparent;
+  font-weight: 700;
+  font-size: 0.76rem;
+  color: var(--md-sys-color-primary);
+  padding: 0 2px;
+  cursor: pointer;
+  outline: none;
+  height: 24px;
+}
+
+.sheet-pill-val-input {
+  border: none;
+  background: transparent;
+  font-weight: 600;
+  font-size: 0.76rem;
+  color: var(--md-sys-color-on-surface);
+  width: 44px;
+  min-width: 32px;
+  padding: 0 2px;
+  text-align: center;
+  outline: none;
+  height: 24px;
+}
+
+.sheet-pill-val-input::placeholder {
+  color: var(--md-sys-color-outline);
+  font-weight: 400;
+}
+
+.sheet-pill-remove-btn {
+  border: none;
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  cursor: pointer;
+  padding: 0 3px;
+  font-size: 0.95rem;
+  line-height: 1;
+  border-radius: var(--md-shape-corner-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.sheet-pill-remove-btn:hover {
+  color: #ff5252;
+  background: rgba(255, 82, 82, 0.15);
+}
+
+/* Same-Field Operator Toggle Pill (OR / AND) */
+.sheet-inline-op-toggle {
+  border: 1px solid var(--md-sys-color-outline-variant);
+  background: var(--md-sys-color-surface-container-highest);
+  border-radius: var(--md-shape-corner-full);
+  font-size: 0.62rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  color: var(--md-sys-color-primary);
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.15s ease;
+}
+
+.sheet-inline-op-toggle.or-mode {
+  color: #ffb74d;
+  background: rgba(255, 183, 77, 0.14);
+  border-color: rgba(255, 183, 77, 0.45);
+}
+
+.sheet-inline-op-toggle:hover {
+  filter: brightness(1.15);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* Add Token Button */
+.sheet-inline-add-token-btn {
+  border: 1px dashed var(--md-sys-color-outline-variant);
+  background: transparent;
+  border-radius: var(--md-shape-corner-full);
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--md-sys-color-primary);
+  transition: all 0.15s ease;
+}
+
+.sheet-inline-add-token-btn:hover {
+  background: var(--md-sys-color-primary-container);
+  border-color: var(--md-sys-color-primary);
+}
+
+/* Remove Field Button */
+.sheet-inline-remove-field-btn {
+  flex: 0 0 auto;
+  border: none;
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  cursor: pointer;
+  font-size: 1.15rem;
+  padding: 2px 6px;
+  border-radius: var(--md-shape-corner-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.sheet-inline-remove-field-btn:hover {
+  color: #ff5252;
+  background: rgba(255, 82, 82, 0.15);
+}
+
+/* AND Junction between different filter fields */
+.sheet-inline-and-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 3px 0;
+  height: 14px;
+  user-select: none;
+}
+
+.sheet-divider-line {
+  flex: 1;
+  height: 1px;
+  background: var(--md-sys-color-outline-variant);
+  opacity: 0.5;
+}
+
+.sheet-divider-and-pill {
+  font-size: 0.58rem;
+  font-weight: 800;
+  color: var(--md-sys-color-primary);
+  background: var(--md-sys-color-surface-container-highest);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-shape-corner-full);
+  padding: 0 7px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  line-height: 13px;
+}
+
+.sheet-add-field-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.sheet-add-field-select-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  max-width: 320px;
+}
+
+.sheet-add-field-select {
+  flex: 1;
+  height: 32px !important;
+  font-size: 0.76rem !important;
+  padding: 2px 8px !important;
+  border-radius: var(--md-shape-corner-extra-small) !important;
+}
+
+.btn-add-filter-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 12px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--md-sys-color-primary);
+  background: var(--md-sys-color-primary-container);
+  border: 1px solid var(--md-sys-color-primary);
+  border-radius: var(--md-shape-corner-small);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.btn-add-filter-group:hover {
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+.sheet-filter-presets-wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 6px 8px;
+  background: var(--md-sys-color-surface-container-low);
+  border-radius: var(--md-shape-corner-small);
+  font-size: 0.72rem;
+}
+
+.sheet-presets-label {
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface-variant);
+  margin-right: 2px;
+}
+
+.sheet-preset-chip {
+  background: var(--md-sys-color-surface-container-high);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  color: var(--md-sys-color-on-surface);
+  border-radius: var(--md-shape-corner-full);
+  padding: 2px 8px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.sheet-preset-chip:hover {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  border-color: var(--md-sys-color-primary);
+}
+
+/* Card Flags Compact Chips Row */
+.sheet-flags-chips-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 8px 0;
+}
+
+.sheet-flag-chip {
+  cursor: pointer;
+  position: relative;
+  user-select: none;
+  height: 28px !important;
+  padding: 0 10px !important;
+  font-size: 0.74rem !important;
+}
+
+.sheet-flag-chip:has(:checked),
+.sheet-flag-chip.active {
+  background: var(--md-sys-color-primary-container) !important;
+  border-color: var(--md-sys-color-primary) !important;
+  color: var(--md-sys-color-primary) !important;
+  font-weight: 600 !important;
+}
+
+.sheet-flag-hidden-input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Rarity M3 Multi-Select Filter Chips */
+.sheet-rarity-chips-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.sheet-rarity-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: var(--md-shape-corner-full);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.15s ease;
+}
+
+.sheet-rarity-chip:hover {
+  background: var(--md-sys-color-surface-container-highest);
+}
+
+.sheet-rarity-chip .rarity-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.sheet-rarity-chip .rarity-dot.common { background: #b0bec5; }
+.sheet-rarity-chip .rarity-dot.uncommon { background: #81d4fa; }
+.sheet-rarity-chip .rarity-dot.rare { background: #ffd54f; }
+.sheet-rarity-chip .rarity-dot.mythic { background: #ff7043; }
+
+.sheet-rarity-chip.active[data-rarity="common"] {
+  background: rgba(176, 190, 197, 0.16);
+  border-color: #b0bec5;
+  color: #eceff1;
+}
+
+.sheet-rarity-chip.active[data-rarity="uncommon"] {
+  background: rgba(129, 212, 250, 0.16);
+  border-color: #81d4fa;
+  color: #81d4fa;
+}
+
+.sheet-rarity-chip.active[data-rarity="rare"] {
+  background: rgba(255, 213, 79, 0.18);
+  border-color: #ffd54f;
+  color: #ffd54f;
+}
+
+.sheet-rarity-chip.active[data-rarity="mythic"] {
+  background: rgba(255, 112, 67, 0.18);
+  border-color: #ff7043;
+  color: #ff7043;
+}
+
+/* Quick Type Chips */
+.sheet-type-chips-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.sheet-type-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: var(--md-shape-corner-full);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.15s ease;
+}
+
+.sheet-type-chip:hover {
+  background: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface);
+}
+
+.sheet-type-chip.active {
+  background: var(--md-sys-color-primary-container);
+  border-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-primary);
+  font-weight: 700;
+}
+
+/* ============================================================
+   MATERIAL 3 UNIFIED TOKEN INPUT FIELD COMPONENT
+   Supports Card Types, Keywords, Sets, and Artists
+   ============================================================ */
+.m3-token-field-group {
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.m3-token-field-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.m3-token-input-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  min-height: 42px;
+  padding: 4px 8px;
+  background: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: 8px;
+  cursor: text;
+  position: relative;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  box-sizing: border-box;
+}
+
+.m3-token-input-container:focus-within {
+  border-color: var(--md-sys-color-primary);
+  box-shadow: 0 0 0 1px var(--md-sys-color-primary);
+  background: var(--md-sys-color-surface-container);
+}
+
+.m3-token-chips-track {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.m3-token-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 6px 0 8px;
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  font-size: 0.73rem;
+  font-weight: 500;
+  user-select: none;
+  animation: tokenChipFadeIn 0.15s ease-out;
+}
+
+@keyframes tokenChipFadeIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.m3-token-chip-text {
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.m3-token-chip-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: inherit;
+  opacity: 0.7;
+  cursor: pointer;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1;
+  transition: all 0.15s ease;
+}
+
+.m3-token-chip-remove:hover {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.m3-token-embedded-input {
+  flex: 1 1 110px;
+  min-width: 80px;
+  height: 28px;
+  padding: 0 4px;
+  border: none !important;
+  outline: none !important;
+  background: transparent !important;
+  color: var(--md-sys-color-on-surface);
+  font-family: inherit;
+  font-size: 0.8rem;
+  box-shadow: none !important;
+}
+
+.m3-token-embedded-input::placeholder {
+  color: var(--md-sys-color-on-surface-variant);
+  opacity: 0.7;
+}
+
+.m3-token-autocomplete-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: var(--md-sys-color-surface-container-high);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: 8px;
+  max-height: 210px;
+  overflow-y: auto;
+  z-index: 1050;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  scrollbar-width: thin;
+}
+
+.m3-token-autocomplete-dropdown::-webkit-scrollbar {
+  width: 6px;
+}
+
+.m3-token-autocomplete-dropdown::-webkit-scrollbar-thumb {
+  background: var(--md-sys-color-outline-variant);
+  border-radius: 4px;
+}
+
+.m3-token-autocomplete-item {
+  padding: 7px 12px;
+  font-size: 0.75rem;
+  color: var(--md-sys-color-on-surface);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.12s ease;
+  user-select: none;
+}
+
+.m3-token-autocomplete-item:hover,
+.m3-token-autocomplete-item.highlighted {
+  background: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-primary);
+}
+
+.m3-token-item-badge {
+  font-size: 0.65rem;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface-variant);
+  font-weight: 600;
+}
+
+/* Standardized Logic Toggle (AND / OR) */
+.sheet-group-logic-toggle {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--md-shape-corner-full);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  background: var(--md-sys-color-surface-container);
+  overflow: hidden;
+  height: 24px;
+}
+
+.sheet-logic-btn {
+  border: none;
+  background: transparent;
+  padding: 0 8px;
+  height: 100%;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--md-sys-color-on-surface-variant);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+  letter-spacing: 0.4px;
+}
+
+.sheet-logic-btn:hover {
+  color: var(--md-sys-color-on-surface);
+}
+
+.sheet-logic-btn.active {
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+.sheet-logic-btn.active.or-mode {
+  background: #ffb74d;
+  color: #1a1200;
+}
+
+.sheet-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.sheet-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+
+.sheet-keyword-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+/* 3b. KEYWORD SELECTOR & SEARCHABLE MULTI-SELECT STYLES */
+.sheet-selected-keywords-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--md-sys-color-surface-container);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-shape-corner-small);
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.sheet-selected-kw-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  flex: 1;
+}
+
+.sheet-selected-kw-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--md-shape-corner-full);
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  border: 1px solid var(--md-sys-color-primary);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.sheet-selected-kw-tag .btn-remove-kw {
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  font-size: 0.85rem;
+  line-height: 1;
+  padding: 0;
+  margin-left: 2px;
+  opacity: 0.75;
+  transition: opacity 0.15s ease;
+}
+
+.sheet-selected-kw-tag .btn-remove-kw:hover {
+  opacity: 1;
+}
+
+.sheet-clear-kw-btn {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--md-sys-color-error);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: background 0.15s ease;
+}
+
+.sheet-clear-kw-btn:hover {
+  background: rgba(255, 82, 82, 0.12);
+}
+
+.sheet-keyword-search-wrap {
+  width: 100%;
+  position: relative;
+  margin-top: 4px;
+}
+
+.sheet-keyword-search-wrap svg {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  color: var(--md-sys-color-on-surface-variant);
+  pointer-events: none;
+}
+
+.sheet-keyword-search-input {
+  padding-left: 30px !important;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.sheet-keyword-suggestions {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 0;
+  right: 0;
+  background: var(--md-sys-color-surface-container-high);
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: var(--md-shape-corner-small);
+  max-height: 200px;
+  overflow-y: auto;
+  z-index: 100;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+.sheet-kw-suggestion-item {
+  padding: 6px 12px;
+  font-size: 0.74rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.12s ease;
+  color: var(--md-sys-color-on-surface);
+}
+
+.sheet-kw-suggestion-item:hover {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.sheet-kw-suggestion-category {
+  font-size: 0.65rem;
+  color: var(--md-sys-color-on-surface-variant);
+  opacity: 0.8;
+}
+
+.sheet-prod-mana-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  background: var(--md-sys-color-surface-container-high);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.sheet-prod-mana-btn:hover {
+  background: var(--md-sys-color-surface-container-highest);
+}
+
+.sheet-prod-mana-btn.active {
+  outline: 2px solid var(--md-sys-color-primary);
+  background: var(--md-sys-color-primary-container);
+  border-color: var(--md-sys-color-primary);
+  box-shadow: 0 0 8px rgba(103, 80, 164, 0.4);
+}
+
+/* 14. CHOOSE DECK MODAL & CARDS */
+.choose-deck-dialog {
+  max-width: 520px;
+  width: 94vw;
+  max-height: 88vh;
+}
+
+.choose-deck-preview-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--md-sys-color-surface-container);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-shape-corner-medium);
+  padding: 8px 12px;
+  margin-bottom: 10px;
+}
+
+.choose-deck-thumb {
+  width: 38px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 4px;
+  background: var(--md-sys-color-surface-container-highest);
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.choose-deck-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--md-sys-color-surface-container);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-shape-corner-medium);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.choose-deck-item:hover {
+  background: var(--md-sys-color-surface-container-high);
+  border-color: var(--md-sys-color-primary);
+  transform: translateY(-1px);
+}
+
+.choose-deck-item-cover {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: var(--md-sys-color-surface-container-highest);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--md-sys-color-primary);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.choose-deck-item-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.choose-deck-item-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--md-sys-color-on-surface);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.choose-deck-item-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  color: var(--md-sys-color-on-surface-variant);
+  flex-wrap: wrap;
+}
+
+.choose-deck-badge {
+  padding: 1px 6px;
+  border-radius: 10px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  background: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.choose-deck-badge.active {
+  background: rgba(106, 85, 163, 0.25);
+  color: #ceb7ff;
+  border: 1px solid rgba(206, 183, 255, 0.3);
+}
+
+.choose-deck-badge.in-deck {
+  background: rgba(98, 217, 208, 0.18);
+  color: #62d9d0;
+}
+
+.choose-deck-item-action {
+  flex-shrink: 0;
+}
+
+/* Choose Deck Mobile Adjustments */
+.mobile-mode .choose-deck-dialog,
+.flutter-screen-wrapper.mobile-mode .choose-deck-dialog {
+  width: calc(100% - 20px) !important;
+  max-width: 366px !important;
+  max-height: calc(100% - 40px) !important;
+  border-radius: 20px !important;
+}
+
+.mobile-mode .choose-deck-preview-card,
+.flutter-screen-wrapper.mobile-mode .choose-deck-preview-card {
+  padding: 6px 8px !important;
+  gap: 8px !important;
+  margin-bottom: 8px !important;
+}
+
+.mobile-mode .choose-deck-thumb,
+.flutter-screen-wrapper.mobile-mode .choose-deck-thumb {
+  width: 32px !important;
+  height: 44px !important;
+}
+
+.mobile-mode #choose-deck-card-title,
+.flutter-screen-wrapper.mobile-mode #choose-deck-card-title {
+  font-size: 0.8rem !important;
+}
+
+.mobile-mode #choose-deck-card-type,
+.flutter-screen-wrapper.mobile-mode #choose-deck-card-type {
+  font-size: 0.68rem !important;
+}
+
+.mobile-mode .choose-deck-list,
+.flutter-screen-wrapper.mobile-mode .choose-deck-list {
+  max-height: 220px !important;
+  gap: 6px !important;
+}
+
+.mobile-mode .choose-deck-item,
+.flutter-screen-wrapper.mobile-mode .choose-deck-item {
+  padding: 6px 8px !important;
+  gap: 8px !important;
+}
+
+.mobile-mode .choose-deck-item-cover,
+.flutter-screen-wrapper.mobile-mode .choose-deck-item-cover {
+  width: 34px !important;
+  height: 34px !important;
+  font-size: 0.72rem !important;
+  border-radius: 6px !important;
+}
+
+.mobile-mode .choose-deck-item-title,
+.flutter-screen-wrapper.mobile-mode .choose-deck-item-title {
+  font-size: 0.8rem !important;
+}
+
+.mobile-mode .choose-deck-item-meta,
+.flutter-screen-wrapper.mobile-mode .choose-deck-item-meta {
+  font-size: 0.66rem !important;
+  gap: 4px !important;
+}
+
+@media (max-width: 600px) {
+  .choose-deck-dialog {
+    width: calc(100% - 20px) !important;
+    max-width: 366px !important;
+    max-height: calc(100% - 40px) !important;
+    border-radius: 20px !important;
+  }
+  .choose-deck-preview-card {
+    padding: 6px 8px !important;
+    gap: 8px !important;
+    margin-bottom: 8px !important;
+  }
+  .choose-deck-thumb {
+    width: 32px !important;
+    height: 44px !important;
+  }
+  #choose-deck-card-title {
+    font-size: 0.8rem !important;
+  }
+  #choose-deck-card-type {
+    font-size: 0.68rem !important;
+  }
+  .choose-deck-list {
+    max-height: 220px !important;
+    gap: 6px !important;
+  }
+  .choose-deck-item {
+    padding: 6px 8px !important;
+    gap: 8px !important;
+  }
+  .choose-deck-item-cover {
+    width: 34px !important;
+    height: 34px !important;
+    font-size: 0.72rem !important;
+    border-radius: 6px !important;
+  }
+  .choose-deck-item-title {
+    font-size: 0.8rem !important;
+  }
+  .choose-deck-item-meta {
+    font-size: 0.66rem !important;
+    gap: 4px !important;
+  }
+}
+
+/* ============================================================
+   MOBILE MODE TOOLBAR RESPONSIVENESS & QUICK FILTERS
+   ============================================================ */
+.mobile-mode .cards-filter-toolbar,
+.flutter-screen-wrapper.mobile-mode .cards-filter-toolbar,
+.mobile-mode .set-filter-toolbar,
+.flutter-screen-wrapper.mobile-mode .set-filter-toolbar,
+.mobile-mode .binder-filter-toolbar,
+.flutter-screen-wrapper.mobile-mode .binder-filter-toolbar {
+  padding: 6px 10px !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 6px !important;
+  min-height: auto !important;
+}
+
+.mobile-mode .filter-toolbar-top-row,
+.flutter-screen-wrapper.mobile-mode .filter-toolbar-top-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  width: 100% !important;
+}
+
+.mobile-mode .cards-filter-search-box,
+.flutter-screen-wrapper.mobile-mode .cards-filter-search-box,
+.mobile-mode .set-filter-search-box,
+.flutter-screen-wrapper.mobile-mode .set-filter-search-box,
+.mobile-mode .binder-filter-search-box,
+.flutter-screen-wrapper.mobile-mode .binder-filter-search-box {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+}
+
+.mobile-mode .cards-filter-search-input,
+.flutter-screen-wrapper.mobile-mode .cards-filter-search-input,
+.mobile-mode .set-filter-search-input,
+.flutter-screen-wrapper.mobile-mode .set-filter-search-input,
+.mobile-mode .binder-filter-search-input,
+.flutter-screen-wrapper.mobile-mode .binder-filter-search-input {
+  height: 32px !important;
+  font-size: 0.74rem !important;
+  padding: 0 10px 0 28px !important;
+}
+
+.mobile-mode .cards-filter-search-box > svg:first-child,
+.flutter-screen-wrapper.mobile-mode .cards-filter-search-box > svg:first-child,
+.mobile-mode .set-filter-search-box > svg:first-child,
+.flutter-screen-wrapper.mobile-mode .set-filter-search-box > svg:first-child,
+.mobile-mode .binder-filter-search-box > svg:first-child,
+.flutter-screen-wrapper.mobile-mode .binder-filter-search-box > svg:first-child {
+  left: 8px !important;
+  width: 13px !important;
+  height: 13px !important;
+}
+
+.mobile-mode .m3-filter-btn,
+.flutter-screen-wrapper.mobile-mode .m3-filter-btn,
+.mobile-mode .set-filter-btn,
+.flutter-screen-wrapper.mobile-mode .set-filter-btn,
+.mobile-mode .binder-filter-btn,
+.flutter-screen-wrapper.mobile-mode .binder-filter-btn,
+.mobile-mode .quick-filter-toggle-btn,
+.flutter-screen-wrapper.mobile-mode .quick-filter-toggle-btn {
+  height: 32px !important;
+  padding: 0 8px !important;
+  font-size: 0.72rem !important;
+  gap: 4px !important;
+}
+
+.mobile-mode .cards-filter-match-count,
+.flutter-screen-wrapper.mobile-mode .cards-filter-match-count,
+.mobile-mode .set-filter-match-count,
+.flutter-screen-wrapper.mobile-mode .set-filter-match-count,
+.mobile-mode .binder-filter-match-count,
+.flutter-screen-wrapper.mobile-mode .binder-filter-match-count {
+  height: 26px !important;
+  padding: 0 6px !important;
+  font-size: 0.68rem !important;
+  margin-left: auto !important;
+  flex-shrink: 0 !important;
+}
+
+.mobile-mode .quick-filters-scroll-track,
+.flutter-screen-wrapper.mobile-mode .quick-filters-scroll-track {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  scrollbar-width: none !important;
+  align-items: center !important;
+  gap: 6px !important;
+  width: 100% !important;
+  padding: 2px 2px 4px 2px !important;
+  box-sizing: border-box !important;
+}
+
+.mobile-mode .quick-filters-scroll-track::-webkit-scrollbar,
+.flutter-screen-wrapper.mobile-mode .quick-filters-scroll-track::-webkit-scrollbar {
+  display: none !important;
+}
+
+.mobile-mode .quick-filters-scroll-track > *,
+.flutter-screen-wrapper.mobile-mode .quick-filters-scroll-track > * {
+  flex-shrink: 0 !important;
+}
+
+.mobile-mode .quick-filters-scroll-track.collapsed,
+.flutter-screen-wrapper.mobile-mode .quick-filters-scroll-track.collapsed {
+  display: none !important;
+}
+
+.mobile-mode .decks-controls-row,
+.flutter-screen-wrapper.mobile-mode .decks-controls-row,
+.mobile-mode .binders-controls-row,
+.flutter-screen-wrapper.mobile-mode .binders-controls-row {
+  padding: 6px 10px !important;
+  gap: 6px !important;
+}
+
+.mobile-mode .decks-search-box,
+.flutter-screen-wrapper.mobile-mode .decks-search-box,
+.mobile-mode .binders-search-box,
+.flutter-screen-wrapper.mobile-mode .binders-search-box {
+  min-width: 0 !important;
+  max-width: none !important;
+  flex: 1 1 100% !important;
+}
+
+.mobile-mode .decks-format-chips,
+.flutter-screen-wrapper.mobile-mode .decks-format-chips,
+.mobile-mode .binder-type-chips-filter,
+.flutter-screen-wrapper.mobile-mode .binder-type-chips-filter {
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  scrollbar-width: none !important;
+  flex: 1 1 auto !important;
+}
+
+@media (max-width: 600px) {
+  .cards-filter-toolbar,
+  .set-filter-toolbar,
+  .binder-filter-toolbar {
+    padding: 6px 10px !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 6px !important;
+    min-height: auto !important;
+  }
+
+  .filter-toolbar-top-row {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    width: 100% !important;
+  }
+
+  .cards-filter-search-box,
+  .set-filter-search-box,
+  .binder-filter-search-box {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+
+  .cards-filter-search-input,
+  .set-filter-search-input,
+  .binder-filter-search-input {
+    height: 32px !important;
+    font-size: 0.74rem !important;
+    padding: 0 10px 0 28px !important;
+  }
+
+  .cards-filter-search-box > svg:first-child,
+  .set-filter-search-box > svg:first-child,
+  .binder-filter-search-box > svg:first-child {
+    left: 8px !important;
+    width: 13px !important;
+    height: 13px !important;
+  }
+
+  .m3-filter-btn,
+  .set-filter-btn,
+  .binder-filter-btn,
+  .quick-filter-toggle-btn {
+    height: 32px !important;
+    padding: 0 8px !important;
+    font-size: 0.72rem !important;
+    gap: 4px !important;
+  }
+
+  .cards-filter-match-count,
+  .set-filter-match-count,
+  .binder-filter-match-count {
+    height: 26px !important;
+    padding: 0 6px !important;
+    font-size: 0.68rem !important;
+    margin-left: auto !important;
+    flex-shrink: 0 !important;
+  }
+
+  .quick-filters-scroll-track {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    align-items: center !important;
+    gap: 6px !important;
+    width: 100% !important;
+    padding: 2px 2px 4px 2px !important;
+    box-sizing: border-box !important;
+  }
+
+  .quick-filters-scroll-track::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .quick-filters-scroll-track > * {
+    flex-shrink: 0 !important;
+  }
+
+  .quick-filters-scroll-track.collapsed {
+    display: none !important;
+  }
+
+  .decks-format-chips,
+  .binder-type-chips-filter {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+  }
+
+  .sheet-inline-filter-row {
+    flex-wrap: wrap !important;
+    padding: 4px 6px !important;
+    gap: 4px !important;
+  }
+
+  .sheet-inline-field-label-wrap {
+    min-width: 70px !important;
+  }
+
+  .sheet-add-field-select-wrap {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+}
+
+/* ============================================================
+   SCRYFALL LIVE IMAGE RATE-LIMITED LOADER STYLES
+   ============================================================ */
+.scryfall-card-img {
+  transition: opacity 0.25s ease-in-out;
+}
+
+.scryfall-card-img.scryfall-loaded {
+  opacity: 1;
+}

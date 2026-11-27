@@ -1,0 +1,207 @@
+/* ============================================================
+   SEARCH VIEW & CARD CATALOG (TAB 1)
+   ============================================================ */
+
+.m3-search-header-area {
+  padding: 12px 16px;
+  background: var(--md-sys-color-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* Material 3 SearchBar widget */
+.m3-search-bar {
+  height: 52px;
+  background: var(--md-sys-color-surface-container-high);
+  border-radius: var(--md-shape-corner-full);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 12px;
+  box-shadow: var(--md-elevation-1);
+}
+
+.m3-search-bar svg {
+  color: var(--md-sys-color-on-surface-variant);
+  flex-shrink: 0;
+}
+
+.m3-search-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--md-sys-color-on-surface);
+  font-size: 0.95rem;
+  font-family: var(--font-family);
+}
+
+.m3-search-input::placeholder {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Filter Action Button with Badge inside SearchBar */
+.m3-filter-btn {
+  background: var(--md-sys-color-surface-container);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  color: var(--md-sys-color-on-surface);
+  height: 36px;
+  padding: 0 12px;
+  border-radius: var(--md-shape-corner-full);
+  font-size: 0.8rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.m3-filter-btn:hover {
+  background: var(--md-sys-color-surface-container-highest);
+}
+
+/* Material 3 Chips Horizontal Scroll (ListView.horizontal of FilterChip) */
+.m3-chips-scroll-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.m3-chips-scroll-row::-webkit-scrollbar {
+  display: none;
+}
+
+.m3-chip .color-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+/* Material 3 SegmentedButton widget */
+.m3-segmented-button {
+  display: inline-flex;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-shape-corner-full);
+  overflow: hidden;
+  height: 36px;
+}
+
+.m3-segment-btn {
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--md-sys-color-outline-variant);
+  color: var(--md-sys-color-on-surface-variant);
+  padding: 0 14px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.m3-segment-btn:last-child {
+  border-right: none;
+}
+
+.m3-segment-btn.active {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  font-weight: 600;
+}
+
+/* Flutter Card Grid (GridView.builder) */
+.m3-grid-viewport {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 16px;
+}
+
+.m3-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 14px;
+}
+
+.flutter-screen-wrapper.web-mode .m3-card-grid {
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 18px;
+}
+
+/* Flutter Card widget (Material 3 Card) */
+.m3-card {
+  background: var(--md-sys-color-surface-container-low);
+  border-radius: var(--md-shape-corner-medium);
+  overflow: hidden;
+  box-shadow: var(--md-elevation-1);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.2s ease;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.m3-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--md-elevation-2);
+  background: var(--md-sys-color-surface-container);
+}
+
+.m3-card-media {
+  width: 100%;
+  aspect-ratio: 5 / 7;
+  position: relative;
+  background: #0f0c18;
+  overflow: hidden;
+}
+
+.m3-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.m3-card-content {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.m3-card-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.m3-card-subtitle {
+  font-size: 0.72rem;
+  color: var(--md-sys-color-on-surface-variant);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.m3-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+
+.m3-price-tag {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--md-sys-color-tertiary);
+}

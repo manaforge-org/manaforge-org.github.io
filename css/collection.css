@@ -1,0 +1,478 @@
+/* ============================================================
+   COLLECTION BINDERS & 3x3 SHEET (TAB 2)
+   ============================================================ */
+
+.binder-sheet-container {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 16px;
+}
+
+.binder-m3-page {
+  background: var(--md-sys-color-surface-container);
+  border-radius: var(--md-shape-corner-large);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  padding: 16px;
+  max-width: 1100px;
+  width: 100%;
+  box-shadow: var(--md-elevation-2);
+  margin: 0 auto;
+  transition: max-width 0.25s ease;
+}
+
+.binder-m3-grid {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+  width: 100%;
+}
+
+/* Individual Binder Grid Sizes */
+.binder-m3-grid.binder-grid-2x2 {
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 580px;
+  margin: 12px auto 0 auto;
+  gap: 14px;
+}
+
+.binder-m3-grid.binder-grid-3x3 {
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 840px;
+  margin: 12px auto 0 auto;
+  gap: 12px;
+}
+
+.binder-m3-grid.binder-grid-4x3 {
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 1060px;
+  margin: 12px auto 0 auto;
+  gap: 12px;
+}
+
+.binder-m3-grid.binder-grid-4x4 {
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 1060px;
+  margin: 12px auto 0 auto;
+  gap: 10px;
+}
+
+/* Unrestricted Single-Page Card Box Grid (No pocket restrictions, all on one page) */
+.binder-m3-grid.binder-unrestricted-grid {
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  max-width: 1200px;
+  margin: 12px auto 0 auto;
+  gap: 14px;
+}
+
+.mobile-mode .binder-m3-grid {
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 8px;
+}
+
+.binder-m3-slot {
+  aspect-ratio: 5 / 7;
+  background: var(--md-sys-color-surface-container-lowest);
+  border-radius: var(--md-shape-corner-small);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.binder-m3-slot:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.binder-m3-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Empty Pocket Slot on Binder Page */
+.binder-empty-slot {
+  aspect-ratio: 5 / 7;
+  border: 2px dashed rgba(255, 255, 255, 0.14);
+  border-radius: var(--md-shape-corner-small);
+  background: rgba(255, 255, 255, 0.02);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  color: var(--md-sys-color-on-surface-variant);
+  user-select: none;
+}
+
+.binder-empty-slot:hover {
+  border-color: var(--md-sys-color-primary);
+  background: rgba(103, 80, 164, 0.09);
+  color: var(--md-sys-color-primary);
+  transform: translateY(-2px);
+}
+
+.binder-empty-slot-plus {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--md-sys-color-surface-container-high);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.binder-empty-slot:hover .binder-empty-slot-plus {
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  transform: scale(1.1);
+}
+
+.binder-empty-slot-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+/* Pocket Index Badge (#1, #2...) */
+.binder-slot-index-pill {
+  background: rgba(0, 0, 0, 0.85);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  pointer-events: none;
+}
+
+.binder-empty-slot .binder-slot-index-pill {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  z-index: 6;
+}
+
+/* Dump Action Card inside Card Box */
+.binder-dump-action-card {
+  aspect-ratio: 5 / 7;
+  border: 2px dashed rgba(76, 175, 80, 0.35);
+  border-radius: var(--md-shape-corner-small);
+  background: rgba(76, 175, 80, 0.04);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #81c784;
+}
+
+.binder-dump-action-card:hover {
+  border-color: #81c784;
+  background: rgba(76, 175, 80, 0.12);
+  transform: translateY(-2px);
+}
+
+/* Page Navigation Group in Viewer */
+.binder-page-nav-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--md-sys-color-surface-container);
+  padding: 2px 6px;
+  border-radius: var(--md-shape-corner-full);
+  border: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.binder-page-jump-select {
+  height: 30px;
+  padding: 0 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: transparent;
+  border: none;
+  color: var(--md-sys-color-on-surface);
+  cursor: pointer;
+  outline: none;
+}
+
+/* ============================================================
+   COLLECTION POCKET BADGES & BINDER STATS
+   ============================================================ */
+.binder-stats-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 14px;
+  background: var(--md-sys-color-surface-container);
+  border-radius: var(--md-shape-corner-medium);
+  font-size: 0.78rem;
+  color: var(--md-sys-color-on-surface-variant);
+  flex-wrap: wrap;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  margin-bottom: 12px;
+}
+
+.binder-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.binder-stat-pill b {
+  color: var(--md-sys-color-on-surface);
+}
+
+.binder-slot-badges {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  right: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.binder-slot-badges-left {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.binder-group-tag {
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(103, 80, 164, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  letter-spacing: 0.2px;
+}
+
+.binder-condition-tag {
+  font-size: 0.62rem;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  letter-spacing: 0.3px;
+}
+
+.binder-condition-tag.nm {
+  border-color: #81c784;
+  color: #81c784;
+}
+
+.binder-condition-tag.lp {
+  border-color: #ffb74d;
+  color: #ffb74d;
+}
+
+.binder-condition-tag.mp,
+.binder-condition-tag.hp,
+.binder-condition-tag.dmg {
+  border-color: #e57373;
+  color: #e57373;
+}
+
+
+.binder-slot-bottom-bar {
+  position: absolute;
+  bottom: 4px;
+  left: 4px;
+  right: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.binder-count-pill {
+  background: rgba(0, 0, 0, 0.85);
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 3px;
+  color: #fff;
+}
+
+.binder-price-pill {
+  background: rgba(20, 18, 30, 0.88);
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: var(--md-sys-color-tertiary);
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Checked Out to Deck Styles */
+.binder-m3-slot.is-checked-out {
+  border: 1px dashed rgba(255, 183, 77, 0.7);
+  background: rgba(255, 152, 0, 0.05);
+}
+
+.binder-m3-slot.is-checked-out img {
+  opacity: 0.68;
+  filter: saturate(0.85);
+}
+
+.binder-m3-slot.is-checked-out:hover {
+  border-color: #ffb74d;
+  box-shadow: 0 4px 14px rgba(255, 152, 0, 0.3);
+}
+
+.binder-checked-out-tag {
+  font-size: 0.60rem;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: #e65100;
+  border: 1px solid #ff9800;
+  color: #fff;
+  letter-spacing: 0.2px;
+}
+
+.binder-in-deck-tag {
+  font-size: 0.60rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(33, 150, 243, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  max-width: 90px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: inline-block;
+}
+
+.binder-in-deck-pill {
+  background: rgba(33, 150, 243, 0.9);
+  font-size: 0.62rem;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 3px;
+  color: #fff;
+  margin-left: 2px;
+}
+
+.btn-binder-return-slot {
+  pointer-events: auto;
+  height: 22px;
+  padding: 0 6px;
+  font-size: 0.64rem;
+  font-weight: 700;
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  transition: all 0.15s ease;
+}
+
+.btn-binder-return-slot:hover {
+  filter: brightness(1.15);
+  transform: scale(1.04);
+}
+
+/* ============================================================
+   BINDER & CARD BOX GROUPING SECTIONS
+   ============================================================ */
+
+.binder-group-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+.binder-m3-grid.binder-grouped-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 1200px;
+  margin: 12px auto 0 auto;
+}
+
+.binder-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  background: var(--md-sys-color-surface-container-high);
+  border-radius: var(--md-shape-corner-medium);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-left: 4px solid var(--md-sys-color-primary);
+}
+
+.binder-group-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.binder-group-header-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--md-sys-color-on-surface);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.binder-group-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.binder-group-header-count {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--md-shape-corner-full);
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface-variant);
+  border: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.binder-group-header-val {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--md-sys-color-tertiary);
+}
+
+.binder-group-subgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 12px;
+  width: 100%;
+}

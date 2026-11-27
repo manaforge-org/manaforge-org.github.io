@@ -1,38 +1,2714 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
-  <base href="/">
-
   <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="Manaforge mobile application">
-
-  <!-- iOS meta tags & icons -->
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="manaforge_mobile">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
-
-  <title>manaforge_mobile</title>
-  <link rel="manifest" href="manifest.json">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sparkbinder — Flutter App Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Mana Font by Andrew Gioia -->
+  <link rel="stylesheet" href="mana-font/css/mana.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mana-font@latest/css/mana.min.css">
+  <link rel="stylesheet" href="style.css?v=40">
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
 </head>
 <body>
-  <script src="flutter_bootstrap.js" async></script>
+
+  <!-- Top Host Bar & Flutter Device Frame Switcher -->
+  <div class="flutter-viewport-host">
+    <div class="flutter-brand">
+      <img src="logo.svg" alt="Sparkbinder">
+      <span class="flutter-brand-text">Sparkbinder</span>
+      <span class="flutter-pill-tag">Flutter M3</span>
+    </div>
+
+    <!-- Toggle between Mobile Phone App preview and Flutter Web preview -->
+    <div class="device-toggle-group">
+      <button class="device-btn active" id="btn-device-web" data-device="web">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+        Flutter Web App
+      </button>
+      <button class="device-btn" id="btn-device-mobile" data-device="mobile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+        Flutter Mobile App
+      </button>
+    </div>
+
+    <!-- Screen Mode Actions -->
+    <div></div>
+  </div>
+
+  <!-- Screen Wrapper (Switches between Mobile Frame and Responsive Web) -->
+  <div class="flutter-screen-wrapper web-mode" id="screen-wrapper">
+    <!-- Flutter Scaffold Widget -->
+    <div class="flutter-app-scaffold" id="flutter-scaffold">
+      
+      <!-- Mobile Phone Status Bar & Notch (Shown in Mobile Mode) -->
+      <div class="mobile-status-bar">
+        <span>9:41</span>
+        <div class="mobile-notch"></div>
+        <div style="display: flex; gap: 4px; font-size: 0.75rem;">
+          <span>5G</span>
+          <span>100%</span>
+        </div>
+      </div>
+
+      <!-- Flutter Material 3 AppBar -->
+      <header class="flutter-app-bar">
+        <div class="app-bar-leading">
+          <h2 class="app-bar-title" id="app-bar-title-text">Cards</h2>
+        </div>
+
+        <div class="app-bar-actions">
+          <div class="app-bar-collection-stats" id="header-collection-stats" style="display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--md-sys-color-on-surface-variant); margin-right: 4px;">
+            <span>Collection: <b style="color: var(--md-sys-color-on-surface);" id="global-card-count">1,842</b></span>
+            <span>•</span>
+            <span style="color: var(--md-sys-color-tertiary); font-weight: 700;" id="global-card-val">$9,754.20</span>
+          </div>
+
+          <!-- Trade Calculator Button -->
+          <button class="app-bar-pill-btn" id="btn-open-trade-calc" title="Open In-Person Trade Calculator">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+            <span>Trade</span>
+          </button>
+
+          <!-- Portfolio Trends Button -->
+          <button class="app-bar-pill-btn" id="btn-open-portfolio" title="Collection Market Valuation & Daily Movers">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+            <span>Portfolio</span>
+          </button>
+
+          <!-- Offline Sync Status Pill -->
+          <button class="powersync-status-pill synced" id="btn-powersync-status" title="Sync Status & Local Storage">
+            <span class="sync-dot"></span>
+            <span class="sync-label" id="powersync-status-label">Synchronized</span>
+          </button>
+
+          <!-- Settings Button -->
+          <button class="app-bar-pill-btn" id="btn-open-settings" title="Settings & Preferences">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            <span>Settings</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Flutter Scaffold Body -->
+      <div class="flutter-scaffold-body">
+
+        <!-- Flutter Web Navigation Rail (Left side on Web / Tablet) -->
+        <nav class="flutter-nav-rail">
+          <button class="nav-rail-destination active" data-target="view-search">
+            <div class="nav-rail-icon-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </div>
+            <span class="nav-rail-label">Cards</span>
+          </button>
+
+          <button class="nav-rail-destination" data-target="view-collection">
+            <div class="nav-rail-icon-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+            </div>
+            <span class="nav-rail-label">Binders</span>
+          </button>
+
+          <button class="nav-rail-destination" data-target="view-deckbuilder">
+            <div class="nav-rail-icon-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+            </div>
+            <span class="nav-rail-label">Decks</span>
+          </button>
+
+          <button class="nav-rail-destination" data-target="view-settings" id="nav-rail-btn-settings" title="Settings">
+            <div class="nav-rail-icon-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            </div>
+            <span class="nav-rail-label">Settings</span>
+          </button>
+        </nav>
+
+        <!-- ========================================================
+             TAB 1: CARD SEARCH & DATABASE (FLUTTER M3)
+             ======================================================== -->
+        <section class="scaffold-view-content active" id="view-search">
+          <!-- Top Tab Switcher: Search All Cards vs Browse Sets -->
+          <div style="padding: 10px 16px 0 16px; background: var(--md-sys-color-surface); display: flex; align-items: center; justify-content: space-between;">
+            <div class="m3-segmented-button-group">
+              <button class="m3-segmented-btn active" id="btn-tab-cards-search" title="Search all cards in database">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <span>All Cards</span>
+                <span class="m3-pill-badge" id="cards-search-tab-count">32</span>
+              </button>
+              <button class="m3-segmented-btn" id="btn-tab-cards-sets" title="Browse Magic: The Gathering sets & expansions">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                <span>Browse Sets</span>
+                <span class="m3-pill-badge" id="cards-sets-tab-count">8</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 1. SEARCH ALL CARDS CONTAINER -->
+          <div id="cards-search-container" style="display: flex; flex-direction: column; flex: 1; overflow: hidden;">
+            <!-- Unified Cards Filter Toolbar -->
+            <div class="cards-filter-toolbar">
+              <!-- Top Primary Row: Search Bar + Advanced Filters Button + Quick Filter Toggle -->
+              <div class="filter-toolbar-top-row">
+                <div class="cards-filter-search-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                  <input type="text" id="main-search-input" class="cards-filter-search-input" placeholder="Search cards, types, oracle text...">
+                  
+                  <button class="m3-filter-btn" id="btn-open-filter-sheet" title="Open Advanced Filters">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
+                    <span>Filters</span>
+                    <span class="m3-badge" id="active-filter-badge" style="display:none;">0</span>
+                  </button>
+                </div>
+
+                <!-- Quick Filters Visibility Toggle Button -->
+                <button type="button" class="quick-filter-toggle-btn active" id="btn-toggle-cards-quick-filters" title="Toggle Quick Filter Bar">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+                  <span>Quick</span>
+                  <span class="quick-filter-active-dot" id="cards-quick-filter-dot" style="display: none;"></span>
+                </button>
+
+                <!-- Match Count Pill -->
+                <span class="cards-filter-match-count" id="search-match-count">32 Cards</span>
+              </div>
+
+              <!-- Horizontally Scrollable Quick Filters Track (Single compact row on mobile) -->
+              <div class="quick-filters-scroll-track" id="cards-quick-filters-track">
+                <!-- Unique Mode Toggle Switch: Checked = Unique Cards (Collapsed), Unchecked = All Prints -->
+                <label class="m3-switch-toggle" id="search-unique-toggle-wrapper" title="Toggle Unique Cards (Collapse Printings) vs All Prints across sets">
+                  <span class="m3-switch-text" id="search-unique-toggle-text">Unique Cards</span>
+                  <input type="checkbox" id="search-unique-toggle" checked>
+                  <span class="m3-switch-slider"></span>
+                </label>
+
+                <div class="filter-toolbar-divider"></div>
+
+                <!-- Color Filter Buttons -->
+                <div class="binder-filter-mana-row" id="cards-color-filters">
+                  <button class="mana-symbol-btn m3-color-chip" data-color="W" title="White {W}"><i class="ms ms-w ms-cost ms-shadow"></i></button>
+                  <button class="mana-symbol-btn m3-color-chip" data-color="U" title="Blue {U}"><i class="ms ms-u ms-cost ms-shadow"></i></button>
+                  <button class="mana-symbol-btn m3-color-chip" data-color="B" title="Black {B}"><i class="ms ms-b ms-cost ms-shadow"></i></button>
+                  <button class="mana-symbol-btn m3-color-chip" data-color="R" title="Red {R}"><i class="ms ms-r ms-cost ms-shadow"></i></button>
+                  <button class="mana-symbol-btn m3-color-chip" data-color="G" title="Green {G}"><i class="ms ms-g ms-cost ms-shadow"></i></button>
+                  <button class="mana-symbol-btn m3-color-chip" data-color="C" title="Colorless {C}"><i class="ms ms-c ms-cost ms-shadow"></i></button>
+                </div>
+
+                <div class="filter-toolbar-divider"></div>
+
+                <!-- Card Type Chips -->
+                <div class="binder-filter-chips" id="cards-type-chips-row">
+                  <button class="m3-chip m3-type-chip active" data-type="">All Types</button>
+                  <button class="m3-chip m3-type-chip" data-type="Creature">Creatures</button>
+                  <button class="m3-chip m3-type-chip" data-type="Instant">Instants</button>
+                  <button class="m3-chip m3-type-chip" data-type="Sorcery">Sorceries</button>
+                  <button class="m3-chip m3-type-chip" data-type="Artifact">Artifacts</button>
+                  <button class="m3-chip m3-type-chip" data-type="Enchantment">Enchantments</button>
+                  <button class="m3-chip m3-type-chip" data-type="Planeswalker">Planeswalkers</button>
+                  <button class="m3-chip m3-type-chip" data-type="Land">Lands</button>
+                </div>
+
+                <div class="filter-toolbar-divider"></div>
+
+                <!-- Rarity Select -->
+                <select class="m3-input" id="search-filter-rarity" style="height: 32px; padding: 0 8px; font-size: 0.74rem;" title="Filter by Rarity">
+                  <option value="">All Rarities</option>
+                  <option value="mythic">Mythic Rare</option>
+                  <option value="rare">Rare</option>
+                  <option value="uncommon">Uncommon</option>
+                  <option value="common">Common</option>
+                </select>
+
+                <!-- Ownership Select (Owned vs Missing) -->
+                <select class="m3-input" id="search-filter-ownership" style="height: 32px; padding: 0 8px; font-size: 0.74rem;" title="Filter by Collection Status">
+                  <option value="all">All Status</option>
+                  <option value="owned">Owned in Collection</option>
+                  <option value="missing">Missing from Collection</option>
+                </select>
+
+                <!-- Finish Select (Foil vs Non-Foil) -->
+                <select class="m3-input" id="search-filter-finish" style="height: 32px; padding: 0 8px; font-size: 0.74rem;" title="Filter by Finish">
+                  <option value="all">All Finishes</option>
+                  <option value="foil">Foil Only</option>
+                  <option value="non-foil">Non-Foil Only</option>
+                </select>
+
+                <!-- Condition Select -->
+                <select class="m3-input" id="search-filter-condition" style="height: 32px; padding: 0 8px; font-size: 0.74rem;" title="Filter by Condition">
+                  <option value="all">All Conditions</option>
+                  <option value="NM">Near Mint (NM)</option>
+                  <option value="LP">Lightly Played (LP)</option>
+                  <option value="MP">Moderately Played (MP)</option>
+                  <option value="HP">Heavily Played (HP)</option>
+                </select>
+
+                <!-- Mana Value (CMC) Select -->
+                <select class="m3-input" id="search-filter-cmc" style="height: 32px; padding: 0 8px; font-size: 0.74rem;" title="Filter by Mana Value">
+                  <option value="all">All Mana Values</option>
+                  <option value="0">0 CMC</option>
+                  <option value="1">1 CMC</option>
+                  <option value="2">2 CMC</option>
+                  <option value="3">3 CMC</option>
+                  <option value="4">4 CMC</option>
+                  <option value="5">5 CMC</option>
+                  <option value="6+">6+ CMC</option>
+                </select>
+
+                <!-- Price Filter Select -->
+                <select class="m3-input" id="search-filter-price" style="height: 32px; padding: 0 8px; font-size: 0.74rem;" title="Filter by Price">
+                  <option value="all">All Prices</option>
+                  <option value="under1">Under $1.00</option>
+                  <option value="1to5">$1.00 – $5.00</option>
+                  <option value="5to20">$5.00 – $20.00</option>
+                  <option value="over20">Over $20.00</option>
+                  <option value="over50">Over $50.00</option>
+                </select>
+
+                <!-- Artist Filter Select -->
+                <select class="m3-input" id="search-filter-artist" style="height: 32px; padding: 0 8px; font-size: 0.74rem;" title="Filter by Artist">
+                  <option value="">All Artists</option>
+                </select>
+
+                <!-- Keyword Filter Select -->
+                <select class="m3-input" id="search-filter-keyword" style="height: 32px; padding: 0 8px; font-size: 0.74rem;" title="Filter by Keyword">
+                  <option value="">All Keywords</option>
+                </select>
+
+                <!-- Sort Select -->
+                <select class="m3-input" id="search-sort-select" style="height: 32px; padding: 0 8px; font-size: 0.74rem;" title="Sort Search Cards">
+                  <option value="name-asc">Sort: Name (A→Z)</option>
+                  <option value="price-desc">Sort: Price (High→Low)</option>
+                  <option value="price-asc">Sort: Price (Low→High)</option>
+                  <option value="rarity">Sort: Rarity</option>
+                  <option value="cmc">Sort: Mana Value (CMC)</option>
+                </select>
+
+                <!-- Reset Button -->
+                <button class="m3-btn-text filter-toolbar-reset-btn" id="btn-clear-search-filters" style="display: none; height: 32px; font-size: 0.74rem; padding: 0 8px; color: var(--md-sys-color-primary);" title="Reset Search Filters">Reset</button>
+              </div>
+            </div>
+
+            <!-- Cards Grid (Flutter GridView.builder) -->
+            <div class="m3-grid-viewport">
+              <div class="m3-card-grid" id="search-card-grid">
+                <!-- Dynamically populated -->
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. SETS CATALOG CONTAINER -->
+          <div id="sets-catalog-container" style="display: none; flex-direction: column; flex: 1; overflow: hidden;">
+            <div class="decks-controls-row">
+              <!-- Search Sets -->
+              <div class="decks-search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" id="sets-search-input" class="decks-search-input" placeholder="Search MTG sets by name or code...">
+              </div>
+
+              <!-- Set Type Filter Chips -->
+              <div class="decks-format-chips" id="sets-type-chips">
+                <button class="decks-format-chip active" data-type="all">All Sets</button>
+                <button class="decks-format-chip" data-type="expansion">Expansions</button>
+                <button class="decks-format-chip" data-type="masters">Masters</button>
+              </div>
+
+              <!-- Set Count -->
+              <span class="binder-filter-match-count" id="sets-catalog-count">8 Sets</span>
+            </div>
+
+            <!-- Grid of Sets -->
+            <div class="sets-catalog-grid" id="sets-catalog-grid">
+              <!-- Rendered dynamically by sets.js -->
+            </div>
+          </div>
+
+          <!-- 3. SET EXPLORER CONTAINER (VIEW ALL CARDS OF ENTIRE SET & FILTER ONLY THOSE) -->
+          <div id="set-explorer-container" class="set-explorer-screen" style="display: none;">
+            <!-- Header Bar -->
+            <div class="set-explorer-header">
+              <button class="binder-workspace-back-btn" id="btn-back-to-sets" title="Return to Sets Directory">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                <span>All Sets</span>
+              </button>
+
+              <div class="set-explorer-identity">
+                <span class="set-code-badge" id="set-explorer-code">DMR</span>
+                <span class="set-explorer-title" id="set-explorer-title">Dominaria Remastered</span>
+                <span class="set-type-tag" id="set-explorer-type">MASTERS</span>
+              </div>
+
+              <div class="set-explorer-stats-strip">
+                <span>Progress: <b id="set-explorer-progress-text">0 / 0 (0%)</b></span>
+                <span>•</span>
+                <span>Avg: <b id="set-explorer-avg-value">$0.00</b></span>
+                <span>•</span>
+                <span>Total: <b style="color: var(--md-sys-color-tertiary);" id="set-explorer-value">$0.00</b></span>
+                <button type="button" class="m3-btn-outlined" id="btn-toggle-set-stats" style="height: 28px; padding: 0 10px; font-size: 0.72rem; gap: 5px; margin-left: 6px;" title="Open Full Set Statistics & Analytics Modal">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                  <span id="btn-toggle-set-stats-text">Set Analytics</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Slim 4px Interactive Color Distribution Strip -->
+            <div class="set-slim-color-strip" id="set-slim-color-strip" title="Click to view full Set Analytics">
+              <!-- Rendered dynamically by sets.js -->
+            </div>
+
+            <!-- In-Set Filter Toolbar -->
+            <div class="set-filter-toolbar">
+              <!-- Top Primary Row: Search Bar + Advanced Filters Button + Quick Filter Toggle + Match Count -->
+              <div class="filter-toolbar-top-row">
+                <div class="set-filter-search-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                  <input type="text" id="set-card-search" class="set-filter-search-input" placeholder="Search cards in this set...">
+                  
+                  <button class="m3-filter-btn set-filter-btn" id="btn-open-set-filters" title="Open Advanced Filters">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
+                    <span>Filters</span>
+                    <span class="m3-badge" id="set-active-filter-badge" style="display: none;">0</span>
+                  </button>
+                </div>
+
+                <!-- Quick Filters Visibility Toggle Button -->
+                <button type="button" class="quick-filter-toggle-btn active" id="btn-toggle-set-quick-filters" title="Toggle Quick Filter Bar">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+                  <span>Quick</span>
+                  <span class="quick-filter-active-dot" id="set-quick-filter-dot" style="display: none;"></span>
+                </button>
+
+                <!-- Match Count Pill -->
+                <span class="set-filter-match-count" id="set-match-count">19 Cards</span>
+              </div>
+
+              <!-- Horizontally Scrollable Quick Filters Track (Single compact row on mobile) -->
+              <div class="quick-filters-scroll-track" id="set-quick-filters-track">
+                <!-- Color Filter Buttons -->
+                <div class="binder-filter-mana-row" id="set-color-filters" style="display: flex; gap: 4px; align-items: center;">
+                  <button class="mana-symbol-btn set-color-btn" data-color="W" title="White {W}"><i class="ms ms-w ms-cost ms-shadow"></i></button>
+                  <button class="mana-symbol-btn set-color-btn" data-color="U" title="Blue {U}"><i class="ms ms-u ms-cost ms-shadow"></i></button>
+                  <button class="mana-symbol-btn set-color-btn" data-color="B" title="Black {B}"><i class="ms ms-b ms-cost ms-shadow"></i></button>
+                  <button class="mana-symbol-btn set-color-btn" data-color="R" title="Red {R}"><i class="ms ms-r ms-cost ms-shadow"></i></button>
+                  <button class="mana-symbol-btn set-color-btn" data-color="G" title="Green {G}"><i class="ms ms-g ms-cost ms-shadow"></i></button>
+                  <button class="mana-symbol-btn set-color-btn" data-color="C" title="Colorless {C}"><i class="ms ms-c ms-cost ms-shadow"></i></button>
+                </div>
+
+                <div class="filter-toolbar-divider"></div>
+
+                <!-- Card Type Chips -->
+                <div class="binder-filter-chips" id="set-type-chips-row">
+                  <button class="m3-chip set-type-chip active" data-type="">All Types</button>
+                  <button class="m3-chip set-type-chip" data-type="Creature">Creatures</button>
+                  <button class="m3-chip set-type-chip" data-type="Instant">Instants</button>
+                  <button class="m3-chip set-type-chip" data-type="Sorcery">Sorceries</button>
+                  <button class="m3-chip set-type-chip" data-type="Artifact">Artifacts</button>
+                  <button class="m3-chip set-type-chip" data-type="Enchantment">Enchantments</button>
+                  <button class="m3-chip set-type-chip" data-type="Planeswalker">Planeswalkers</button>
+                  <button class="m3-chip set-type-chip" data-type="Land">Lands</button>
+                </div>
+
+                <div class="filter-toolbar-divider"></div>
+
+                <!-- Rarity Select -->
+                <select class="m3-input" id="set-filter-rarity" style="height: 32px; padding: 0 8px; font-size: 0.74rem;" title="Filter by Rarity">
+                  <option value="">All Rarities</option>
+                  <option value="mythic">Mythic Rare</option>
+                  <option value="rare">Rare</option>
+                  <option value="uncommon">Uncommon</option>
+                  <option value="common">Common</option>
+                </select>
+
+                <!-- Ownership Select (Owned vs Missing) -->
+                <select class="m3-input" id="set-filter-ownership" style="height: 32px; padding: 0 8px; font-size: 0.74rem;" title="Filter by Collection Status">
+                  <option value="all">All Status</option>
+                  <option value="owned">Owned in Collection</option>
+                  <option value="missing">Missing from Collection</option>
+                </select>
+
+                <!-- Finish Select (Foil vs Non-Foil) -->
+                <select class="m3-input" id="set-filter-finish" style="height: 32px; padding: 0 8px; font-size: 0.74rem;" title="Filter by Finish">
+                  <option value="all">All Finishes</option>
+                  <option value="foil">Foil Only</option>
+                  <option value="non-foil">Non-Foil Only</option>
+                </select>
+
+                <!-- Mana Value (CMC) Select -->
+                <select class="m3-input" id="set-filter-cmc" style="height: 32px; padding: 0 8px; font-size: 0.74rem;" title="Filter by Mana Value">
+                  <option value="all">All Mana Values</option>
+                  <option value="0">0 CMC</option>
+                  <option value="1">1 CMC</option>
+                  <option value="2">2 CMC</option>
+                  <option value="3">3 CMC</option>
+                  <option value="4">4 CMC</option>
+                  <option value="5">5 CMC</option>
+                  <option value="6+">6+ CMC</option>
+                </select>
+
+                <!-- Price Filter Select -->
+                <select class="m3-input" id="set-filter-price" style="height: 32px; padding: 0 8px; font-size: 0.74rem;" title="Filter by Price">
+                  <option value="all">All Prices</option>
+                  <option value="under1">Under $1.00</option>
+                  <option value="1to5">$1.00 – $5.00</option>
+                  <option value="5to20">$5.00 – $20.00</option>
+                  <option value="over20">Over $20.00</option>
+                  <option value="over50">Over $50.00</option>
+                </select>
+
+                <!-- Artist Filter Select -->
+                <select class="m3-input" id="set-filter-artist" style="height: 32px; padding: 0 8px; font-size: 0.74rem;" title="Filter by Artist">
+                  <option value="">All Artists</option>
+                </select>
+
+                <!-- Keyword Filter Select -->
+                <select class="m3-input" id="set-filter-keyword" style="height: 32px; padding: 0 8px; font-size: 0.74rem;" title="Filter by Keyword">
+                  <option value="">All Keywords</option>
+                </select>
+
+                <!-- Sort Select -->
+                <select class="m3-input" id="set-sort-select" style="height: 32px; padding: 0 8px; font-size: 0.74rem;" title="Sort Set Cards">
+                  <option value="collector">Sort: Collector # (001→)</option>
+                  <option value="price-desc">Sort: Price (High→Low)</option>
+                  <option value="price-asc">Sort: Price (Low→High)</option>
+                  <option value="rarity">Sort: Rarity</option>
+                  <option value="name-asc">Sort: Name (A→Z)</option>
+                  <option value="cmc">Sort: Mana Value (CMC)</option>
+                </select>
+
+                <!-- Grouping Select -->
+                <select class="m3-input" id="set-grouping-select" style="height: 32px; padding: 0 8px; font-size: 0.74rem; font-weight: 500;" title="Group Set Cards">
+                  <option value="none">Group: None</option>
+                  <option value="color">Group: Color (WUBRG)</option>
+                  <option value="type">Group: Card Type</option>
+                  <option value="rarity">Group: Rarity</option>
+                  <option value="ownership">Group: Ownership</option>
+                  <option value="cmc">Group: Mana Value (CMC)</option>
+                  <option value="price">Group: Price Tier</option>
+                </select>
+
+                <!-- Reset Button -->
+                <button class="m3-btn-text filter-toolbar-reset-btn" id="btn-clear-set-filters" style="display: none;" title="Reset Set Filters">Reset</button>
+              </div>
+            </div>
+
+            <!-- Set Cards Viewport -->
+            <div class="set-cards-viewport">
+              <div class="set-cards-grid" id="set-cards-grid">
+                <!-- Dynamically populated by sets.js -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================
+             TAB 2: COLLECTION BINDERS & BOXES (OVERVIEW & DETAIL LEVEL)
+             ======================================================== -->
+        <section class="scaffold-view-content" id="view-collection">
+          <!-- 1. BINDERS & BOXES OVERVIEW SCREEN (MASTER VIEW) -->
+          <div class="binders-overview-screen" id="binder-screen-overview">
+            <div class="binders-overview-header">
+              <div class="binders-header-top-row">
+                <div class="binders-header-title-group">
+                  <h2 class="binders-header-title">My Binders & Boxes</h2>
+                  <span class="binders-header-count" id="binders-overview-count">4 Containers</span>
+                </div>
+                <button class="m3-btn-filled" id="btn-create-binder-modal" style="height: 38px; padding: 0 16px; font-weight: 600; font-size: 0.84rem; gap: 6px;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                  <span>New Binder / Box</span>
+                </button>
+              </div>
+
+              <div class="binders-controls-row">
+                <!-- Search Binders -->
+                <div class="binders-search-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                  <input type="text" id="binder-overview-search" class="binders-search-input" placeholder="Search binders & boxes by name, contents...">
+                </div>
+
+                <!-- Container Type Chips -->
+                <div class="binder-type-chips-filter" id="binder-overview-type-chips" style="display: flex; gap: 6px; align-items: center;">
+                  <button class="m3-chip binder-overview-chip active" data-type="all">All Containers</button>
+                  <button class="m3-chip binder-overview-chip" data-type="binder">Pocket Binders</button>
+                  <button class="m3-chip binder-overview-chip" data-type="box">Card Boxes & Dumps</button>
+                </div>
+
+                <!-- Sort Dropdown -->
+                <select class="m3-input" id="binder-overview-sort" style="min-width: 150px; margin-left: auto;">
+                  <option value="recent">Sort: Recently Used</option>
+                  <option value="name-asc">Sort: Name (A-Z)</option>
+                  <option value="count-desc">Sort: Card Count</option>
+                  <option value="value-desc">Sort: Value (High-Low)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Grid of Binders & Boxes -->
+            <div class="binders-catalog-grid" id="binders-catalog-grid">
+              <!-- Rendered dynamically by binder-overview.js -->
+            </div>
+          </div>
+
+          <!-- 2. BINDER VIEWER SCREEN (DETAIL VIEW: POCKET PAGES OR CONTINUOUS BOX) -->
+          <div class="binder-viewer-screen" id="binder-screen-viewer" style="display: none;">
+            <!-- Binder Header Bar -->
+            <div class="binder-viewer-header">
+              <!-- Back to Binders Overview Button -->
+              <button class="binder-workspace-back-btn" id="btn-back-to-binders" title="Return to Binders Overview">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                <span>All Binders</span>
+              </button>
+
+              <div class="binder-viewer-identity">
+                <span class="binder-color-dot" id="viewer-binder-color-dot" style="background: #6A55A3;"></span>
+                <span class="binder-viewer-title" id="viewer-binder-title">Modern Staples</span>
+                <span class="binder-type-badge-pill" id="viewer-binder-type-badge">9-Pocket Binder</span>
+              </div>
+
+              <!-- Page navigation for Pocket Binders (separate pages) -->
+              <div class="binder-page-nav-group" id="binder-page-nav-group">
+                <button class="m3-icon-btn" id="btn-binder-prev" title="Previous Page (← Arrow Key)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="15" height="15"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </button>
+                <div class="binder-page-select-wrapper">
+                  <select id="binder-page-jump-select" class="m3-input binder-page-jump-select" title="Jump to Page">
+                    <option value="0">Page 1</option>
+                  </select>
+                </div>
+                <button class="m3-icon-btn" id="btn-binder-next" title="Next Page (→ Arrow Key)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="15" height="15"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+              </div>
+
+              <!-- Right Actions: Quick Layout Selector, Dump Cards Button, Customize Button -->
+              <div class="binder-viewer-actions-group" style="margin-left: auto; display: flex; align-items: center; gap: 8px;">
+                <!-- Layout quick selector for Pocket Binders -->
+                <div id="viewer-binder-layout-control" style="display: flex; align-items: center; gap: 5px;">
+                  <span style="font-size: 0.74rem; color: var(--md-sys-color-on-surface-variant); font-weight: 500;">Format:</span>
+                  <select class="m3-input" id="viewer-binder-layout-quickselect" style="height: 32px; padding: 0 8px; font-size: 0.76rem; font-weight: 600;" title="Change Binder Page Grid Format">
+                    <option value="9">3x3 (9 Pockets)</option>
+                    <option value="4">2x2 (4 Pockets)</option>
+                    <option value="12">4x3 (12 Pockets)</option>
+                    <option value="16">4x4 (16 Pockets)</option>
+                  </select>
+                </div>
+
+                <!-- + Dump / Add Cards Button -->
+                <button class="m3-btn-filled" id="btn-binder-quick-dump" style="height: 32px; padding: 0 12px; font-size: 0.78rem; font-weight: 600; gap: 5px;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="13" height="13"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                  <span id="btn-binder-dump-label">+ Dump Cards</span>
+                </button>
+
+                <!-- Customize Binder / Box Button -->
+                <button class="m3-btn-outlined" id="btn-binder-customize" style="height: 32px; padding: 0 10px; font-size: 0.76rem; font-weight: 600; gap: 5px;" title="Customize Binder / Box Size & Properties">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                  <span>Customize</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- In-Binder Filter & Search Toolbar -->
+            <div class="binder-filter-toolbar">
+              <!-- Top Primary Row: Search Bar + Advanced Filters Button + Quick Filter Toggle + Match Count -->
+              <div class="filter-toolbar-top-row">
+                <div class="binder-filter-search-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                  <input type="text" id="binder-card-search" class="binder-filter-search-input" placeholder="Search cards in container...">
+                  
+                  <button class="m3-filter-btn binder-filter-btn" id="btn-open-binder-filters" title="Open Advanced Filters">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
+                    <span>Filters</span>
+                    <span class="m3-badge" id="binder-active-filter-badge" style="display: none;">0</span>
+                  </button>
+                </div>
+
+                <!-- Quick Filters Visibility Toggle Button -->
+                <button type="button" class="quick-filter-toggle-btn active" id="btn-toggle-binder-quick-filters" title="Toggle Quick Filter Bar">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+                  <span>Quick</span>
+                  <span class="quick-filter-active-dot" id="binder-quick-filter-dot" style="display: none;"></span>
+                </button>
+
+                <!-- Match Count Pill -->
+                <span class="binder-filter-match-count" id="binder-match-count">12 Cards</span>
+              </div>
+
+              <!-- Horizontally Scrollable Quick Filters Track (Single compact row on mobile) -->
+              <div class="quick-filters-scroll-track" id="binder-quick-filters-track">
+                <!-- Color Filter Buttons -->
+                <div class="binder-filter-mana-row" id="binder-filter-mana-row">
+                  <button class="mana-symbol-btn binder-color-btn" data-color="W" title="White {W}"><i class="ms ms-w ms-cost ms-shadow"></i></button>
+                  <button class="mana-symbol-btn binder-color-btn" data-color="U" title="Blue {U}"><i class="ms ms-u ms-cost ms-shadow"></i></button>
+                  <button class="mana-symbol-btn binder-color-btn" data-color="B" title="Black {B}"><i class="ms ms-b ms-cost ms-shadow"></i></button>
+                  <button class="mana-symbol-btn binder-color-btn" data-color="R" title="Red {R}"><i class="ms ms-r ms-cost ms-shadow"></i></button>
+                  <button class="mana-symbol-btn binder-color-btn" data-color="G" title="Green {G}"><i class="ms ms-g ms-cost ms-shadow"></i></button>
+                  <button class="mana-symbol-btn binder-color-btn" data-color="C" title="Colorless {C}"><i class="ms ms-c ms-cost ms-shadow"></i></button>
+                </div>
+
+                <div class="filter-toolbar-divider"></div>
+
+                <!-- Card Type Chips -->
+                <div class="binder-filter-chips" id="binder-type-chips-row">
+                  <button class="m3-chip binder-type-chip active" data-type="">All Types</button>
+                  <button class="m3-chip binder-type-chip" data-type="Creature">Creatures</button>
+                  <button class="m3-chip binder-type-chip" data-type="Instant">Instants</button>
+                  <button class="m3-chip binder-type-chip" data-type="Sorcery">Sorceries</button>
+                  <button class="m3-chip binder-type-chip" data-type="Artifact">Artifacts</button>
+                  <button class="m3-chip binder-type-chip" data-type="Enchantment">Enchantments</button>
+                  <button class="m3-chip binder-type-chip" data-type="Planeswalker">Planeswalkers</button>
+                  <button class="m3-chip binder-type-chip" data-type="Land">Lands</button>
+                </div>
+
+                <div class="filter-toolbar-divider"></div>
+
+                <!-- Rarity Select -->
+                <select class="m3-input" id="binder-filter-rarity" style="height: 32px; padding: 0 8px; font-size: 0.74rem;" title="Filter by Rarity">
+                  <option value="">All Rarities</option>
+                  <option value="mythic">Mythic Rare</option>
+                  <option value="rare">Rare</option>
+                  <option value="uncommon">Uncommon</option>
+                  <option value="common">Common</option>
+                </select>
+
+                <!-- Finish Select -->
+                <select class="m3-input" id="binder-filter-finish" style="height: 32px; padding: 0 8px; font-size: 0.74rem;" title="Filter by Finish">
+                  <option value="all">All Finishes</option>
+                  <option value="foil">Foil Only</option>
+                  <option value="non-foil">Non-Foil Only</option>
+                </select>
+
+                <!-- Condition Select -->
+                <select class="m3-input" id="binder-filter-condition" style="height: 32px; padding: 0 8px; font-size: 0.74rem;" title="Filter by Condition">
+                  <option value="all">All Conditions</option>
+                  <option value="NM">Near Mint (NM)</option>
+                  <option value="LP">Lightly Played (LP)</option>
+                  <option value="MP">Moderately Played (MP)</option>
+                  <option value="HP">Heavily Played (HP)</option>
+                </select>
+
+                <!-- Mana Value (CMC) Select -->
+                <select class="m3-input" id="binder-filter-cmc" style="height: 32px; padding: 0 8px; font-size: 0.74rem;" title="Filter by Mana Value">
+                  <option value="all">All Mana Values</option>
+                  <option value="0">0 CMC</option>
+                  <option value="1">1 CMC</option>
+                  <option value="2">2 CMC</option>
+                  <option value="3">3 CMC</option>
+                  <option value="4">4 CMC</option>
+                  <option value="5">5 CMC</option>
+                  <option value="6+">6+ CMC</option>
+                </select>
+
+                <!-- Price Filter Select -->
+                <select class="m3-input" id="binder-filter-price" style="height: 32px; padding: 0 8px; font-size: 0.74rem;" title="Filter by Price">
+                  <option value="all">All Prices</option>
+                  <option value="under1">Under $1.00</option>
+                  <option value="1to5">$1.00 – $5.00</option>
+                  <option value="5to20">$5.00 – $20.00</option>
+                  <option value="over20">Over $20.00</option>
+                  <option value="over50">Over $50.00</option>
+                </select>
+
+                <!-- Artist Filter Select -->
+                <select class="m3-input" id="binder-filter-artist" style="height: 32px; padding: 0 8px; font-size: 0.74rem;" title="Filter by Artist">
+                  <option value="">All Artists</option>
+                </select>
+
+                <!-- Keyword Filter Select -->
+                <select class="m3-input" id="binder-filter-keyword" style="height: 32px; padding: 0 8px; font-size: 0.74rem;" title="Filter by Keyword">
+                  <option value="">All Keywords</option>
+                </select>
+
+                <!-- Sort Select -->
+                <select class="m3-input" id="binder-sort-select" style="height: 32px; padding: 0 8px; font-size: 0.74rem;" title="Sort Binder Cards">
+                  <option value="default">Sort: Default Order</option>
+                  <option value="price-desc">Sort: Price (High→Low)</option>
+                  <option value="price-asc">Sort: Price (Low→High)</option>
+                  <option value="rarity">Sort: Rarity</option>
+                  <option value="name-asc">Sort: Name (A→Z)</option>
+                  <option value="cmc">Sort: Mana Value (CMC)</option>
+                </select>
+
+                <!-- Grouping Select for Binders & Card Boxes -->
+                <select class="m3-input" id="binder-grouping-select" style="height: 32px; padding: 0 8px; font-size: 0.74rem; font-weight: 500;" title="Group Binder Cards">
+                  <option value="none">Group: None</option>
+                  <option value="type">Group: Card Type</option>
+                  <option value="color">Group: Color (WUBRG)</option>
+                  <option value="rarity">Group: Rarity</option>
+                  <option value="cmc">Group: Mana Value (CMC)</option>
+                  <option value="price">Group: Price Tier</option>
+                </select>
+
+                <!-- Physical Availability Select -->
+                <select class="m3-input" id="binder-filter-availability" style="height: 32px; padding: 0 8px; font-size: 0.74rem;" title="Filter by Physical Availability (In Binder vs In Decks)">
+                  <option value="in-binder">In Binder (Present)</option>
+                  <option value="checked-out">Checked Out to Decks</option>
+                  <option value="all">All (Include In Decks)</option>
+                </select>
+
+                <!-- Clear Filters Button -->
+                <button class="m3-btn-text filter-toolbar-reset-btn" id="btn-clear-binder-filters" style="display: none; height: 32px; font-size: 0.74rem; padding: 0 8px; color: var(--md-sys-color-primary);" title="Reset All Filters">Reset</button>
+              </div>
+            </div>
+
+            <!-- Binder Pocket Page Viewport or Continuous Box Sheet -->
+            <div class="binder-sheet-container">
+              <div class="binder-m3-page" id="binder-m3-page-wrapper">
+                <!-- Binder Collection Attributes Stats Bar -->
+                <div class="binder-stats-bar" id="binder-stats-bar">
+                  <span class="binder-stat-pill">Cards: <b id="binder-stat-cards">0</b></span>
+                  <span class="binder-stat-pill">Value: <b id="binder-stat-val">$0.00</b></span>
+                  <span class="binder-stat-pill">Foils: <b id="binder-stat-foils">0</b></span>
+                  <span class="binder-stat-pill" id="binder-stat-layout-pill">Layout: <b>3x3 Standard Page</b></span>
+                </div>
+
+                <!-- Slots Grid (dynamic class: .binder-grid-2x2, .binder-grid-3x3, .binder-grid-4x3, .binder-grid-4x4, or .binder-unrestricted-grid) -->
+                <div class="binder-m3-grid binder-grid-3x3" id="binder-pockets-9">
+                  <!-- Pockets dynamically rendered -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================
+             TAB 3: DECK BUILDER (OVERVIEW & WORKSPACE DUAL LEVEL)
+             ======================================================== -->
+        <section class="scaffold-view-content" id="view-deckbuilder">
+          <!-- 1. DECKS OVERVIEW SCREEN (MASTER VIEW) -->
+          <div class="decks-overview-screen" id="deck-screen-overview">
+            <div class="decks-overview-header">
+              <div class="decks-header-top-row">
+                <div class="decks-header-title-group">
+                  <div class="m3-segmented-button-group">
+                    <button class="m3-segmented-btn active" id="btn-tab-my-decks" title="View Your Custom Decks">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+                      <span>My Decks</span>
+                      <span class="m3-pill-badge" id="my-decks-tab-count">4</span>
+                    </button>
+                    <button class="m3-segmented-btn" id="btn-tab-precon-decks" title="Browse Official Preconstructed Decks">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="2" y="3" width="20" height="18" rx="2"></rect><line x1="2" y1="9" x2="22" y2="9"></line><line x1="2" y1="15" x2="22" y2="15"></line></svg>
+                      <span>Precon Decks</span>
+                      <span class="m3-pill-badge" id="precon-decks-tab-count">6</span>
+                    </button>
+                  </div>
+                  <span class="decks-header-count" id="decks-overview-count" style="display: none;">4 Decks</span>
+                </div>
+                <button class="m3-btn-filled" id="btn-create-deck-modal" style="height: 38px; padding: 0 16px; font-weight: 600; font-size: 0.84rem; gap: 6px;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                  <span>New Deck</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- TAB 1: MY DECKS CONTAINER -->
+            <div id="my-decks-overview-container" style="display: flex; flex-direction: column; flex: 1; overflow: hidden;">
+              <div class="decks-controls-row">
+                <!-- Search Decks -->
+                <div class="decks-search-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                  <input type="text" id="deck-overview-search" class="decks-search-input" placeholder="Search decks by name, format, cards...">
+                </div>
+
+                <!-- Format Filter Chips -->
+                <div class="decks-format-chips" id="deck-overview-format-chips">
+                  <button class="decks-format-chip active" data-format="all">All Formats</button>
+                  <button class="decks-format-chip" data-format="Modern">Modern</button>
+                  <button class="decks-format-chip" data-format="Commander">Commander</button>
+                  <button class="decks-format-chip" data-format="Pauper">Pauper</button>
+                  <button class="decks-format-chip" data-format="Standard">Standard</button>
+                  <button class="decks-format-chip" data-format="Legacy">Legacy</button>
+                </div>
+
+                <!-- Sort Dropdown -->
+                <select class="m3-input" id="deck-overview-sort" style="min-width: 150px; margin-left: auto;">
+                  <option value="recent">Sort: Recently Edited</option>
+                  <option value="name-asc">Sort: Name (A-Z)</option>
+                  <option value="count-desc">Sort: Card Count</option>
+                  <option value="value-desc">Sort: Value (High-Low)</option>
+                </select>
+              </div>
+
+              <!-- Grid of Decks -->
+              <div class="decks-catalog-grid" id="decks-catalog-grid">
+                <!-- Rendered dynamically by deck-overview.js -->
+              </div>
+            </div>
+
+            <!-- TAB 2: PRECON DECKS CATALOG CONTAINER -->
+            <div id="precons-overview-container" style="display: none; flex-direction: column; flex: 1; overflow: hidden;">
+              <div class="decks-controls-row">
+                <!-- Search Precons -->
+                <div class="decks-search-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                  <input type="text" id="precon-overview-search" class="decks-search-input" placeholder="Search precons by name, commander, set, theme...">
+                </div>
+
+                <!-- Compact Set Filter Select (Replaced long chips bar per user request) -->
+                <select class="m3-input" id="precon-set-select" style="min-width: 140px;">
+                  <option value="all">All Sets (Grouped)</option>
+                  <option value="M3C">MH3 Commander (M3C)</option>
+                  <option value="BLC">Bloomburrow (BLC)</option>
+                  <option value="LCC">Lost Caverns of Ixalan (LCC)</option>
+                  <option value="CMA">Commander Anthology (CMA)</option>
+                  <option value="E01">Archenemy: Nicol Bolas (E01)</option>
+                </select>
+
+                <!-- Color Filter Buttons -->
+                <div class="binder-filter-mana-row" id="precon-color-filters" style="display: flex; gap: 4px; align-items: center;">
+                  <button class="mana-symbol-btn precon-color-btn" data-color="W" title="White {W}"><i class="ms ms-w ms-cost ms-shadow"></i></button>
+                  <button class="mana-symbol-btn precon-color-btn" data-color="U" title="Blue {U}"><i class="ms ms-u ms-cost ms-shadow"></i></button>
+                  <button class="mana-symbol-btn precon-color-btn" data-color="B" title="Black {B}"><i class="ms ms-b ms-cost ms-shadow"></i></button>
+                  <button class="mana-symbol-btn precon-color-btn" data-color="R" title="Red {R}"><i class="ms ms-r ms-cost ms-shadow"></i></button>
+                  <button class="mana-symbol-btn precon-color-btn" data-color="G" title="Green {G}"><i class="ms ms-g ms-cost ms-shadow"></i></button>
+                  <button class="mana-symbol-btn precon-color-btn" data-color="C" title="Colorless {C}"><i class="ms ms-c ms-cost ms-shadow"></i></button>
+                </div>
+
+                <!-- Sort Dropdown -->
+                <select class="m3-input" id="precon-overview-sort" style="min-width: 140px; margin-left: auto;">
+                  <option value="recent">Sort: Featured</option>
+                  <option value="name-asc">Sort: Name (A-Z)</option>
+                  <option value="price-desc">Sort: Value (High-Low)</option>
+                  <option value="year-desc">Sort: Year (Newest)</option>
+                </select>
+
+                <!-- Precon Count -->
+                <span class="binder-filter-match-count" id="precon-catalog-count">6 Precons</span>
+              </div>
+
+              <!-- Grid of Precon Decks -->
+              <div class="precon-catalog-grid" id="precon-catalog-grid">
+                <!-- Rendered dynamically by precons.js -->
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. DECK WORKSPACE SCREEN (DETAIL VIEW: 2D ARENA & LIST) -->
+          <div class="deck-workspace-screen" id="deck-screen-workspace" style="display: none;">
+            <!-- Deck Header Bar -->
+            <div class="deck-builder-header">
+              <!-- TOP ROW: Back button, Deck identity & count, and Action buttons -->
+              <div class="deck-header-row deck-header-top-row">
+                <button class="deck-workspace-back-btn" id="btn-back-to-decks" title="Return to Decks Overview">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                  <span class="back-btn-text">All Decks</span>
+                </button>
+
+                <div class="deck-identity-card">
+                  <span class="deck-workspace-title" id="deck-workspace-title" title="Active Deck"></span>
+                  <span class="deck-meta-pill" id="deck-count-indicator">60 / 60</span>
+                  <span class="deck-total-val" style="font-size: 0.85rem; font-weight: 700; color: var(--md-sys-color-tertiary);" id="deck-total-value">$482.50</span>
+                  <button class="deck-legality-pill legal" id="btn-deck-legality" title="Format Legality & Rule Validation Details">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    <span id="deck-legality-label">Format Legal</span>
+                  </button>
+                  <button class="deck-shopping-pill" id="btn-deck-shopping" title="Missing Cards & Deck Completion Shopping List">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                    <span id="deck-shopping-label">84% Owned</span>
+                  </button>
+                </div>
+
+                <div class="deck-header-actions">
+                  <button class="m3-btn-filled btn-deck-add-cards" id="btn-toggle-quick-add" title="Open Card Catalog / Quick Add">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="15" height="15"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    <span class="add-cards-text">Add Cards</span>
+                  </button>
+                  <button class="m3-icon-btn deck-action-btn" id="btn-open-deck-stats" title="Deck Analytics & Mana Curve">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                  </button>
+                  <button class="m3-icon-btn deck-action-btn" id="btn-test-hand" title="Sample 7-Card Hand">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><circle cx="15.5" cy="15.5" r="1.5"></circle></svg>
+                  </button>
+                  <button class="m3-icon-btn deck-action-btn" id="btn-export-deck" title="Export / Import">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- BOTTOM ROW: View mode segmented buttons, Group dropdown, Sort dropdown -->
+              <div class="deck-header-row deck-header-bottom-row">
+                <div class="m3-segmented-button deck-mode-toggle">
+                  <button class="m3-segment-btn" id="btn-mode-list" data-mode="list" title="ListView (Grouped Cards)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+                    <span>List</span>
+                  </button>
+                  <button class="m3-segment-btn active" id="btn-mode-arena" data-mode="arena" title="Visual Board (Freeform Drag & Drop Canvas)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+                    <span>Board</span>
+                  </button>
+                </div>
+
+                <div class="deck-group-sort-row">
+                  <select class="m3-input deck-header-select" id="select-deck-group" title="Group Deck Cards">
+                    <option value="type">Group: Card Type</option>
+                    <option value="cmc">Group: Mana Value (CMC)</option>
+                    <option value="color">Group: Color</option>
+                    <option value="rarity">Group: Rarity</option>
+                    <option value="role">Group: Role / Deck Tag</option>
+                    <option value="custom">Group: Custom Categories</option>
+                    <option value="none">Group: Flat (None)</option>
+                  </select>
+                  <button class="m3-btn-filled" id="btn-add-custom-group" title="Add New Custom Category" style="display: none; height: 32px; padding: 0 10px; font-size: 0.76rem; font-weight: 600; gap: 4px; background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); white-space: nowrap;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="13" height="13"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    <span>Add</span>
+                  </button>
+
+                  <select class="m3-input deck-header-select" id="select-deck-sort" title="Sort Deck Cards">
+                    <option value="cmc-asc">Sort: CMC (Low → High)</option>
+                    <option value="cmc-desc">Sort: CMC (High → Low)</option>
+                    <option value="name-asc">Sort: Name (A → Z)</option>
+                    <option value="price-desc">Sort: Price (High → Low)</option>
+                    <option value="color">Sort: Color (WUBRG)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+          <!-- Deck Workspace Body: Main View & Quick Add Drawer -->
+          <div class="deck-workspace-body">
+            <!-- Left / Center: Active Deck View (List or 2D Arena) -->
+            <div class="deck-main-view-pane">
+              <!-- Mode 1: Flutter ListView (Structured Grouped List) -->
+              <div class="deck-list-view-container" id="deck-list-view">
+                <div id="deck-list-categories">
+                  <!-- Category sections & ListTiles -->
+                </div>
+              </div>
+
+              <!-- Mode 2: Flutter InteractiveViewer (2D MTG Arena Freeform Board) -->
+              <div class="deck-arena-view-container active" id="deck-arena-view">
+                <div class="flutter-interactive-viewer-mat" id="arena-canvas-mat">
+                  <!-- Draggable Freeform Cards & Zone Markers -->
+                </div>
+
+                <!-- Canvas Navigation & Zoom Overlay -->
+                <div class="arena-controls-overlay">
+                  <button class="m3-icon-btn" id="btn-arena-zoom-in" title="Zoom In" style="width: 28px; height: 28px;">+</button>
+                  <span id="arena-zoom-level" style="font-size: 0.72rem; font-weight: 700; min-width: 36px; text-align: center; color: var(--md-sys-color-on-surface);">100%</span>
+                  <button class="m3-icon-btn" id="btn-arena-zoom-out" title="Zoom Out" style="width: 28px; height: 28px;">-</button>
+                  <button class="m3-icon-btn" id="btn-arena-zoom-reset" title="Reset View" style="width: 28px; height: 28px;">⟲</button>
+                </div>
+
+                <!-- Extended Floating Action Button (FAB) for Arena Organize -->
+                <button class="m3-fab" id="btn-arena-auto-organize" title="Auto-Organize Board into category stacks">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                  <span>Auto-Organize</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right: Quick Card Search & Add Drawer (Side Sheet) -->
+            <aside class="deck-quick-add-drawer" id="deck-quick-add-drawer">
+              <div class="quick-add-header">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <span style="font-weight: 700; font-size: 0.88rem; color: var(--md-sys-color-on-surface);">Card Catalog</span>
+                  <span class="m3-meta-chip" id="quick-add-results-count">40</span>
+                </div>
+                <button class="m3-icon-btn" id="btn-close-quick-add" title="Close" style="width: 28px; height: 28px;">&times;</button>
+              </div>
+
+              <!-- Quick Search Input & Filter Button -->
+              <div class="quick-add-search-box">
+                <div class="quick-add-input-wrapper">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                  <input type="text" id="quick-add-search-input" placeholder="Search cards, types..." class="quick-add-input">
+                </div>
+                <button class="m3-icon-btn" id="btn-quick-add-filters" title="Open Advanced Filters" style="position: relative; width: 36px; height: 36px;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
+                  <span class="m3-badge" id="quick-add-active-filter-badge" style="display: none;">0</span>
+                </button>
+              </div>
+
+              <!-- Quick Color Filter Row (Mana Font) -->
+              <div class="mana-symbols-row quick-add-mana-row">
+                <button class="mana-symbol-btn quick-color-btn" data-color="W" title="White {W}"><i class="ms ms-w ms-cost ms-shadow"></i></button>
+                <button class="mana-symbol-btn quick-color-btn" data-color="U" title="Blue {U}"><i class="ms ms-u ms-cost ms-shadow"></i></button>
+                <button class="mana-symbol-btn quick-color-btn" data-color="B" title="Black {B}"><i class="ms ms-b ms-cost ms-shadow"></i></button>
+                <button class="mana-symbol-btn quick-color-btn" data-color="R" title="Red {R}"><i class="ms ms-r ms-cost ms-shadow"></i></button>
+                <button class="mana-symbol-btn quick-color-btn" data-color="G" title="Green {G}"><i class="ms ms-g ms-cost ms-shadow"></i></button>
+                <button class="mana-symbol-btn quick-color-btn" data-color="C" title="Colorless {C}"><i class="ms ms-c ms-cost ms-shadow"></i></button>
+              </div>
+
+              <!-- Quick Type Filter Chips -->
+              <div class="quick-add-type-chips">
+                <button class="m3-chip quick-type-chip" data-type="Creature">Creatures</button>
+                <button class="m3-chip quick-type-chip" data-type="Instant">Instants</button>
+                <button class="m3-chip quick-type-chip" data-type="Sorcery">Sorceries</button>
+                <button class="m3-chip quick-type-chip" data-type="Artifact">Artifacts</button>
+                <button class="m3-chip quick-type-chip" data-type="Enchantment">Enchantments</button>
+                <button class="m3-chip quick-type-chip" data-type="Land">Lands</button>
+              </div>
+
+              <!-- Matching Cards List -->
+              <div class="quick-add-cards-scroll" id="quick-add-cards-list">
+                <!-- Dynamic Quick Add Card Tiles -->
+              </div>
+            </aside>
+          </div>
+        </div> <!-- /deck-workspace-screen -->
+
+        <!-- 3. PRECON DECK VIEWER SCREEN (VIEW PRECON CARDS & STATS) -->
+        <div class="precon-viewer-screen" id="deck-screen-precon-viewer" style="display: none;">
+          <!-- Header Bar -->
+          <div class="precon-viewer-header">
+            <button class="binder-workspace-back-btn" id="btn-back-to-precons" title="Return to Precon Catalog">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+              <span>All Precons</span>
+            </button>
+
+            <button class="m3-btn-filled" id="btn-add-precon-from-header" style="height: 38px; padding: 0 16px; font-size: 0.82rem; font-weight: 600; gap: 6px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              <span>Add to My Decks</span>
+            </button>
+          </div>
+
+          <!-- Hero Banner -->
+          <div class="precon-viewer-hero" id="precon-viewer-hero">
+            <div class="precon-hero-content">
+              <h2 class="precon-hero-title">
+                <span id="precon-viewer-title">Breed Lethality</span>
+              </h2>
+              <div class="precon-hero-meta">
+                <span class="precon-set-badge" id="precon-viewer-set-code">Commander Anthology (CMA · 2017)</span>
+                <div class="precon-mana-pips" id="precon-viewer-colors"></div>
+                <span class="binder-stat-pill" style="background: rgba(0,0,0,0.6); padding: 2px 8px; border-radius: 4px; color: #fff;" id="precon-viewer-card-count">100 Cards</span>
+                <span class="precon-price-pill" id="precon-viewer-price">$142.50</span>
+              </div>
+              <p class="precon-hero-desc" id="precon-viewer-desc">
+                Spread counters of every kind among your creatures and planeswalkers with Atraxa's devastating proliferate ability.
+              </p>
+            </div>
+
+            <div class="precon-hero-actions">
+              <button class="m3-btn-filled" id="btn-add-precon-from-hero" style="height: 42px; padding: 0 20px; font-weight: 700; font-size: 0.88rem; gap: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.4);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                <span>Add Precon to My Decks</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Subtoolbar (View Modes & In-Precon Search) -->
+          <div class="precon-viewer-toolbar">
+            <!-- View Mode Toggles -->
+            <div class="precon-view-modes">
+              <button class="precon-mode-btn active" id="btn-precon-mode-list">Card List</button>
+              <button class="precon-mode-btn" id="btn-precon-mode-grid">Visual Grid</button>
+              <button class="precon-mode-btn" id="btn-precon-mode-stats">Deck Stats</button>
+            </div>
+
+            <!-- Search Cards inside Precon -->
+            <div class="decks-search-box" style="flex: 1; max-width: 320px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input type="text" id="precon-card-search" class="decks-search-input" placeholder="Search cards in this precon...">
+            </div>
+
+            <!-- Category filter chips -->
+            <div class="decks-format-chips" id="precon-category-chips">
+              <button class="decks-format-chip m3-chip active" data-category="all">All</button>
+              <button class="decks-format-chip m3-chip" data-category="commander">Commander</button>
+              <button class="decks-format-chip m3-chip" data-category="creatures">Creatures</button>
+              <button class="decks-format-chip m3-chip" data-category="spells">Spells</button>
+              <button class="decks-format-chip m3-chip" data-category="permanents">Permanents</button>
+              <button class="decks-format-chip m3-chip" data-category="lands">Lands</button>
+            </div>
+          </div>
+
+          <!-- Cards Container -->
+          <div class="precon-card-list-container" id="precon-cards-container">
+            <!-- Rendered dynamically by precons.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           TAB 4: SETTINGS (FLUTTER M3)
+           ======================================================== -->
+      <section class="scaffold-view-content" id="view-settings">
+        <div class="settings-screen-container">
+          <div class="settings-screen-header">
+            <h2 class="settings-screen-title">Settings</h2>
+          </div>
+
+          <!-- 1. Currency & Valuation -->
+          <div class="settings-group-card">
+            <div class="settings-group-header">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+              <span class="settings-group-title">Currency & Valuation</span>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-row-info">
+                <span class="settings-row-label">Currency</span>
+              </div>
+              <div class="settings-row-action">
+                <div class="currency-toggle-pill" id="currency-toggle-pill" title="Toggle Currency">
+                  <button class="currency-btn active" data-currency="USD">$ USD</button>
+                  <button class="currency-btn" data-currency="EUR">&euro; EUR</button>
+                  <button class="currency-btn" data-currency="TIX">TIX</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-row-info">
+                <span class="settings-row-label">Price Source</span>
+              </div>
+              <div class="settings-row-action" style="min-width: 170px;">
+                <select class="m3-input" id="settings-price-source-select" style="font-size: 0.78rem; padding: 4px 8px; height: 32px;">
+                  <option value="tcgplayer">TCGplayer Market</option>
+                  <option value="cardmarket">Cardmarket Trend</option>
+                  <option value="cardhoarder">Cardhoarder MTGO</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Offline & Storage -->
+          <div class="settings-group-card">
+            <div class="settings-group-header">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+              <span class="settings-group-title">Offline & Storage</span>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-row-info">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <span class="sync-dot" id="settings-powersync-dot" style="width: 8px; height: 8px; border-radius: 50%; background: #4CAF50;"></span>
+                  <span class="settings-row-label" id="settings-powersync-label">Online & Synchronized</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-row-info">
+                <span class="settings-row-label">Card Images Cache</span>
+                <span class="settings-row-desc" id="settings-cache-stats">1,248 images (186.4 MB)</span>
+              </div>
+              <div class="settings-row-action" style="display: flex; gap: 6px; flex-wrap: wrap;">
+                <button type="button" class="m3-btn-text" id="settings-btn-clear-cache" style="height: 28px; padding: 0 10px; font-size: 0.74rem; color: #e57373;">Clear Cache</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Display Preferences -->
+          <div class="settings-group-card">
+            <div class="settings-group-header">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+              <span class="settings-group-title">Display Preferences</span>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-row-info">
+                <span class="settings-row-label">Group by Card (Collapse Printings)</span>
+              </div>
+              <div class="settings-row-action">
+                <input type="checkbox" id="settings-unique-default" checked style="accent-color: var(--md-sys-color-primary); width: 18px; height: 18px;">
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-row-info">
+                <span class="settings-row-label">Foil Shimmer Animation</span>
+              </div>
+              <div class="settings-row-action">
+                <input type="checkbox" id="settings-foil-shimmer" checked style="accent-color: var(--md-sys-color-primary); width: 18px; height: 18px;">
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-row-info">
+                <span class="settings-row-label">Download High-Res Images on Wi-Fi Only</span>
+              </div>
+              <div class="settings-row-action">
+                <input type="checkbox" id="settings-wifi-only" style="accent-color: var(--md-sys-color-primary); width: 18px; height: 18px;">
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Deck Builder Preferences -->
+          <div class="settings-group-card">
+            <div class="settings-group-header">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+              <span class="settings-group-title">Deck Builder Preferences</span>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-row-info">
+                <span class="settings-row-label">Default Deck View</span>
+                <span class="settings-row-desc">Initial layout when opening a deck workspace</span>
+              </div>
+              <div class="settings-row-action" style="min-width: 170px;">
+                <select class="m3-input" id="settings-default-deck-view" style="font-size: 0.78rem; padding: 4px 8px; height: 32px;">
+                  <option value="arena">Board (Visual Stacks)</option>
+                  <option value="list">List (Grouped Table)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-row-info">
+                <span class="settings-row-label">Default Format for New Decks</span>
+              </div>
+              <div class="settings-row-action" style="min-width: 170px;">
+                <select class="m3-input" id="settings-default-format" style="font-size: 0.78rem; padding: 4px 8px; height: 32px;">
+                  <option value="commander">Commander / EDH</option>
+                  <option value="modern">Modern</option>
+                  <option value="legacy">Legacy</option>
+                  <option value="pioneer">Pioneer</option>
+                  <option value="standard">Standard</option>
+                  <option value="pauper">Pauper</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-row-info">
+                <span class="settings-row-label">Strict Color Identity Checking</span>
+              </div>
+              <div class="settings-row-action">
+                <input type="checkbox" id="settings-strict-identity" checked style="accent-color: var(--md-sys-color-primary); width: 18px; height: 18px;">
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Controls & Feedback -->
+          <div class="settings-group-card">
+            <div class="settings-group-header">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+              <span class="settings-group-title">Controls & Feedback</span>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-row-info">
+                <span class="settings-row-label">Haptic Vibration Feedback</span>
+              </div>
+              <div class="settings-row-action">
+                <input type="checkbox" id="settings-haptics-toggle" checked style="accent-color: var(--md-sys-color-primary); width: 18px; height: 18px;">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      </div>
+
+      <!-- Flutter Mobile NavigationBar Widget (Shown in Mobile Mode) -->
+      <nav class="flutter-bottom-nav">
+        <button class="nav-bar-destination active" data-target="view-search">
+          <div class="nav-bar-icon-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          </div>
+          <span class="nav-bar-label">Search</span>
+        </button>
+
+        <button class="nav-bar-destination" data-target="view-collection">
+          <div class="nav-bar-icon-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+          </div>
+          <span class="nav-bar-label">Collection</span>
+        </button>
+
+        <button class="nav-bar-destination" data-target="view-deckbuilder">
+          <div class="nav-bar-icon-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+          </div>
+          <span class="nav-bar-label">Deck Builder</span>
+        </button>
+
+        <button class="nav-bar-destination" data-target="view-settings" id="nav-bar-btn-settings" title="Settings">
+          <div class="nav-bar-icon-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          </div>
+          <span class="nav-bar-label">Settings</span>
+        </button>
+      </nav>
+
+      <!-- ========================================================
+           FLUTTER MODAL BOTTOM SHEET (showModalBottomSheet)
+           For Custom Advanced Filters
+           ======================================================== -->
+      <div class="m3-bottom-sheet-scrim" id="filter-sheet-scrim">
+        <div class="m3-bottom-sheet">
+          <div class="m3-drag-handle"></div>
+          
+          <div class="m3-sheet-header">
+            <span class="m3-sheet-title">Advanced Filters</span>
+            <button class="m3-icon-btn" id="btn-close-filter-sheet">&times;</button>
+          </div>
+
+          <div class="m3-sheet-body">
+            <!-- 1. GENERAL & IDENTITY -->
+            <div class="sheet-section-title">General & Identity</div>
+
+            <!-- Unique Card Mode Toggle -->
+            <div class="m3-switch-row" id="sheet-unique-mode-row">
+              <div>
+                <span class="m3-switch-label">Unique Cards Only</span>
+                <div style="font-size: 0.72rem; color: var(--md-sys-color-on-surface-variant);">Collapse all printings into 1 entry per card</div>
+              </div>
+              <label class="m3-switch-toggle" style="background: transparent; border: none; padding: 0;">
+                <input type="checkbox" id="sheet-unique-toggle" checked>
+                <span class="m3-switch-slider"></span>
+              </label>
+            </div>
+
+            <!-- Oracle Rules Text Input -->
+            <div class="m3-text-field-group">
+              <label class="m3-field-label">Oracle Rules Text</label>
+              <input type="text" id="sheet-oracle-input" class="m3-input" placeholder="e.g. 'draw a card', 'destroy all creatures'...">
+            </div>
+
+            <!-- Card Colors with Official MTG Icons -->
+            <div class="m3-text-field-group">
+              <label class="m3-field-label">Card Colors</label>
+              <div class="mana-symbols-row" id="sheet-mana-symbols-row">
+                <button class="mana-symbol-btn sheet-color-btn" data-color="W" title="White {W}"><i class="ms ms-w ms-cost ms-shadow"></i></button>
+                <button class="mana-symbol-btn sheet-color-btn" data-color="U" title="Blue {U}"><i class="ms ms-u ms-cost ms-shadow"></i></button>
+                <button class="mana-symbol-btn sheet-color-btn" data-color="B" title="Black {B}"><i class="ms ms-b ms-cost ms-shadow"></i></button>
+                <button class="mana-symbol-btn sheet-color-btn" data-color="R" title="Red {R}"><i class="ms ms-r ms-cost ms-shadow"></i></button>
+                <button class="mana-symbol-btn sheet-color-btn" data-color="G" title="Green {G}"><i class="ms ms-g ms-cost ms-shadow"></i></button>
+                <button class="mana-symbol-btn sheet-color-btn" data-color="C" title="Colorless {C}"><i class="ms ms-c ms-cost ms-shadow"></i></button>
+              </div>
+            </div>
+
+            <!-- Color Filter Mode (SegmentedButton) -->
+            <div class="m3-text-field-group">
+              <label class="m3-field-label">Color Filter Mode</label>
+              <div class="m3-segmented-button" style="width: 100%;">
+                <button class="m3-segment-btn active" data-cmode="AT_LEAST" style="flex:1;">Includes</button>
+                <button class="m3-segment-btn" data-cmode="EXACT" style="flex:1;">Exact</button>
+                <button class="m3-segment-btn" data-cmode="AT_MOST" style="flex:1;">At Most</button>
+                <button class="m3-segment-btn" data-cmode="COMMANDER" style="flex:1;">Commander</button>
+              </div>
+            </div>
+
+            <!-- Use Color Identity (SwitchListTile) -->
+            <div class="m3-switch-row">
+              <span class="m3-switch-label">Use Color Identity</span>
+              <input type="checkbox" id="sheet-identity-check" style="accent-color: var(--md-sys-color-primary); width: 20px; height: 20px;">
+            </div>
+
+            <!-- 2. TYPES & RARITY -->
+            <div class="sheet-section-title">Card Types & Rarity</div>
+
+            <!-- Card Type Line (M3 Token Input Field) -->
+            <div class="m3-token-field-group" data-field="type">
+              <div class="m3-token-field-header">
+                <label class="m3-field-label" style="margin-bottom: 0;">Card Type Line</label>
+                <div class="sheet-group-logic-toggle" id="sheet-type-logic-toggle" style="display: none;" title="Switch between Match Any (OR) and Match All (AND) card types">
+                  <button type="button" class="sheet-logic-btn active or-mode" data-logic="OR">OR (Any)</button>
+                  <button type="button" class="sheet-logic-btn" data-logic="AND">AND (All)</button>
+                </div>
+              </div>
+              <div class="m3-token-input-container" id="sheet-type-token-container">
+                <div class="m3-token-chips-track" id="sheet-type-chips-track"></div>
+                <input type="text" class="m3-token-embedded-input" id="sheet-type-embedded-input" placeholder="Add type or click quick chips below (e.g. Dragon, Elf, Instant)..." autocomplete="off">
+                <div class="m3-token-autocomplete-dropdown" id="sheet-type-autocomplete" style="display: none;"></div>
+              </div>
+              <input type="hidden" id="sheet-type-input" value="">
+              <div class="sheet-type-chips-row" id="sheet-type-chips-row">
+                <button type="button" class="sheet-type-chip" data-type="Creature">Creature</button>
+                <button type="button" class="sheet-type-chip" data-type="Instant">Instant</button>
+                <button type="button" class="sheet-type-chip" data-type="Sorcery">Sorcery</button>
+                <button type="button" class="sheet-type-chip" data-type="Artifact">Artifact</button>
+                <button type="button" class="sheet-type-chip" data-type="Enchantment">Enchantment</button>
+                <button type="button" class="sheet-type-chip" data-type="Planeswalker">Planeswalker</button>
+                <button type="button" class="sheet-type-chip" data-type="Land">Land</button>
+                <button type="button" class="sheet-type-chip" data-type="Battle">Battle</button>
+                <button type="button" class="sheet-type-chip" data-type="Legendary">Legendary</button>
+              </div>
+            </div>
+
+            <!-- Rarity -->
+            <div class="m3-text-field-group">
+              <label class="m3-field-label">Rarity</label>
+              <div class="sheet-rarity-chips-row" id="sheet-rarity-chips-row">
+                <button type="button" class="sheet-rarity-chip" data-rarity="common"><span class="rarity-dot common"></span>Common</button>
+                <button type="button" class="sheet-rarity-chip" data-rarity="uncommon"><span class="rarity-dot uncommon"></span>Uncommon</button>
+                <button type="button" class="sheet-rarity-chip" data-rarity="rare"><span class="rarity-dot rare"></span>Rare</button>
+                <button type="button" class="sheet-rarity-chip" data-rarity="mythic"><span class="rarity-dot mythic"></span>Mythic</button>
+              </div>
+            </div>
+
+            <!-- 3. KEYWORDS & PRODUCED MANA -->
+            <div class="sheet-section-title">Keywords & Produced Mana</div>
+
+            <div class="m3-token-field-group" data-field="keyword">
+              <div class="m3-token-field-header">
+                <label class="m3-field-label" style="margin-bottom: 0;">Keywords & Abilities</label>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <div class="sheet-group-logic-toggle" id="sheet-keyword-logic-toggle" style="display: none;" title="Switch between Match All (AND) and Match Any (OR) keywords">
+                    <button type="button" class="sheet-logic-btn active" data-logic="AND">ALL (AND)</button>
+                    <button type="button" class="sheet-logic-btn" data-logic="OR">ANY (OR)</button>
+                  </div>
+                  <span class="sheet-kw-selected-count" id="sheet-kw-selected-count" style="font-size: 0.72rem; color: var(--md-sys-color-primary); font-weight: 700; display: none;">0 Selected</span>
+                  <button type="button" class="sheet-clear-kw-btn" id="btn-clear-all-keywords" style="display: none;" title="Clear all keywords">Clear All</button>
+                </div>
+              </div>
+
+              <!-- M3 Token Input Container for Keywords -->
+              <div class="m3-token-input-container" id="sheet-keyword-token-container">
+                <div class="m3-token-chips-track" id="sheet-keyword-chips-track"></div>
+                <input type="text" class="m3-token-embedded-input" id="sheet-keyword-embedded-input" placeholder="Search 170+ keywords (e.g. Flying, Haste, Cascade, Delve)..." autocomplete="off">
+                <div class="m3-token-autocomplete-dropdown" id="sheet-keyword-autocomplete" style="display: none;"></div>
+              </div>
+            </div>
+
+            <div class="m3-text-field-group">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                <label class="m3-field-label" style="margin-bottom: 0;">Produced Mana</label>
+                <div class="sheet-group-logic-toggle" id="sheet-pmana-logic-toggle" style="display: none;" title="Switch between Produces Any (OR) and Produces All (AND)">
+                  <button type="button" class="sheet-logic-btn active or-mode" data-logic="OR">ANY (OR)</button>
+                  <button type="button" class="sheet-logic-btn" data-logic="AND">ALL (AND)</button>
+                </div>
+              </div>
+              <div class="mana-symbols-row" id="sheet-prod-mana-row">
+                <button type="button" class="mana-symbol-btn sheet-prod-mana-btn" data-pmana="W" title="Produces {W}"><i class="ms ms-w ms-cost ms-shadow"></i></button>
+                <button type="button" class="mana-symbol-btn sheet-prod-mana-btn" data-pmana="U" title="Produces {U}"><i class="ms ms-u ms-cost ms-shadow"></i></button>
+                <button type="button" class="mana-symbol-btn sheet-prod-mana-btn" data-pmana="B" title="Produces {B}"><i class="ms ms-b ms-cost ms-shadow"></i></button>
+                <button type="button" class="mana-symbol-btn sheet-prod-mana-btn" data-pmana="R" title="Produces {R}"><i class="ms ms-r ms-cost ms-shadow"></i></button>
+                <button type="button" class="mana-symbol-btn sheet-prod-mana-btn" data-pmana="G" title="Produces {G}"><i class="ms ms-g ms-cost ms-shadow"></i></button>
+                <button type="button" class="mana-symbol-btn sheet-prod-mana-btn" data-pmana="C" title="Produces {C}"><i class="ms ms-c ms-cost ms-shadow"></i></button>
+              </div>
+            </div>
+
+            <!-- 4. STATS, COMBAT & NUMERIC CRITERIA (FIELD-GROUPED BUILDER) -->
+            <div class="sheet-section-header-flex">
+              <div class="sheet-section-title" style="margin-bottom: 0;">Stats & Numeric Filters</div>
+              <span class="sheet-section-subtitle-tag" title="Different filter fields are combined with AND in backend query">Fields combined with AND</span>
+            </div>
+
+            <!-- Dynamic Field Group Cards Container -->
+            <div class="sheet-filter-groups-container" id="sheet-filter-groups-container">
+              <!-- Dynamically populated field group cards (e.g. EDHREC Rank, Power, etc.) -->
+            </div>
+
+            <!-- Add Field Group Controls -->
+            <div class="sheet-add-field-toolbar">
+              <div class="sheet-add-field-select-wrap">
+                <select class="m3-input sheet-add-field-select" id="sheet-add-field-select" title="Choose filter field to add">
+                  <option value="edhrecRank">EDHREC Rank</option>
+                  <option value="power">Power</option>
+                  <option value="toughness">Toughness</option>
+                  <option value="manaValue">Mana Value (CMC)</option>
+                  <option value="loyalty">Loyalty</option>
+                  <option value="defense">Defense</option>
+                  <option value="edhrecSaltiness">EDHREC Saltiness</option>
+                  <option value="price">Price ($ USD)</option>
+                </select>
+                <button type="button" class="btn-add-filter-group" id="btn-add-filter-group" title="Add this filter field">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                  <span>Add Filter Field</span>
+                </button>
+              </div>
+              <button type="button" class="sheet-clear-kw-btn" id="btn-clear-filter-groups" style="display: none;">Clear All Fields</button>
+            </div>
+
+            <!-- Quick Filter Range Presets -->
+            <div class="sheet-filter-presets-wrap">
+              <span class="sheet-presets-label">Quick Presets:</span>
+              <button type="button" class="sheet-preset-chip" data-preset="edhrec-split">EDHREC: &lt; 5 OR &gt; 10</button>
+              <button type="button" class="sheet-preset-chip" data-preset="power-range">Power: &gt; 3 AND &lt; 6</button>
+              <button type="button" class="sheet-preset-chip" data-preset="toughness-range">Toughness: &ge; 4 AND &le; 5</button>
+              <button type="button" class="sheet-preset-chip" data-preset="cmc-split">CMC: &le; 2 OR &ge; 6</button>
+            </div>
+
+            <!-- 5. FORMAT, SET & ARTIST -->
+            <div class="sheet-section-title">Format, Set & Artist</div>
+
+            <!-- Format & Legality -->
+            <div class="m3-text-field-group">
+              <label class="m3-field-label">Format Legality</label>
+              <div style="display: flex; gap: 8px;">
+                <select class="m3-input" id="sheet-format-select" style="flex:1;">
+                  <option value="">Any Format</option>
+                  <option value="commander">Commander / EDH</option>
+                  <option value="modern">Modern</option>
+                  <option value="standard">Standard</option>
+                  <option value="pioneer">Pioneer</option>
+                  <option value="legacy">Legacy</option>
+                  <option value="vintage">Vintage</option>
+                  <option value="pauper">Pauper</option>
+                </select>
+                <select class="m3-input" id="sheet-legality-select" style="width: 100px;">
+                  <option value="LEGAL">Legal</option>
+                  <option value="BANNED">Banned</option>
+                  <option value="RESTRICTED">Restricted</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Set & Artist (M3 Token Fields) -->
+            <div class="sheet-grid-2">
+              <div class="m3-token-field-group" data-field="set">
+                <div class="m3-token-field-header">
+                  <label class="m3-field-label" style="margin-bottom: 0;">Set / Expansion</label>
+                  <div class="sheet-group-logic-toggle" id="sheet-set-logic-toggle" style="display: none;" title="Switch between Match Any (OR) and Match All (AND) sets">
+                    <button type="button" class="sheet-logic-btn active or-mode" data-logic="OR">OR (Any)</button>
+                    <button type="button" class="sheet-logic-btn" data-logic="AND">AND (All)</button>
+                  </div>
+                </div>
+                <div class="m3-token-input-container" id="sheet-set-token-container">
+                  <div class="m3-token-chips-track" id="sheet-set-chips-track"></div>
+                  <input type="text" class="m3-token-embedded-input" id="sheet-set-embedded-input" placeholder="Add set (e.g. MH2, DMR, NEO)..." autocomplete="off">
+                  <div class="m3-token-autocomplete-dropdown" id="sheet-set-autocomplete" style="display: none;"></div>
+                </div>
+                <input type="hidden" id="sheet-set-input" value="">
+              </div>
+
+              <div class="m3-token-field-group" data-field="artist">
+                <div class="m3-token-field-header">
+                  <label class="m3-field-label" style="margin-bottom: 0;">Artist Name</label>
+                  <div class="sheet-group-logic-toggle" id="sheet-artist-logic-toggle" style="display: none;" title="Switch between Match Any (OR) and Match All (AND) artists">
+                    <button type="button" class="sheet-logic-btn active or-mode" data-logic="OR">OR (Any)</button>
+                    <button type="button" class="sheet-logic-btn" data-logic="AND">AND (All)</button>
+                  </div>
+                </div>
+                <div class="m3-token-input-container" id="sheet-artist-token-container">
+                  <div class="m3-token-chips-track" id="sheet-artist-chips-track"></div>
+                  <input type="text" class="m3-token-embedded-input" id="sheet-artist-embedded-input" placeholder="Search artist (e.g. Jesper Ejsing, Rebecca Guay)..." autocomplete="off">
+                  <div class="m3-token-autocomplete-dropdown" id="sheet-artist-autocomplete" style="display: none;"></div>
+                </div>
+                <input type="hidden" id="sheet-artist-input" value="">
+              </div>
+            </div>
+
+            <!-- 6. CARD FLAGS -->
+            <div class="sheet-section-title">Card Flags</div>
+
+            <div class="sheet-flags-chips-row" id="sheet-flags-chips-row">
+              <label class="m3-chip sheet-flag-chip" for="sheet-reserved-check">
+                <input type="checkbox" id="sheet-reserved-check" class="sheet-flag-hidden-input">
+                <span>Reserved List</span>
+              </label>
+              <label class="m3-chip sheet-flag-chip" for="sheet-multiface-check">
+                <input type="checkbox" id="sheet-multiface-check" class="sheet-flag-hidden-input">
+                <span>Flip (Double-Faced)</span>
+              </label>
+              <label class="m3-chip sheet-flag-chip" for="sheet-promo-check">
+                <input type="checkbox" id="sheet-promo-check" class="sheet-flag-hidden-input">
+                <span>Promo</span>
+              </label>
+              <label class="m3-chip sheet-flag-chip" for="sheet-gamechanger-check">
+                <input type="checkbox" id="sheet-gamechanger-check" class="sheet-flag-hidden-input">
+                <span>Game Changer</span>
+              </label>
+            </div>
+
+            <!-- 7. COLLECTION & INVENTORY -->
+            <div class="sheet-section-title">Collection & Inventory</div>
+
+            <div class="sheet-grid-3">
+              <div class="m3-text-field-group">
+                <label class="m3-field-label">Ownership</label>
+                <select class="m3-input" id="sheet-ownership-select">
+                  <option value="all">All Status</option>
+                  <option value="owned">Owned in Collection</option>
+                  <option value="missing">Missing from Collection</option>
+                </select>
+              </div>
+              <div class="m3-text-field-group">
+                <label class="m3-field-label">Finish / Foil</label>
+                <select class="m3-input" id="sheet-finish-select">
+                  <option value="all">All Finishes</option>
+                  <option value="foil">Foil Only</option>
+                  <option value="non-foil">Regular Only</option>
+                </select>
+              </div>
+              <div class="m3-text-field-group">
+                <label class="m3-field-label">Condition</label>
+                <select class="m3-input" id="sheet-condition-select">
+                  <option value="all">All Conditions</option>
+                  <option value="NM">Near Mint (NM)</option>
+                  <option value="LP">Lightly Played (LP)</option>
+                  <option value="MP">Moderately Played (MP)</option>
+                  <option value="HP">Heavily Played (HP)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="m3-text-field-group">
+              <label class="m3-field-label">Container / Binder Location</label>
+              <select class="m3-input" id="sheet-binder-select">
+                <option value="">Any Binder / Container</option>
+              </select>
+            </div>
+
+            <div class="sheet-grid-3">
+              <div class="m3-switch-row">
+                <span class="m3-switch-label">Signed</span>
+                <input type="checkbox" id="sheet-signed-check" style="accent-color: var(--md-sys-color-primary); width: 18px; height: 18px;">
+              </div>
+              <div class="m3-switch-row">
+                <span class="m3-switch-label">Altered</span>
+                <input type="checkbox" id="sheet-altered-check" style="accent-color: var(--md-sys-color-primary); width: 18px; height: 18px;">
+              </div>
+              <div class="m3-switch-row">
+                <span class="m3-switch-label">Proxy</span>
+                <input type="checkbox" id="sheet-proxy-check" style="accent-color: var(--md-sys-color-primary); width: 18px; height: 18px;">
+              </div>
+            </div>
+          </div>
+
+          <div class="m3-sheet-footer">
+            <button class="m3-btn-outlined" id="sheet-btn-reset">Reset</button>
+            <button class="m3-btn-filled" id="sheet-btn-apply">Apply Filters</button>
+          </div>
+        </div>
+      </div>
+
+  <!-- Card Inspector Bottom Sheet / Modal -->
+  <div class="m3-bottom-sheet-scrim" id="inspector-sheet-scrim">
+    <div class="m3-bottom-sheet inspector-sheet-modal">
+      <div class="m3-drag-handle"></div>
+      <div class="m3-sheet-header">
+        <div style="display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1;">
+          <span class="m3-sheet-title" id="inspector-card-name" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Card Details</span>
+          <div id="inspector-card-mana" class="mana-cost-display"></div>
+        </div>
+        <button class="m3-icon-btn" id="btn-close-inspector">&times;</button>
+      </div>
+
+      <!-- Main Showcase Layout: Big Centerpiece Card on Left + Tabbed Specs on Right -->
+      <div class="inspector-main-layout">
+        <!-- Centerpiece Card Showcase Stage (Unobstructed Card Art) -->
+        <div class="inspector-card-stage">
+          <div class="inspector-img-container" id="inspector-card-img-wrap">
+            <img id="inspector-card-img" src="" alt="Card" loading="lazy">
+          </div>
+
+          <!-- Controls below centerpiece card -->
+          <div style="display: flex; gap: 6px; width: 100%; justify-content: center; flex-wrap: wrap;">
+            <button class="btn-toggle-art-crop" id="btn-toggle-art-crop" title="Toggle Full Card / High-Res Art Crop">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span id="art-crop-btn-text">Art View</span>
+            </button>
+            <button class="btn-toggle-art-crop" id="btn-inspector-change-printing" title="Change Card Printing / Version across sets">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+              <span id="inspector-change-printing-label">Versions</span>
+            </button>
+            <button class="btn-toggle-art-crop" id="btn-transform-card" style="display: none;" title="Flip Double-Faced Card">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg>
+              <span id="transform-btn-text">Flip</span>
+            </button>
+          </div>
+
+          <!-- Market Prices below the centerpiece card -->
+          <div class="inspector-stage-prices">
+            <div class="price-chip">
+              <span class="price-type">Regular</span>
+              <span class="price-val" id="inspector-card-price">$0.00</span>
+            </div>
+            <div class="price-chip foil">
+              <span class="price-type">Foil</span>
+              <span class="price-val" id="inspector-card-foil-price">$0.00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Content: Tabs Bar & Scrollable Tab Body -->
+        <div class="inspector-details-pane">
+          <!-- Segmented Navigation for Inspector Tabs -->
+          <div class="inspector-tabs-bar">
+            <button class="inspector-tab-btn active" data-tab="inspector-tab-overview">Overview</button>
+            <button class="inspector-tab-btn" data-tab="inspector-tab-rules">Rules & Legality</button>
+            <button class="inspector-tab-btn" data-tab="inspector-tab-collection">
+              <span>Collection & Inventory</span>
+              <span class="inspector-owned-chip" id="inspector-tab-owned-chip">0x</span>
+            </button>
+            <button class="inspector-tab-btn" data-tab="inspector-tab-versions">
+              <span>Printings & Versions</span>
+              <span class="inspector-owned-chip" id="inspector-tab-versions-count">0</span>
+            </button>
+            <button class="inspector-tab-btn" data-tab="inspector-tab-rulings">
+              <span>Rulings</span>
+              <span class="inspector-owned-chip" id="inspector-tab-rulings-count">0</span>
+            </button>
+            <button class="inspector-tab-btn" data-tab="inspector-tab-tokens">
+              <span>Tokens</span>
+              <span class="inspector-owned-chip" id="inspector-tab-tokens-count">0</span>
+            </button>
+          </div>
+
+          <div class="m3-sheet-body" id="inspector-sheet-body">
+            <!-- TAB 1: OVERVIEW -->
+            <div class="inspector-tab-pane active" id="inspector-tab-overview">
+              <div class="inspector-specs-col">
+                <div class="inspector-spec-group">
+                  <div class="inspector-type-line" id="inspector-card-type">Type</div>
+                  <div class="inspector-stats-row" id="inspector-card-stats-row">
+                    <!-- Power / Toughness / Loyalty -->
+                  </div>
+                </div>
+
+                <div class="inspector-attr-grid">
+                  <div class="inspector-attr-item">
+                    <span class="attr-label">Mana Value (CMC)</span>
+                    <span class="attr-value" id="inspector-cmc-val">0</span>
+                  </div>
+                  <div class="inspector-attr-item">
+                    <span class="attr-label">Colors</span>
+                    <span class="attr-value" id="inspector-colors-val">—</span>
+                  </div>
+                  <div class="inspector-attr-item">
+                    <span class="attr-label">Color Identity</span>
+                    <span class="attr-value" id="inspector-identity-val">—</span>
+                  </div>
+                  <div class="inspector-attr-item">
+                    <span class="attr-label">Rarity</span>
+                    <span class="attr-value" id="inspector-rarity-val">Rare</span>
+                  </div>
+                  <div class="inspector-attr-item">
+                    <span class="attr-label">Set</span>
+                    <span class="attr-value" id="inspector-set-val">Set Name (SET)</span>
+                  </div>
+                  <div class="inspector-attr-item">
+                    <span class="attr-label">Artist</span>
+                    <span class="attr-value" id="inspector-artist-val">Artist Name</span>
+                  </div>
+                </div>
+
+                <!-- Quick Collection Mini-Banner -->
+                <div class="inspector-mini-collection-banner" id="inspector-mini-collection">
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <div style="font-size: 0.78rem;">
+                      <b id="inspector-mini-owned">Owned: 0x</b> • <span id="inspector-mini-binder">Binder: —</span>
+                    </div>
+                  </div>
+                  <button class="m3-btn-text" id="btn-switch-to-collection" style="font-size: 0.75rem; padding: 2px 8px; height: 26px;">View Inventory →</button>
+                </div>
+              </div>
+
+              <!-- Oracle Rules Text Section -->
+              <div class="inspector-section-block">
+                <div class="inspector-section-title">Oracle Rules Text</div>
+                <div class="inspector-oracle-box" id="inspector-card-oracle"></div>
+              </div>
+
+              <!-- Keywords & Flavor Text -->
+              <div class="inspector-keywords-row" id="inspector-keywords-container">
+                <!-- Keyword chips -->
+              </div>
+              <div class="inspector-flavor-text" id="inspector-flavor-text" style="display: none;"></div>
+
+                <!-- Custom Deck Role Tagging -->
+                <div class="inspector-role-tags-group">
+                  <div class="attr-label" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                    <span>Deck Roles & Custom Tags</span>
+                    <span style="font-size: 0.72rem; color: var(--md-sys-color-primary);" id="inspector-tags-active-count">0 active tags</span>
+                  </div>
+                  <div class="inspector-role-tags-chips" id="inspector-role-tags-chips">
+                    <!-- Populated by JS -->
+                  </div>
+                </div>
+            </div>
+
+        <!-- TAB 2: RULES & LEGALITY -->
+        <div class="inspector-tab-pane" id="inspector-tab-rules">
+          <!-- Format Legalities -->
+          <div class="inspector-section-block">
+            <div class="inspector-section-title">Format Legalities</div>
+            <div class="legalities-grid" id="inspector-legalities-grid">
+              <!-- Commander, Modern, Legacy, Vintage, Pioneer, Standard, Pauper chips -->
+            </div>
+          </div>
+
+          <!-- Printing & Technical Attributes -->
+          <div class="inspector-section-block">
+            <div class="inspector-section-title">Print & Technical Specifications</div>
+            <div class="inspector-attr-grid large">
+              <div class="inspector-attr-item">
+                <span class="attr-label">Collector Number</span>
+                <span class="attr-value" id="inspector-collector-num">#001</span>
+              </div>
+              <div class="inspector-attr-item">
+                <span class="attr-label">Reserved List</span>
+                <span class="attr-value" id="inspector-reserved-val">No</span>
+              </div>
+              <div class="inspector-attr-item">
+                <span class="attr-label">Faces</span>
+                <span class="attr-value" id="inspector-faces-val">Single-Faced</span>
+              </div>
+              <div class="inspector-attr-item">
+                <span class="attr-label">Produced Mana</span>
+                <span class="attr-value" id="inspector-produced-mana-val">—</span>
+              </div>
+              <div class="inspector-attr-item">
+                <span class="attr-label">EDHREC Rank</span>
+                <span class="attr-value" id="inspector-edhrec-rank">#—</span>
+              </div>
+              <div class="inspector-attr-item">
+                <span class="attr-label">EDHREC Saltiness</span>
+                <span class="attr-value" id="inspector-edhrec-salt">0%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: COLLECTION & INVENTORY -->
+        <div class="inspector-tab-pane" id="inspector-tab-collection">
+          <!-- Inventory Summary Cards -->
+          <div class="collection-stat-grid">
+            <div class="coll-stat-card">
+              <span class="coll-stat-label">Total Owned</span>
+              <span class="coll-stat-val" id="coll-total-owned">0x</span>
+              <span class="coll-stat-sub" id="coll-foil-split">0 reg / 0 foil</span>
+            </div>
+            <div class="coll-stat-card">
+              <span class="coll-stat-label">Condition</span>
+              <span class="coll-stat-val" id="coll-condition-val">NM</span>
+              <span class="coll-stat-sub" id="coll-condition-desc">Near Mint</span>
+            </div>
+            <div class="coll-stat-card">
+              <span class="coll-stat-label">Collection Value</span>
+              <span class="coll-stat-val" id="coll-total-val">$0.00</span>
+              <span class="coll-stat-sub" id="coll-gain-loss">+0.0%</span>
+            </div>
+          </div>
+
+          <!-- Physical Attributes & Finishes -->
+          <div class="inspector-section-block">
+            <div class="inspector-section-title">Physical Attributes & Finishes</div>
+            <div class="coll-properties-grid">
+              <div class="coll-prop-item">
+                <div class="prop-info">
+                  <span class="prop-title">Finish</span>
+                  <span class="prop-val" id="coll-finish-flag">Regular Finish</span>
+                </div>
+              </div>
+              <div class="coll-prop-item">
+                <div class="prop-info">
+                  <span class="prop-title">Artist Signature</span>
+                  <span class="prop-val" id="coll-signed-flag">Not Signed</span>
+                </div>
+              </div>
+              <div class="coll-prop-item">
+                <div class="prop-info">
+                  <span class="prop-title">Altered Art</span>
+                  <span class="prop-val" id="coll-altered-flag">Original Artwork</span>
+                </div>
+              </div>
+              <div class="coll-prop-item">
+                <div class="prop-info">
+                  <span class="prop-title">Card Authenticity</span>
+                  <span class="prop-val" id="coll-proxy-flag">Authentic MTG Card</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Storage Location (Binder & Deck Placement) -->
+          <div class="inspector-section-block">
+            <div class="inspector-section-title">Storage & Deck Placements</div>
+            <div class="coll-storage-list">
+              <div class="coll-storage-row">
+                <span class="storage-badge binder">Binder</span>
+                <div class="storage-text" id="coll-binder-loc">Modern Staples — Page 1, Slot 3</div>
+              </div>
+              <div class="coll-storage-row">
+                <span class="storage-badge deck">Decks</span>
+                <div class="storage-text" id="coll-decks-loc">Izzet Murktide (2x Mainboard)</div>
+              </div>
+              <div class="coll-storage-row">
+                <span class="storage-badge acquisition">Valuation</span>
+                <div class="storage-text" id="coll-acquisition-info">Est. Purchase: $11.00 • Market: $14.50 (+$3.50)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Deck Physical Slots & Binder Linking -->
+          <div class="inspector-section-block" id="inspector-deck-slots-section">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+              <div class="inspector-section-title" style="margin-bottom: 0;">Deck Physical Slots & Binder Links</div>
+              <span class="coll-badge coll-linked-badge full" id="inspector-deck-slots-summary">4/4 Linked</span>
+            </div>
+            <p style="font-size: 0.74rem; color: var(--md-sys-color-on-surface-variant); margin-top: 0; margin-bottom: 10px;">Link each copy of this card in your deck to a specific physical card from your binders or card boxes.</p>
+            <div class="inspector-deck-slots-list" id="inspector-deck-slots-list" style="display: flex; flex-direction: column; gap: 8px;">
+              <!-- Dynamically populated slot rows -->
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: PRINTINGS & VERSIONS -->
+        <div class="inspector-tab-pane" id="inspector-tab-versions">
+          <div class="inspector-section-block">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; gap: 8px; flex-wrap: wrap;">
+              <div>
+                <div class="inspector-section-title" style="margin-bottom: 2px;">Printings & Versions Across Sets</div>
+                <p style="font-size: 0.74rem; color: var(--md-sys-color-on-surface-variant); margin: 0;">Select your preferred artwork and set edition, or add to a deck.</p>
+              </div>
+            </div>
+            <div class="inspector-versions-list" id="inspector-versions-list" style="display: flex; flex-direction: column; gap: 8px;">
+              <!-- Dynamically populated printings cards -->
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: OFFICIAL RULINGS ACCORDION -->
+        <div class="inspector-tab-pane" id="inspector-tab-rulings">
+          <div class="inspector-section-block">
+            <div class="inspector-section-title" style="margin-bottom: 8px;">Official Gatherer / Scryfall Rulings</div>
+            <div class="inspector-rulings-list" id="inspector-rulings-list">
+              <!-- Populated by inspector.js -->
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 6: TOKENS, EMBLEMS & RELATED CARDS -->
+        <div class="inspector-tab-pane" id="inspector-tab-tokens">
+          <div class="inspector-section-block">
+            <div class="inspector-section-title" style="margin-bottom: 8px;">Tokens, Emblems & Counter Trackers</div>
+            <div class="inspector-tokens-list" id="inspector-tokens-list">
+              <!-- Populated by inspector.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div> <!-- /inspector-details-pane -->
+  </div> <!-- /inspector-main-layout -->
+
+      <div class="m3-sheet-footer" style="display: flex; justify-content: space-between; align-items: center;">
+        <span style="font-size: 0.8rem; color: var(--md-sys-color-on-surface-variant);" id="inspector-footer-owned-label">Owned: 0x</span>
+        <button class="m3-btn-filled" id="inspector-btn-add-deck">+ Add to Deck...</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Physical Card Binder Slot Linker Modal -->
+  <div class="m3-dialog-scrim" id="slot-linker-modal-scrim" style="display: none;">
+    <div class="m3-dialog slot-linker-modal-dialog" style="display: flex; flex-direction: column;">
+      <div class="m3-dialog-header">
+        <div>
+          <h3 class="m3-dialog-title" id="slot-linker-modal-title">Physical Card Binder Links</h3>
+          <p style="font-size: 0.78rem; color: var(--md-sys-color-on-surface-variant); margin-top: 2px;" id="slot-linker-modal-subtitle">Assign each deck copy to a physical card from your binders</p>
+        </div>
+        <button class="m3-icon-btn" id="btn-close-slot-linker" style="width: 28px; height: 28px;">&times;</button>
+      </div>
+      <div class="m3-dialog-content" style="flex: 1; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 12px;" id="slot-linker-slots-list">
+        <!-- Dynamically generated slot cards with binder pickers -->
+      </div>
+      <div class="m3-dialog-actions" style="border-top: 1px solid var(--md-sys-color-outline-variant); padding-top: 10px;">
+        <span style="font-size: 0.78rem; color: var(--md-sys-color-on-surface-variant); margin-right: auto;" id="slot-linker-status-summary">4/4 Copies Linked</span>
+        <button class="m3-btn-outlined" id="btn-auto-link-slots" style="height: 34px; padding: 0 12px; font-size: 0.76rem;">Auto-Link All</button>
+        <button class="m3-btn-filled" id="btn-done-slot-linker" style="height: 34px; padding: 0 16px; font-size: 0.76rem;">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sample Hand Modal -->
+  <div class="m3-bottom-sheet-scrim" id="sample-hand-sheet-scrim">
+    <div class="m3-bottom-sheet sample-hand-sheet-modal">
+      <div class="m3-drag-handle"></div>
+      <div class="m3-sheet-header">
+        <span class="m3-sheet-title">Opening 7-Card Hand (London Mulligan)</span>
+        <button class="m3-icon-btn" id="btn-close-sample-hand">&times;</button>
+      </div>
+      <div class="m3-sheet-body">
+        <div class="sample-hand-board" id="sample-hand-cards" style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;"></div>
+      </div>
+      <div class="m3-sheet-footer">
+        <button class="m3-btn-outlined" id="btn-mulligan">Mulligan (New 7)</button>
+        <button class="m3-btn-filled" id="btn-draw-one">+ Draw 1</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Deck Analytics & Mana Curve Modal -->
+  <div class="m3-bottom-sheet-scrim" id="deck-stats-sheet-scrim">
+    <div class="m3-bottom-sheet deck-stats-sheet-modal">
+      <div class="m3-drag-handle"></div>
+      <div class="m3-sheet-header">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--md-sys-color-primary)" stroke-width="2" width="20" height="20"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+          <span class="m3-sheet-title" id="stats-deck-title">Deck Analytics</span>
+        </div>
+        <button class="m3-icon-btn" id="btn-close-deck-stats">&times;</button>
+      </div>
+      <div class="m3-sheet-body" style="display: flex; flex-direction: column; gap: 18px; overflow-y: auto; padding-bottom: 24px;">
+        
+        <!-- Summary Stat Cards Row -->
+        <div class="stats-summary-grid">
+          <div class="stat-summary-card">
+            <span class="stat-label">Total Cards</span>
+            <span class="stat-val" id="stat-total-cards">60</span>
+            <span class="stat-sub" id="stat-main-side">57 Main / 3 Side</span>
+          </div>
+          <div class="stat-summary-card">
+            <span class="stat-label">Avg Mana Value</span>
+            <span class="stat-val" id="stat-avg-cmc">1.82</span>
+            <span class="stat-sub">Non-land cards</span>
+          </div>
+          <div class="stat-summary-card">
+            <span class="stat-label">Deck Value</span>
+            <span class="stat-val" style="color: var(--md-sys-color-tertiary);" id="stat-deck-price">$810.70</span>
+            <span class="stat-sub" id="stat-foil-count">4 Foil cards</span>
+          </div>
+        </div>
+
+        <!-- 1. Mana Curve Histogram -->
+        <div class="stats-section">
+          <div class="stats-section-title">
+            <span>Mana Curve</span>
+            <span style="font-size: 0.75rem; color: var(--md-sys-color-on-surface-variant);">CMC Distribution (Non-land)</span>
+          </div>
+          <div class="mana-curve-chart" id="stats-mana-curve">
+            <!-- Dynamic bars: 0, 1, 2, 3, 4, 5, 6, 7+ -->
+          </div>
+        </div>
+
+        <!-- 2. Mana Symbols & Colors (using Andrew Gioia's Mana Font) -->
+        <div class="stats-section">
+          <div class="stats-section-title">
+            <span>Color Breakdown & Mana Pips</span>
+            <span style="font-size: 0.75rem; color: var(--md-sys-color-on-surface-variant);">Pips in Casting Costs</span>
+          </div>
+          <div class="color-pips-breakdown" id="stats-color-pips">
+            <!-- Dynamic pip bars: W, U, B, R, G, C -->
+          </div>
+        </div>
+
+        <!-- 3. Card Types Breakdown -->
+        <div class="stats-section">
+          <div class="stats-section-title">
+            <span>Card Types</span>
+            <span style="font-size: 0.75rem; color: var(--md-sys-color-on-surface-variant);">Composition</span>
+          </div>
+          <div class="type-distribution-grid" id="stats-type-grid">
+            <!-- Dynamic type rows: Creatures, Instants, Sorceries, Artifacts, Lands, etc. -->
+          </div>
+        </div>
+
+        <!-- 4. Rarity Distribution -->
+        <div class="stats-section">
+          <div class="stats-section-title">
+            <span>Rarity Distribution</span>
+          </div>
+          <div class="rarity-badges-row" id="stats-rarity-row">
+            <!-- Mythic, Rare, Uncommon, Common -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MATERIAL 3 DIALOG (showDialog)
+       For Custom Deck Groups (Create / Rename)
+       ======================================================== -->
+  <div class="m3-dialog-scrim" id="custom-group-modal-scrim">
+    <div class="m3-dialog custom-group-dialog">
+      <div class="m3-dialog-header">
+        <h3 class="m3-dialog-title" id="custom-group-modal-title">New Custom Category</h3>
+        <button class="m3-icon-btn" id="btn-close-custom-group-x" style="width: 28px; height: 28px;">&times;</button>
+      </div>
+      <div class="m3-dialog-content">
+        <p style="font-size: 0.82rem; color: var(--md-sys-color-on-surface-variant); margin-bottom: 12px; line-height: 1.4;">
+          Create a custom category to manually organize your deck cards (e.g., Win Conditions, Spot Removal, Mana Ramp).
+        </p>
+        <div class="m3-text-field-group">
+          <label class="m3-field-label">Category Name</label>
+          <input type="text" class="m3-input" id="custom-group-name-input" placeholder="e.g., Win Conditions, Fast Mana..." maxlength="32">
+        </div>
+        <div class="quick-group-suggestions" style="margin-top: 12px;">
+          <div style="font-size: 0.72rem; color: var(--md-sys-color-on-surface-variant); font-weight: 600; margin-bottom: 6px;">Quick Suggestions:</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+            <button type="button" class="m3-chip group-suggestion-chip" data-name="Win Conditions">Win Conditions</button>
+            <button type="button" class="m3-chip group-suggestion-chip" data-name="Card Draw & Selection">Card Draw</button>
+            <button type="button" class="m3-chip group-suggestion-chip" data-name="Spot Removal">Spot Removal</button>
+            <button type="button" class="m3-chip group-suggestion-chip" data-name="Board Wipes">Board Wipes</button>
+            <button type="button" class="m3-chip group-suggestion-chip" data-name="Mana Ramp & Rocks">Mana Ramp</button>
+            <button type="button" class="m3-chip group-suggestion-chip" data-name="Counterspells & Protection">Protection</button>
+            <button type="button" class="m3-chip group-suggestion-chip" data-name="Flex Slots">Flex Slots</button>
+          </div>
+        </div>
+      </div>
+      <div class="m3-dialog-actions">
+        <button class="m3-btn-outlined" id="btn-cancel-custom-group" style="height: 38px; padding: 0 16px;">Cancel</button>
+        <button class="m3-btn-filled" id="btn-save-custom-group" style="height: 38px; padding: 0 18px;">Save Category</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MATERIAL 3 DIALOG (showDialog)
+       For Create New Deck
+       ======================================================== -->
+  <div class="m3-dialog-scrim" id="create-deck-modal-scrim">
+    <div class="m3-dialog create-deck-dialog">
+      <div class="m3-dialog-header">
+        <h3 class="m3-dialog-title">Create New Deck</h3>
+        <button class="m3-icon-btn" id="btn-close-create-deck-x" style="width: 28px; height: 28px;">&times;</button>
+      </div>
+      <div class="m3-dialog-content">
+        <div class="m3-text-field-group">
+          <label class="m3-field-label">Deck Name</label>
+          <input type="text" class="m3-input" id="create-deck-name-input" placeholder="e.g., Dimir Control, Goblins Rush..." maxlength="48">
+        </div>
+        <div class="m3-text-field-group" style="margin-top: 12px;">
+          <label class="m3-field-label">Format</label>
+          <select class="m3-input" id="create-deck-format-select">
+            <option value="Modern">Modern (60 Cards + 15 Sideboard)</option>
+            <option value="Commander">Commander / EDH (100 Cards Singleton)</option>
+            <option value="Standard">Standard (60 Cards + 15 Sideboard)</option>
+            <option value="Pioneer">Pioneer (60 Cards + 15 Sideboard)</option>
+            <option value="Legacy">Legacy (60 Cards + 15 Sideboard)</option>
+            <option value="Pauper">Pauper (60 Cards Commons Only)</option>
+            <option value="Casual">Casual / Custom</option>
+          </select>
+        </div>
+        <div class="m3-text-field-group" style="margin-top: 12px;">
+          <label class="m3-field-label">Deck Colors</label>
+          <div class="mana-symbols-row" id="create-deck-colors-row" style="margin-top: 4px;">
+            <button type="button" class="mana-symbol-btn create-deck-color-btn" data-color="W" title="White"><i class="ms ms-w ms-cost ms-shadow"></i></button>
+            <button type="button" class="mana-symbol-btn create-deck-color-btn" data-color="U" title="Blue"><i class="ms ms-u ms-cost ms-shadow"></i></button>
+            <button type="button" class="mana-symbol-btn create-deck-color-btn" data-color="B" title="Black"><i class="ms ms-b ms-cost ms-shadow"></i></button>
+            <button type="button" class="mana-symbol-btn create-deck-color-btn" data-color="R" title="Red"><i class="ms ms-r ms-cost ms-shadow"></i></button>
+            <button type="button" class="mana-symbol-btn create-deck-color-btn" data-color="G" title="Green"><i class="ms ms-g ms-cost ms-shadow"></i></button>
+            <button type="button" class="mana-symbol-btn create-deck-color-btn" data-color="C" title="Colorless"><i class="ms ms-c ms-cost ms-shadow"></i></button>
+          </div>
+        </div>
+      </div>
+      <div class="m3-dialog-actions">
+        <button class="m3-btn-outlined" id="btn-cancel-create-deck" style="height: 38px; padding: 0 16px;">Cancel</button>
+        <button class="m3-btn-filled" id="btn-confirm-create-deck" style="height: 38px; padding: 0 18px;">Create Deck</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MATERIAL 3 DIALOG (showDialog)
+       For Create New Binder / Customize Container
+       ======================================================== -->
+  <div class="m3-dialog-scrim" id="create-binder-modal-scrim" style="display: none;">
+    <div class="m3-dialog create-binder-dialog">
+      <div class="m3-dialog-header">
+        <div>
+          <h3 class="m3-dialog-title" id="create-binder-modal-title">Create New Container</h3>
+          <p style="font-size: 0.78rem; color: var(--md-sys-color-on-surface-variant); margin-top: 2px;" id="create-binder-modal-subtitle">Configure a structured pocket binder or an unrestricted storage box</p>
+        </div>
+        <button class="m3-icon-btn" id="btn-close-create-binder-x" style="width: 28px; height: 28px;">&times;</button>
+      </div>
+      <div class="m3-dialog-content">
+        <!-- Container Type Selection -->
+        <div class="m3-text-field-group">
+          <label class="m3-field-label">Container Format</label>
+          <div class="container-type-selector-group" id="create-binder-type-selector" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px;">
+            <div class="container-type-choice active" data-type="binder" style="padding: 12px; border: 2px solid var(--md-sys-color-primary); background: var(--md-sys-color-surface-container-high); border-radius: var(--md-shape-corner-medium); cursor: pointer; transition: all 0.2s ease;">
+              <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" style="color: var(--md-sys-color-primary);"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+                <span style="font-weight: 700; font-size: 0.88rem; color: var(--md-sys-color-on-surface);">Pocket Binder</span>
+              </div>
+              <p style="font-size: 0.74rem; color: var(--md-sys-color-on-surface-variant); line-height: 1.3; margin: 0;">Fixed pocket grid (2x2, 3x3, 4x3) with separate flip pages</p>
+            </div>
+            <div class="container-type-choice" data-type="box" style="padding: 12px; border: 2px solid var(--md-sys-color-outline-variant); background: var(--md-sys-color-surface-container); border-radius: var(--md-shape-corner-medium); cursor: pointer; transition: all 0.2s ease;">
+              <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" style="color: #81c784;"><path d="M21 8V21H3V8"></path><path d="M1 3H23V8H1z"></path><path d="M10 12H14"></path></svg>
+                <span style="font-weight: 700; font-size: 0.88rem; color: var(--md-sys-color-on-surface);">Card Box / Dump</span>
+              </div>
+              <p style="font-size: 0.74rem; color: var(--md-sys-color-on-surface-variant); line-height: 1.3; margin: 0;">No grid restrictions · Dump cards on one continuous page</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Name Input -->
+        <div class="m3-text-field-group" style="margin-top: 14px;">
+          <label class="m3-field-label" id="create-binder-name-label">Container Name</label>
+          <input type="text" class="m3-input" id="create-binder-name-input" placeholder="e.g., Trade Binder, Modern Playsets, Bulk Dump..." maxlength="48">
+        </div>
+
+        <!-- Pocket Grid Page Layout (Shown for Pocket Binders) -->
+        <div class="m3-text-field-group" id="create-binder-layout-group" style="margin-top: 12px;">
+          <label class="m3-field-label">Pocket Grid Size (Per Page)</label>
+          <select class="m3-input" id="create-binder-layout-select">
+            <option value="9">9-Pocket Pages (3x3 Standard Binder)</option>
+            <option value="4">4-Pocket Pages (2x2 Compact Playset)</option>
+            <option value="12">12-Pocket Pages (4x3 Pro Portfolio)</option>
+            <option value="16">16-Pocket Pages (4x4 Quad Row Binder)</option>
+          </select>
+        </div>
+
+        <!-- Box Note (Shown for Card Boxes) -->
+        <div id="create-binder-box-note" style="display: none; margin-top: 12px; padding: 10px 14px; background: rgba(76, 175, 80, 0.12); border: 1px solid rgba(76, 175, 80, 0.3); border-radius: var(--md-shape-corner-medium); font-size: 0.78rem; color: #81c784;">
+          <strong>Card Box Mode:</strong> Free-flowing responsive grid. No pocket restrictions or page splits — all dumped cards appear together on one continuous page.
+        </div>
+
+        <!-- Cover Theme Color -->
+        <div class="m3-text-field-group" style="margin-top: 12px;">
+          <label class="m3-field-label">Cover Theme Color</label>
+          <div style="display: flex; gap: 10px; margin-top: 6px;" id="create-binder-colors-row">
+            <button type="button" class="create-binder-color-btn active" data-color="#6A55A3" style="width: 32px; height: 32px; border-radius: 50%; background: #6A55A3; border: 2px solid #fff; cursor: pointer;"></button>
+            <button type="button" class="create-binder-color-btn" data-color="#62D9D0" style="width: 32px; height: 32px; border-radius: 50%; background: #62D9D0; border: 2px solid transparent; cursor: pointer;"></button>
+            <button type="button" class="create-binder-color-btn" data-color="#E5B54F" style="width: 32px; height: 32px; border-radius: 50%; background: #E5B54F; border: 2px solid transparent; cursor: pointer;"></button>
+            <button type="button" class="create-binder-color-btn" data-color="#E05D5D" style="width: 32px; height: 32px; border-radius: 50%; background: #E05D5D; border: 2px solid transparent; cursor: pointer;"></button>
+            <button type="button" class="create-binder-color-btn" data-color="#4CAF50" style="width: 32px; height: 32px; border-radius: 50%; background: #4CAF50; border: 2px solid transparent; cursor: pointer;"></button>
+            <button type="button" class="create-binder-color-btn" data-color="#3F51B5" style="width: 32px; height: 32px; border-radius: 50%; background: #3F51B5; border: 2px solid transparent; cursor: pointer;"></button>
+          </div>
+        </div>
+      </div>
+      <div class="m3-dialog-actions">
+        <button class="m3-btn-outlined" id="btn-cancel-create-binder" style="height: 38px; padding: 0 16px;">Cancel</button>
+        <button class="m3-btn-filled" id="btn-confirm-create-binder" style="height: 38px; padding: 0 18px;">Create</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MATERIAL 3 DIALOG (showDialog)
+       Dump / Add Cards into Container (Box or Binder)
+       ======================================================== -->
+  <div class="m3-dialog-scrim" id="dump-cards-modal-scrim" style="display: none;">
+    <div class="m3-dialog dump-cards-dialog" style="display: flex; flex-direction: column;">
+      <div class="m3-dialog-header">
+        <div>
+          <h3 class="m3-dialog-title" id="dump-cards-modal-title">Dump Cards into Container</h3>
+          <p style="font-size: 0.78rem; color: var(--md-sys-color-on-surface-variant); margin-top: 2px;" id="dump-cards-modal-subtitle">Quickly select cards to dump into this container</p>
+        </div>
+        <button class="m3-icon-btn" id="btn-close-dump-cards-x" style="width: 28px; height: 28px;">&times;</button>
+      </div>
+      <div class="m3-dialog-content" style="display: flex; flex-direction: column; gap: 12px; overflow: hidden; padding-bottom: 8px;">
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <div class="binders-search-box" style="flex: 1; max-width: none;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="dump-cards-search-input" class="binders-search-input" placeholder="Search cards by name, type, oracle text...">
+          </div>
+          <select class="m3-input" id="dump-cards-set-filter" style="height: 38px; padding: 0 10px; font-size: 0.8rem; min-width: 120px;">
+            <option value="all">All Sets</option>
+            <option value="DMR">DMR</option>
+            <option value="MH2">MH2</option>
+            <option value="MH3">MH3</option>
+            <option value="CMM">CMM</option>
+            <option value="2X2">2X2</option>
+            <option value="LTR">LTR</option>
+            <option value="LCI">LCI</option>
+            <option value="BLB">BLB</option>
+          </select>
+        </div>
+        <div id="dump-cards-catalog-list" style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; max-height: 380px; padding-right: 4px;">
+          <!-- Dynamically populated card items -->
+        </div>
+      </div>
+      <div class="m3-dialog-actions" style="border-top: 1px solid var(--md-sys-color-outline-variant); padding-top: 10px;">
+        <span style="font-size: 0.78rem; color: var(--md-sys-color-on-surface-variant); margin-right: auto;" id="dump-cards-added-counter">0 cards added in this session</span>
+        <button class="m3-btn-filled" id="btn-close-dump-cards" style="height: 36px; padding: 0 18px;">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MATERIAL 3 DIALOG (showDialog)
+       Import Precon to My Decks & Collection
+       ======================================================== -->
+  <div class="m3-dialog-scrim" id="import-precon-modal-scrim" style="display: none;">
+    <div class="m3-dialog import-precon-dialog">
+      <div class="m3-dialog-header">
+        <h3 class="m3-dialog-title">Add Precon to My Decks</h3>
+        <button class="m3-icon-btn" id="btn-close-import-precon" style="width: 28px; height: 28px;">&times;</button>
+      </div>
+
+      <div class="m3-dialog-content">
+        <!-- Precon Preview Box -->
+        <div class="precon-import-preview-box">
+          <img src="logo.svg" id="import-precon-thumb" class="precon-preview-thumb" alt="Precon Cover">
+          <div class="precon-preview-info">
+            <div class="precon-preview-name" id="import-precon-name">Breed Lethality</div>
+            <div class="precon-preview-sub" id="import-precon-sub">Commander Anthology · Atraxa · 100 Cards</div>
+          </div>
+        </div>
+
+        <!-- Custom Deck Name -->
+        <div class="m3-text-field-group">
+          <label class="m3-field-label">Deck Name in Your Deck Builder</label>
+          <input type="text" class="m3-input" id="import-precon-deck-name" placeholder="Deck name..." maxlength="50">
+        </div>
+
+        <!-- Options: Collection Integration -->
+        <div style="margin-top: 14px;">
+          <label class="precon-option-card">
+            <input type="checkbox" id="import-precon-add-collection" checked>
+            <div class="precon-option-content">
+              <div class="precon-option-title">Add all 100 cards to Collection as owned</div>
+              <div class="precon-option-desc">Select this if you bought the physical deck. Adds all 100 cards to your inventory with Near Mint (NM) condition.</div>
+            </div>
+          </label>
+
+          <label class="precon-option-card">
+            <input type="checkbox" id="import-precon-create-binder">
+            <div class="precon-option-content">
+              <div class="precon-option-title">Create a dedicated collection binder for this precon</div>
+              <div class="precon-option-desc">Organizes the 100 cards into a new binder named after this preconstructed deck.</div>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <div class="m3-dialog-actions">
+        <button class="m3-btn-outlined" id="btn-cancel-import-precon" style="height: 38px; padding: 0 16px;">Cancel</button>
+        <button class="m3-btn-filled" id="btn-confirm-import-precon" style="height: 38px; padding: 0 18px; font-weight: 600;">Add to My Decks</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Choose Deck Modal (Add Card to Deck Chooser) -->
+  <div class="m3-dialog-scrim" id="choose-deck-modal-scrim" style="display: none;">
+    <div class="m3-dialog choose-deck-dialog" style="display: flex; flex-direction: column;">
+      <div class="m3-dialog-header" style="padding-bottom: 8px;">
+        <div style="flex: 1; min-width: 0;">
+          <h3 class="m3-dialog-title" style="font-size: 1.15rem; font-weight: 700; margin: 0;">Add Card to Deck</h3>
+          <p style="font-size: 0.78rem; color: var(--md-sys-color-on-surface-variant); margin: 3px 0 0 0;">
+            Choose a deck to add <b id="choose-deck-card-name" style="color: var(--md-sys-color-primary);">Card</b> to
+          </p>
+        </div>
+        <button class="m3-icon-btn" id="btn-close-choose-deck-x" style="width: 28px; height: 28px;" title="Close">&times;</button>
+      </div>
+
+      <div class="m3-dialog-content" style="flex: 1; overflow-y: auto; padding: 0 18px 12px 18px; display: flex; flex-direction: column;">
+        <!-- Target Card Preview Bar -->
+        <div id="choose-deck-card-preview" class="choose-deck-preview-card">
+          <img id="choose-deck-card-img" src="" alt="" class="choose-deck-thumb">
+          <div style="flex: 1; min-width: 0;">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px;">
+              <span id="choose-deck-card-title" style="font-weight: 700; font-size: 0.88rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"></span>
+              <span id="choose-deck-card-mana" class="mana-cost-display"></span>
+            </div>
+            <div id="choose-deck-card-type" style="font-size: 0.74rem; color: var(--md-sys-color-on-surface-variant); margin-top: 2px;"></div>
+          </div>
+          <!-- Quantity Controls -->
+          <div style="display: flex; align-items: center; gap: 3px; background: var(--md-sys-color-surface-container-highest); padding: 2px 6px; border-radius: var(--md-shape-corner-small); flex-shrink: 0;" title="Quantity to add">
+            <button type="button" class="m3-icon-btn" id="btn-choose-deck-qty-minus" style="width: 22px; height: 22px; font-size: 0.8rem; line-height: 1;">-</button>
+            <span id="choose-deck-qty-val" style="font-weight: 700; font-size: 0.82rem; min-width: 20px; text-align: center;">1</span>
+            <button type="button" class="m3-icon-btn" id="btn-choose-deck-qty-plus" style="width: 22px; height: 22px; font-size: 0.8rem; line-height: 1;">+</button>
+          </div>
+        </div>
+
+        <!-- Board Destination Segmented Button (Mainboard vs Sideboard) -->
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; background: var(--md-sys-color-surface-container); padding: 6px 12px; border-radius: var(--md-shape-corner-small); border: 1px solid var(--md-sys-color-outline-variant);">
+          <span style="font-size: 0.78rem; font-weight: 600; color: var(--md-sys-color-on-surface);">Destination Board:</span>
+          <div class="m3-segmented-button" id="choose-deck-board-toggle" style="margin: 0;">
+            <button type="button" class="m3-segment-btn active" data-board="main" style="padding: 3px 12px; font-size: 0.74rem;">Mainboard</button>
+            <button type="button" class="m3-segment-btn" data-board="side" style="padding: 3px 12px; font-size: 0.74rem;">Sideboard</button>
+          </div>
+        </div>
+
+        <!-- Search Decks Input -->
+        <div class="m3-text-field-group" style="margin-bottom: 10px;">
+          <input type="text" id="choose-deck-search-input" class="m3-input" placeholder="Search your decks by name or format..." style="height: 36px; font-size: 0.82rem;">
+        </div>
+
+        <!-- Decks List -->
+        <div class="choose-deck-list" id="choose-deck-list" style="max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 2px;">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <div class="m3-dialog-actions" style="border-top: 1px solid var(--md-sys-color-outline-variant); padding: 10px 18px; display: flex; justify-content: space-between; align-items: center;">
+        <button type="button" class="m3-btn-outlined" id="btn-choose-deck-create-new" style="height: 34px; padding: 0 12px; font-size: 0.78rem;">
+          <span>+ Create New Deck</span>
+        </button>
+        <button type="button" class="m3-btn-text" id="btn-cancel-choose-deck" style="height: 34px; padding: 0 14px; font-size: 0.78rem;">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Set Analytics & Statistics Modal Dialog -->
+  <div class="m3-dialog-scrim" id="set-stats-modal-scrim" style="display: none;">
+    <div class="m3-dialog set-stats-modal-dialog" style="display: flex; flex-direction: column;">
+      <div class="m3-dialog-header" style="padding-bottom: 8px;">
+        <div style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px;">
+          <span class="set-code-badge" id="modal-set-stats-code" style="font-size: 0.82rem;">DMR</span>
+          <div>
+            <h3 class="m3-dialog-title" id="modal-set-stats-title" style="font-size: 1.15rem; font-weight: 700; margin: 0;">Dominaria Remastered — Set Analytics</h3>
+            <p style="font-size: 0.78rem; color: var(--md-sys-color-on-surface-variant); margin: 3px 0 0 0;" id="modal-set-stats-subtitle">Market valuation, collection progress, color distribution, mana curve, and card breakdowns</p>
+          </div>
+        </div>
+        <button class="m3-icon-btn" id="btn-close-set-stats" style="width: 28px; height: 28px;" title="Close">&times;</button>
+      </div>
+
+      <div class="m3-dialog-content" style="flex: 1; overflow-y: auto; padding: 12px 18px; display: flex; flex-direction: column; gap: 12px;" id="modal-set-stats-body">
+        <!-- Set Analytics & Statistics Panel -->
+        <div class="set-stats-dashboard in-modal" id="set-stats-dashboard">
+          <!-- Rendered dynamically by sets.js -->
+        </div>
+      </div>
+
+      <div class="m3-dialog-actions" style="border-top: 1px solid var(--md-sys-color-outline-variant); padding: 10px 18px; display: flex; justify-content: space-between; align-items: center;">
+        <span style="font-size: 0.78rem; color: var(--md-sys-color-on-surface-variant);" id="modal-set-stats-footer-summary">Set Analytics</span>
+        <button type="button" class="m3-btn-filled" id="btn-done-set-stats" style="height: 34px; padding: 0 16px; font-size: 0.78rem;">Close</button>
+      </div>
+    </div>
+  </div>
+
+  
+  <!-- Deck Legality & Format Rule Validation Modal Dialog -->
+  <div class="m3-dialog-scrim" id="deck-legality-modal-scrim" style="display: none;">
+    <div class="m3-dialog legality-modal-dialog">
+      <div class="m3-dialog-header">
+        <h3 class="m3-dialog-title" id="deck-legality-modal-title">Format Validation</h3>
+        <button class="m3-icon-btn" id="btn-close-deck-legality" title="Close">&times;</button>
+      </div>
+      <div class="m3-dialog-content" style="padding: 12px 18px; display: flex; flex-direction: column; gap: 12px;">
+        <div id="deck-legality-status-banner"></div>
+        <div id="deck-legality-checklist" class="legality-checklist"></div>
+      </div>
+      <div class="m3-dialog-actions" style="border-top: 1px solid var(--md-sys-color-outline-variant); padding: 10px 18px;">
+        <button type="button" class="m3-btn-filled" id="btn-done-deck-legality" style="height: 34px; padding: 0 16px; font-size: 0.78rem;" onclick="document.getElementById('deck-legality-modal-scrim').style.display='none'">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Deck Completion / Missing Cards Shopping List Modal Dialog -->
+  <div class="m3-dialog-scrim" id="deck-shopping-modal-scrim" style="display: none;">
+    <div class="m3-dialog shopping-modal-dialog">
+      <div class="m3-dialog-header">
+        <div>
+          <h3 class="m3-dialog-title" id="deck-shopping-modal-title">Deck Completion & Shopping</h3>
+          <p style="font-size: 0.78rem; color: var(--md-sys-color-on-surface-variant); margin-top: 2px;">Cross-referenced against your physical collection</p>
+        </div>
+        <button class="m3-icon-btn" id="btn-close-deck-shopping" title="Close">&times;</button>
+      </div>
+      <div class="m3-dialog-content" style="padding: 12px 18px; display: flex; flex-direction: column; gap: 12px;">
+        <div class="shopping-progress-card">
+          <div style="display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 700; margin-bottom: 6px;">
+            <span id="deck-shopping-percent-text">84% Owned (84/100 Cards)</span>
+            <span id="deck-shopping-cost-val" style="color: var(--md-sys-color-tertiary);">$48.50</span>
+          </div>
+          <div class="shopping-progress-track">
+            <div class="shopping-progress-fill" id="deck-shopping-progress-bar" style="width: 84%;"></div>
+          </div>
+        </div>
+
+        <div style="font-size: 0.8rem; font-weight: 700; color: var(--md-sys-color-on-surface-variant); display: flex; justify-content: space-between;">
+          <span>Missing Cards to Acquire</span>
+          <span id="deck-shopping-count-val">16 Needed</span>
+        </div>
+
+        <div class="shopping-items-list" id="deck-shopping-items-list">
+          <!-- Populated by deck-legality.js -->
+        </div>
+      </div>
+      <div class="m3-dialog-actions" style="border-top: 1px solid var(--md-sys-color-outline-variant); padding: 10px 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+        <div style="display: flex; gap: 6px;">
+          <button type="button" class="m3-btn-outlined" id="btn-copy-tcgplayer" style="height: 32px; padding: 0 10px; font-size: 0.74rem;">Copy TCGplayer List</button>
+          <button type="button" class="m3-btn-outlined" id="btn-copy-cardmarket" style="height: 32px; padding: 0 10px; font-size: 0.74rem;">Copy Cardmarket List</button>
+        </div>
+        <button type="button" class="m3-btn-filled" id="btn-done-deck-shopping" style="height: 32px; padding: 0 14px; font-size: 0.74rem;" onclick="document.getElementById('deck-shopping-modal-scrim').style.display='none'">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- In-Person Trade Calculator Modal Dialog -->
+  <div class="m3-dialog-scrim" id="trade-modal-scrim" style="display: none;">
+    <div class="m3-dialog trade-modal-dialog">
+      <div class="m3-dialog-header">
+        <div>
+          <h3 class="m3-dialog-title">In-Person Trade Calculator</h3>
+          <p style="font-size: 0.78rem; color: var(--md-sys-color-on-surface-variant); margin-top: 2px;">Real-time market valuation balancing for fair in-person card trades</p>
+        </div>
+        <button class="m3-icon-btn" id="btn-close-trade" title="Close">&times;</button>
+      </div>
+      <div class="m3-dialog-content" style="padding: 12px 18px; display: flex; flex-direction: column; gap: 14px;">
+        <!-- Split Offer Columns -->
+        <div class="trade-split-grid">
+          <!-- Side A -->
+          <div class="trade-side-panel">
+            <div class="trade-side-header">
+              <span class="trade-side-title">Your Offer (Side A)</span>
+              <span class="trade-side-total" id="trade-total-a">$0.00</span>
+            </div>
+            <div class="trade-cards-list" id="trade-side-a-list"></div>
+            <button type="button" class="m3-btn-outlined" id="btn-add-trade-card-a" style="margin-top: 8px; height: 32px; font-size: 0.74rem;">+ Add Card from Collection</button>
+          </div>
+
+          <!-- Side B -->
+          <div class="trade-side-panel">
+            <div class="trade-side-header">
+              <span class="trade-side-title">Partner's Offer (Side B)</span>
+              <span class="trade-side-total" id="trade-total-b">$0.00</span>
+            </div>
+            <div class="trade-cards-list" id="trade-side-b-list"></div>
+            <button type="button" class="m3-btn-outlined" id="btn-add-trade-card-b" style="margin-top: 8px; height: 32px; font-size: 0.74rem;">+ Add Partner's Card</button>
+          </div>
+        </div>
+
+        <!-- Fairness Meter & Difference Gauge -->
+        <div class="trade-balance-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+            <span style="font-size: 0.76rem; font-weight: 700; color: var(--md-sys-color-on-surface-variant);">Trade Balance Gauge</span>
+            <span class="trade-diff-badge fair" id="trade-diff-summary">Fair Trade</span>
+          </div>
+          <div class="trade-balance-track">
+            <div class="trade-balance-fill" id="trade-balance-fill" style="width: 50%;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="m3-dialog-actions" style="border-top: 1px solid var(--md-sys-color-outline-variant); padding: 10px 18px; display: flex; justify-content: space-between; align-items: center;">
+        <button type="button" class="m3-btn-filled" id="btn-complete-trade" style="height: 34px; padding: 0 16px; font-size: 0.78rem;">Finalize & Update Inventory</button>
+        <button type="button" class="m3-btn-text" onclick="document.getElementById('trade-modal-scrim').style.display='none'" style="height: 34px; padding: 0 14px; font-size: 0.78rem;">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Collection Portfolio Trends & Market Movers Modal Dialog -->
+  <div class="m3-dialog-scrim" id="portfolio-modal-scrim" style="display: none;">
+    <div class="m3-dialog portfolio-modal-dialog">
+      <div class="m3-dialog-header">
+        <div>
+          <h3 class="m3-dialog-title">Collection Portfolio & Market Trends</h3>
+          <p style="font-size: 0.78rem; color: var(--md-sys-color-on-surface-variant); margin-top: 2px;">Market valuation trajectory, portfolio performance, and daily movers</p>
+        </div>
+        <button class="m3-icon-btn" id="btn-close-portfolio" title="Close">&times;</button>
+      </div>
+      <div class="m3-dialog-content" style="padding: 12px 18px; display: flex; flex-direction: column; gap: 14px;">
+        <!-- Metrics Summary Cards -->
+        <div class="portfolio-metrics-row">
+          <div class="portfolio-metric-card">
+            <span class="metric-label">Collection Valuation</span>
+            <span class="metric-val" id="portfolio-metric-total">$9,754.20</span>
+            <span class="metric-sub" style="color: #81c784;">+3.4% ($331.60) last 24h</span>
+          </div>
+          <div class="portfolio-metric-card">
+            <span class="metric-label">30-Day Trajectory</span>
+            <span class="metric-val" style="color: #81c784;">+8.7%</span>
+            <span class="metric-sub">+$781.40 overall growth</span>
+          </div>
+          <div class="portfolio-metric-card">
+            <span class="metric-label">Tracked Printings</span>
+            <span class="metric-val">1,842</span>
+            <span class="metric-sub">Across 8 Binders & Decks</span>
+          </div>
+        </div>
+
+        <!-- SVG Valuation Chart -->
+        <div class="portfolio-chart-box">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <span style="font-size: 0.78rem; font-weight: 700;">Portfolio Value Over Time</span>
+            <div class="chart-timeframe-pills">
+              <button class="timeframe-btn active">30D</button>
+              <button class="timeframe-btn">90D</button>
+              <button class="timeframe-btn">1Y</button>
+              <button class="timeframe-btn">ALL</button>
+            </div>
+          </div>
+          <svg viewBox="0 0 500 120" class="portfolio-svg-chart">
+            <defs>
+              <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#4CAF50" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#4CAF50" stop-opacity="0.0"/>
+              </linearGradient>
+            </defs>
+            <path d="M0,100 Q60,95 120,70 T240,60 T360,35 T500,20 L500,120 L0,120 Z" fill="url(#chartGrad)"/>
+            <path d="M0,100 Q60,95 120,70 T240,60 T360,35 T500,20" fill="none" stroke="#4CAF50" stroke-width="2.5"/>
+            <circle cx="500" cy="20" r="4" fill="#4CAF50"/>
+          </svg>
+        </div>
+
+        <!-- Movers Grid: Gainers vs Losers -->
+        <div class="portfolio-movers-grid">
+          <div>
+            <div style="font-size: 0.78rem; font-weight: 700; color: #81c784; margin-bottom: 8px;">Top Daily Gainers</div>
+            <div class="movers-list" id="portfolio-gainers-list"></div>
+          </div>
+          <div>
+            <div style="font-size: 0.78rem; font-weight: 700; color: #e57373; margin-bottom: 8px;">Top Daily Losers</div>
+            <div class="movers-list" id="portfolio-losers-list"></div>
+          </div>
+        </div>
+      </div>
+      <div class="m3-dialog-actions" style="border-top: 1px solid var(--md-sys-color-outline-variant); padding: 10px 18px;">
+        <button type="button" class="m3-btn-filled" style="height: 34px; padding: 0 16px; font-size: 0.78rem;" onclick="document.getElementById('portfolio-modal-scrim').style.display='none'">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Offline Sync Status & Image Cache Manager Modal Dialog -->
+  <div class="m3-dialog-scrim" id="powersync-modal-scrim" style="display: none;">
+    <div class="m3-dialog powersync-modal-dialog">
+      <div class="m3-dialog-header">
+        <div>
+          <h3 class="m3-dialog-title">Sync & Local Storage Manager</h3>
+          <p style="font-size: 0.78rem; color: var(--md-sys-color-on-surface-variant); margin-top: 2px;">Real-time synchronization between cloud and local database</p>
+        </div>
+        <button class="m3-icon-btn" id="btn-close-powersync" title="Close">&times;</button>
+      </div>
+      <div class="m3-dialog-content" style="padding: 12px 18px; display: flex; flex-direction: column; gap: 14px;">
+        <!-- Status Card -->
+        <div class="powersync-status-card">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="powersync-status-badge synced" id="powersync-dialog-status-badge">Online & Synchronized</span>
+            <label class="powersync-switch-label">
+              <input type="checkbox" id="powersync-offline-toggle">
+              <span>Simulate Offline Mode</span>
+            </label>
+          </div>
+          <div class="powersync-meta-grid" style="margin-top: 10px;">
+            <div class="meta-item">
+              <span class="meta-label">Connection</span>
+              <span class="meta-val" id="powersync-connection-status">Online</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Last Synced</span>
+              <span class="meta-val" id="powersync-last-sync-time">Just now</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Storage & Cache Section -->
+        <div class="powersync-cache-card">
+          <div style="font-size: 0.82rem; font-weight: 700; margin-bottom: 8px;">Offline Storage & Image Cache</div>
+          <div class="cache-breakdown-row">
+            <div>
+              <div style="font-weight: 600;">Local Card Database</div>
+              <div style="font-size: 0.74rem; color: var(--md-sys-color-on-surface-variant);" id="powersync-db-cards-count">94,093 cards</div>
+            </div>
+            <div class="cache-size-tag" id="powersync-db-size">48.2 MB</div>
+          </div>
+          <div class="cache-breakdown-row" style="margin-top: 8px;">
+            <div>
+              <div style="font-weight: 600;">Scryfall Image Cache (Disk Storage)</div>
+              <div style="font-size: 0.74rem; color: var(--md-sys-color-on-surface-variant);" id="powersync-img-cache-count">1,248 images cached</div>
+            </div>
+            <div class="cache-size-tag" id="powersync-img-cache-size">186.4 MB</div>
+          </div>
+
+          <div style="display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap;">
+            <button type="button" class="m3-btn-text" id="btn-clear-image-cache" style="height: 32px; font-size: 0.74rem; color: #e57373;">Clear Image Cache</button>
+          </div>
+        </div>
+      </div>
+      <div class="m3-dialog-actions" style="border-top: 1px solid var(--md-sys-color-outline-variant); padding: 10px 18px; display: flex; justify-content: space-between; align-items: center;">
+        <button type="button" class="m3-btn-filled" id="btn-powersync-resync" style="height: 34px; padding: 0 16px; font-size: 0.78rem;">Force Resync Now</button>
+        <button type="button" class="m3-btn-text" onclick="document.getElementById('powersync-modal-scrim').style.display='none'" style="height: 34px; padding: 0 14px; font-size: 0.78rem;">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toast-container"></div>
+
+    </div> <!-- /flutter-app-scaffold -->
+  </div> <!-- /flutter-screen-wrapper -->
+
+  <!-- Scripts -->
+  <script src="cards-data.js?v=45"></script>
+  <script src="js/precons-data.js?v=45"></script>
+  <script src="js/sets-data.js?v=45"></script>
+  <script src="js/state.js?v=55"></script>
+  <script src="js/scryfall-images.js?v=45"></script>
+  <script src="js/inspector.js?v=45"></script>
+  <script src="js/binder-overview.js?v=48"></script>
+  <script src="js/collection.js?v=48"></script>
+  <script src="js/search.js?v=51"></script>
+  <script src="js/deck-overview.js?v=55"></script>
+  <script src="js/deck-list.js?v=56"></script>
+  <script src="js/deck-arena.js?v=56"></script>
+  <script src="js/deck-quickadd.js?v=55"></script>
+  <script src="js/deck-stats.js?v=48"></script>
+  <script src="js/precons.js?v=48"></script>
+  <script src="js/sets.js?v=48"></script>
+  <script src="js/main.js?v=48"></script>
+  <script src="js/deck-legality.js?v=48"></script>
+  <script src="js/financial-trading.js?v=48"></script>
+  <script src="js/powersync-offline.js?v=55"></script>
+  <script src="js/haptics-gestures.js?v=48"></script>
+  <script src="js/settings.js?v=55"></script>
 </body>
 </html>

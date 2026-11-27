@@ -1,0 +1,331 @@
+/* ============================================================
+   DECK STATISTICS & SAMPLE HAND MODALS
+   ============================================================ */
+
+.sample-hand-sheet-modal {
+  max-width: 760px;
+}
+
+.deck-stats-sheet-modal {
+  max-width: 680px;
+  max-height: 88vh;
+}
+
+/* Sample Hand Board */
+.sample-hand-board {
+  min-height: 200px;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: var(--md-shape-corner-medium);
+  padding: 16px;
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Deck Statistics & Analytics */
+.stats-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.stat-summary-card {
+  background: var(--md-sys-color-surface-container);
+  border-radius: var(--md-shape-corner-medium);
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 3px;
+  box-shadow: var(--md-elevation-1);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.stat-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--md-sys-color-on-surface-variant);
+  font-weight: 600;
+}
+
+.stat-val {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--md-sys-color-primary);
+}
+
+.stat-sub {
+  font-size: 0.7rem;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.stats-section {
+  background: var(--md-sys-color-surface-container-low);
+  border-radius: var(--md-shape-corner-medium);
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stats-section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--md-sys-color-on-surface);
+}
+
+/* Mana Curve Histogram */
+.mana-curve-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 140px;
+  padding: 10px 4px 0 4px;
+  gap: 8px;
+}
+
+.mana-curve-col {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.curve-count-text {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--md-sys-color-on-surface-variant);
+  min-height: 16px;
+}
+
+.curve-bar-track {
+  width: 100%;
+  max-width: 32px;
+  height: 90px;
+  display: flex;
+  align-items: flex-end;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 4px;
+  padding: 2px;
+}
+
+.curve-bar-fill {
+  width: 100%;
+  background: linear-gradient(to top, var(--md-sys-color-primary), var(--md-sys-color-tertiary));
+  border-radius: 3px;
+  transition: height 0.3s cubic-bezier(0.2, 0, 0, 1);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.curve-col-label {
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+}
+
+.curve-col-label .ms {
+  font-size: 0.85rem;
+}
+
+/* Color Pips Breakdown */
+.color-pips-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.color-pip-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pip-progress-track {
+  flex: 1;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: var(--md-shape-corner-full);
+  overflow: hidden;
+}
+
+.pip-progress-fill {
+  height: 100%;
+  border-radius: var(--md-shape-corner-full);
+  transition: width 0.3s ease;
+}
+
+/* Type Distribution */
+.type-distribution-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.type-stat-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.type-progress-track {
+  flex: 1;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: var(--md-shape-corner-full);
+  overflow: hidden;
+}
+
+.type-progress-fill {
+  height: 100%;
+  background: var(--md-sys-color-primary);
+  border-radius: var(--md-shape-corner-full);
+  transition: width 0.3s ease;
+}
+
+/* Rarity Badges */
+.rarity-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rarity-stat-chip {
+  padding: 4px 10px;
+  border-radius: var(--md-shape-corner-full);
+  font-size: 0.75rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* ============================================================
+   DECK STATISTICS & SAMPLE HAND - MOBILE VIEW ADJUSTMENTS
+   ============================================================ */
+.mobile-mode .sample-hand-board,
+.flutter-screen-wrapper.mobile-mode .sample-hand-board {
+  min-height: 120px;
+  padding: 8px;
+  gap: 6px;
+}
+
+.mobile-mode .stats-summary-grid,
+.flutter-screen-wrapper.mobile-mode .stats-summary-grid {
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 6px !important;
+}
+
+.mobile-mode .stat-summary-card,
+.flutter-screen-wrapper.mobile-mode .stat-summary-card {
+  padding: 6px 4px !important;
+  gap: 2px !important;
+}
+
+.mobile-mode .stat-label,
+.flutter-screen-wrapper.mobile-mode .stat-label {
+  font-size: 0.62rem !important;
+}
+
+.mobile-mode .stat-val,
+.flutter-screen-wrapper.mobile-mode .stat-val {
+  font-size: 1.05rem !important;
+}
+
+.mobile-mode .stat-sub,
+.flutter-screen-wrapper.mobile-mode .stat-sub {
+  font-size: 0.60rem !important;
+}
+
+.mobile-mode .stats-section,
+.flutter-screen-wrapper.mobile-mode .stats-section {
+  padding: 8px 10px !important;
+  gap: 8px !important;
+}
+
+.mobile-mode .stats-section-title,
+.flutter-screen-wrapper.mobile-mode .stats-section-title {
+  font-size: 0.78rem !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 2px !important;
+}
+
+.mobile-mode .mana-curve-chart,
+.flutter-screen-wrapper.mobile-mode .mana-curve-chart {
+  height: 100px !important;
+  padding: 4px 2px 0 2px !important;
+  gap: 3px !important;
+}
+
+.mobile-mode .curve-bar-track,
+.flutter-screen-wrapper.mobile-mode .curve-bar-track {
+  max-width: 20px !important;
+  height: 65px !important;
+}
+
+.mobile-mode .curve-count-text,
+.flutter-screen-wrapper.mobile-mode .curve-count-text {
+  font-size: 0.66rem !important;
+}
+
+@media (max-width: 600px) {
+  .sample-hand-board {
+    min-height: 120px;
+    padding: 8px;
+    gap: 6px;
+  }
+  .stats-summary-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 6px !important;
+  }
+  .stat-summary-card {
+    padding: 6px 4px !important;
+    gap: 2px !important;
+  }
+  .stat-label {
+    font-size: 0.62rem !important;
+  }
+  .stat-val {
+    font-size: 1.05rem !important;
+  }
+  .stat-sub {
+    font-size: 0.60rem !important;
+  }
+  .stats-section {
+    padding: 8px 10px !important;
+    gap: 8px !important;
+  }
+  .stats-section-title {
+    font-size: 0.78rem !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 2px !important;
+  }
+  .mana-curve-chart {
+    height: 100px !important;
+    padding: 4px 2px 0 2px !important;
+    gap: 3px !important;
+  }
+  .curve-bar-track {
+    max-width: 20px !important;
+    height: 65px !important;
+  }
+  .curve-count-text {
+    font-size: 0.66rem !important;
+  }
+}

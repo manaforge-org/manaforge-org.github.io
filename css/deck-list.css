@@ -1,0 +1,390 @@
+/* ============================================================
+   DECK BUILDER LIST VIEW
+   ============================================================ */
+
+.deck-list-view-container {
+  display: none;
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 16px;
+}
+
+.deck-list-view-container.active {
+  display: block;
+}
+
+.m3-list-section-header {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--md-sys-color-primary);
+  padding: 12px 4px 6px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.m3-list-section-header .ms {
+  font-size: 1.05rem;
+  vertical-align: middle;
+  margin-left: 3px;
+}
+
+.m3-list-tile {
+  background: var(--md-sys-color-surface-container);
+  border-radius: var(--md-shape-corner-medium);
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--md-elevation-1);
+  transition: background 0.15s ease;
+}
+
+.m3-list-tile:hover {
+  background: var(--md-sys-color-surface-container-high);
+}
+
+.tile-quantity-stepper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.m3-stepper-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--md-shape-corner-full);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  transition: all 0.15s ease;
+}
+
+.m3-stepper-btn:hover {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.m3-tile-content {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.m3-tile-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.m3-tile-subtitle {
+  font-size: 0.72rem;
+  color: var(--md-sys-color-on-surface-variant);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.m3-custom-group-select {
+  height: 28px;
+  background: var(--md-sys-color-surface-container-high);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-shape-corner-small);
+  color: var(--md-sys-color-on-surface);
+  font-size: 0.75rem;
+  padding: 0 6px;
+  max-width: 140px;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.m3-custom-group-select:focus {
+  border-color: var(--md-sys-color-primary);
+}
+
+/* ============================================================
+   DECK LIST TILE COLLECTION BADGES
+   ============================================================ */
+.tile-coll-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 3px;
+  flex-wrap: wrap;
+}
+
+.coll-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 3px;
+  letter-spacing: 0.2px;
+}
+
+.coll-badge.owned {
+  background: rgba(76, 175, 80, 0.2);
+  color: #81c784;
+  border: 1px solid rgba(76, 175, 80, 0.4);
+}
+
+.coll-badge.missing {
+  background: rgba(255, 152, 0, 0.2);
+  color: #ffb74d;
+  border: 1px solid rgba(255, 152, 0, 0.4);
+}
+
+.coll-badge.cond {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--md-sys-color-on-surface-variant);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.coll-badge.binder {
+  background: rgba(103, 80, 164, 0.2);
+  color: #d0bcff;
+  border: 1px solid rgba(103, 80, 164, 0.4);
+}
+
+.coll-badge.foil {
+  background: rgba(229, 181, 79, 0.2);
+  color: #e5b54f;
+  border: 1px solid rgba(229, 181, 79, 0.4);
+}
+
+.badge-short {
+  display: none;
+}
+.badge-long {
+  display: inline;
+}
+.version-chip-short {
+  display: none;
+}
+.version-chip-long {
+  display: inline;
+}
+
+/* ============================================================
+   MOBILE MODE COMPACT LIST TILES
+   ============================================================ */
+
+.flutter-screen-wrapper.mobile-mode .deck-list-view-container,
+.mobile-mode .deck-list-view-container {
+  padding: 4px 6px !important;
+}
+
+.flutter-screen-wrapper.mobile-mode .m3-list-section-header,
+.mobile-mode .m3-list-section-header {
+  padding: 6px 4px 2px 4px !important;
+  font-size: 0.72rem !important;
+}
+
+.flutter-screen-wrapper.mobile-mode .m3-list-tile,
+.mobile-mode .m3-list-tile {
+  padding: 4px 8px !important;
+  margin-bottom: 3px !important;
+  gap: 8px !important;
+  border-radius: 8px !important;
+  min-height: 38px !important;
+}
+
+.flutter-screen-wrapper.mobile-mode .tile-quantity-stepper,
+.mobile-mode .tile-quantity-stepper {
+  gap: 2px !important;
+}
+
+.flutter-screen-wrapper.mobile-mode .m3-stepper-btn,
+.mobile-mode .m3-stepper-btn {
+  width: 20px !important;
+  height: 20px !important;
+  font-size: 0.72rem !important;
+  border-radius: 4px !important;
+}
+
+.flutter-screen-wrapper.mobile-mode .m3-tile-title,
+.mobile-mode .m3-tile-title {
+  font-size: 0.8rem !important;
+  line-height: 1.15 !important;
+  font-weight: 600 !important;
+}
+
+.flutter-screen-wrapper.mobile-mode .m3-tile-subtitle,
+.mobile-mode .m3-tile-subtitle {
+  font-size: 0.68rem !important;
+  line-height: 1.1 !important;
+  gap: 4px !important;
+  margin-top: 1px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.flutter-screen-wrapper.mobile-mode .deck-version-chip,
+.mobile-mode .deck-version-chip {
+  height: 18px !important;
+  padding: 0 4px !important;
+  font-size: 0.62rem !important;
+}
+
+.flutter-screen-wrapper.mobile-mode .tile-coll-badges,
+.mobile-mode .tile-coll-badges {
+  margin-top: 1px !important;
+  gap: 3px !important;
+  flex-wrap: nowrap !important;
+  overflow: hidden !important;
+}
+
+.flutter-screen-wrapper.mobile-mode .coll-badge,
+.mobile-mode .coll-badge {
+  font-size: 0.6rem !important;
+  padding: 1px 4px !important;
+  height: 16px !important;
+  line-height: 14px !important;
+  border-radius: 3px !important;
+  white-space: nowrap !important;
+}
+
+.flutter-screen-wrapper.mobile-mode .badge-short,
+.mobile-mode .badge-short {
+  display: inline !important;
+}
+
+.flutter-screen-wrapper.mobile-mode .badge-long,
+.mobile-mode .badge-long {
+  display: none !important;
+}
+
+.flutter-screen-wrapper.mobile-mode .version-chip-short,
+.mobile-mode .version-chip-short {
+  display: inline !important;
+}
+
+.flutter-screen-wrapper.mobile-mode .version-chip-long,
+.mobile-mode .version-chip-long {
+  display: none !important;
+}
+
+.flutter-screen-wrapper.mobile-mode .unassigned-badge,
+.mobile-mode .unassigned-badge,
+.flutter-screen-wrapper.mobile-mode .cond-badge,
+.mobile-mode .cond-badge {
+  display: none !important;
+}
+
+.flutter-screen-wrapper.mobile-mode .mana-cost-display .ms,
+.mobile-mode .mana-cost-display .ms {
+  font-size: 0.82rem !important;
+}
+
+.flutter-screen-wrapper.mobile-mode .btn-remove-row,
+.mobile-mode .btn-remove-row {
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+}
+
+.flutter-screen-wrapper.mobile-mode .m3-custom-group-select,
+.mobile-mode .m3-custom-group-select {
+  max-width: 80px !important;
+  height: 24px !important;
+  font-size: 0.68rem !important;
+  padding: 0 4px !important;
+}
+
+@media (max-width: 650px) {
+  .deck-list-view-container {
+    padding: 4px 6px !important;
+  }
+  .m3-list-section-header {
+    padding: 6px 4px 2px 4px !important;
+    font-size: 0.72rem !important;
+  }
+  .m3-list-tile {
+    padding: 4px 8px !important;
+    margin-bottom: 3px !important;
+    gap: 8px !important;
+    border-radius: 8px !important;
+    min-height: 38px !important;
+  }
+  .tile-quantity-stepper {
+    gap: 2px !important;
+  }
+  .m3-stepper-btn {
+    width: 20px !important;
+    height: 20px !important;
+    font-size: 0.72rem !important;
+    border-radius: 4px !important;
+  }
+  .m3-tile-title {
+    font-size: 0.8rem !important;
+    line-height: 1.15 !important;
+    font-weight: 600 !important;
+  }
+  .m3-tile-subtitle {
+    font-size: 0.68rem !important;
+    line-height: 1.1 !important;
+    gap: 4px !important;
+    margin-top: 1px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  .deck-version-chip {
+    height: 18px !important;
+    padding: 0 4px !important;
+    font-size: 0.62rem !important;
+  }
+  .tile-coll-badges {
+    margin-top: 1px !important;
+    gap: 3px !important;
+    flex-wrap: nowrap !important;
+    overflow: hidden !important;
+  }
+  .coll-badge {
+    font-size: 0.6rem !important;
+    padding: 1px 4px !important;
+    height: 16px !important;
+    line-height: 14px !important;
+    border-radius: 3px !important;
+    white-space: nowrap !important;
+  }
+  .badge-short {
+    display: inline !important;
+  }
+  .badge-long {
+    display: none !important;
+  }
+  .version-chip-short {
+    display: inline !important;
+  }
+  .version-chip-long {
+    display: none !important;
+  }
+  .unassigned-badge,
+  .cond-badge {
+    display: none !important;
+  }
+  .mana-cost-display .ms {
+    font-size: 0.82rem !important;
+  }
+  .btn-remove-row {
+    width: 24px !important;
+    height: 24px !important;
+    min-width: 24px !important;
+  }
+  .m3-custom-group-select {
+    max-width: 80px !important;
+    height: 24px !important;
+    font-size: 0.68rem !important;
+    padding: 0 4px !important;
+  }
+}
