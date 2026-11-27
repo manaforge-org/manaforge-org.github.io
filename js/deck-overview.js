@@ -96,6 +96,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (overviewScreen) overviewScreen.style.display = 'none';
     if (workspaceScreen) workspaceScreen.style.display = 'flex';
 
+    if (window.setQuickAddDrawerOpen) {
+      window.setQuickAddDrawerOpen(false);
+    }
+
     const defaultView = state.defaultDeckView || 'arena';
     if (window.setDeckMode) {
       window.setDeckMode(defaultView);

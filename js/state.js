@@ -70,7 +70,7 @@ const state = {
   searchFilterKeyword: "",
   searchSort: "name-asc",
   searchUniqueMode: "cards", // 'cards' (collapse printings by name/oracleId) or 'prints' (show all printings across sets)
-  quickAddOpen: true,
+  quickAddOpen: false,
 
   // Multi-Currency & Price Source
   currency: "USD", // 'USD', 'EUR', 'TIX'

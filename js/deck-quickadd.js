@@ -267,4 +267,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   window.renderQuickAddCards = renderQuickAddCards;
   window.setQuickAddDrawerOpen = setQuickAddDrawerOpen;
+
+  // Initialize quick-add drawer as closed by default
+  setQuickAddDrawerOpen(Boolean(state.quickAddOpen));
 });

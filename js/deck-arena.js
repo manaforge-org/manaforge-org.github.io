@@ -91,6 +91,9 @@ document.addEventListener('DOMContentLoaded', () => {
     deckArenaView?.classList.toggle('active', mode === 'arena');
 
     if (mode === 'arena') {
+      if (window.setQuickAddDrawerOpen) {
+        window.setQuickAddDrawerOpen(false);
+      }
       renderArenaBoard();
     } else {
       if (window.renderListView) window.renderListView();
