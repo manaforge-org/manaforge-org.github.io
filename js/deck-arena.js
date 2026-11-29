@@ -27,19 +27,66 @@ document.addEventListener('DOMContentLoaded', () => {
   function setActiveTopCard(cardEl, cardDc) {
     if (activeTopCardEl && activeTopCardEl !== cardEl) {
       activeTopCardEl.classList.remove('is-tapped-top');
+      if (activeTopCardDc) {
+        activeTopCardEl.style.zIndex = activeTopCardDc.zIndex || 10;
+      }
     }
+    document.querySelectorAll('.m3-arena-card.is-tapped-top').forEach(el => {
+      if (el !== cardEl) {
+        el.classList.remove('is-tapped-top');
+        if (el.dataset.baseZ) el.style.zIndex = el.dataset.baseZ;
+      }
+    });
+
     if (cardEl) {
       cardEl.classList.add('is-tapped-top');
+      cardEl.style.zIndex = 500;
       activeTopCardEl = cardEl;
       activeTopCardDc = cardDc || null;
     } else {
+      if (activeTopCardEl) {
+        activeTopCardEl.classList.remove('is-tapped-top');
+        if (activeTopCardDc) {
+          activeTopCardEl.style.zIndex = activeTopCardDc.zIndex || 10;
+        }
+      }
       activeTopCardEl = null;
       activeTopCardDc = null;
     }
   }
 
+  // Dismiss elevated card when tapping anywhere on the screen outside a card
+  window.addEventListener('pointerdown', (e) => {
+    if (!activeTopCardEl) return;
+    if (e.target.closest('.m3-arena-card') ||
+        e.target.closest('.deck-quick-add-drawer') ||
+        e.target.closest('.quick-add-cards-scroll') ||
+        e.target.closest('.card-inspector-sheet') ||
+        e.target.closest('.modal-scrim')) {
+      return;
+    }
+    setActiveTopCard(null);
+  }, true);
+
+  window.addEventListener('touchstart', (e) => {
+    if (!activeTopCardEl) return;
+    if (e.target.closest('.m3-arena-card') ||
+        e.target.closest('.deck-quick-add-drawer') ||
+        e.target.closest('.quick-add-cards-scroll') ||
+        e.target.closest('.card-inspector-sheet') ||
+        e.target.closest('.modal-scrim')) {
+      return;
+    }
+    setActiveTopCard(null);
+  }, { capture: true, passive: true });
+
   document.addEventListener('click', (e) => {
-    if (!e.target.closest('.m3-arena-card') && !e.target.closest('.quick-add-cards-scroll') && !e.target.closest('.deck-quick-add-drawer')) {
+    if (!activeTopCardEl) return;
+    if (!e.target.closest('.m3-arena-card') &&
+        !e.target.closest('.quick-add-cards-scroll') &&
+        !e.target.closest('.deck-quick-add-drawer') &&
+        !e.target.closest('.card-inspector-sheet') &&
+        !e.target.closest('.modal-scrim')) {
       setActiveTopCard(null);
     }
   });
@@ -830,6 +877,12 @@ document.addEventListener('DOMContentLoaded', () => {
         boundaryEl.style.top = `${bTop}px`;
         boundaryEl.style.width = `${bWidth}px`;
         boundaryEl.style.height = `${bHeight}px`;
+        boundaryEl.addEventListener('pointerdown', () => {
+          setActiveTopCard(null);
+        });
+        boundaryEl.addEventListener('click', () => {
+          setActiveTopCard(null);
+        });
         arenaCanvasMat.appendChild(boundaryEl);
       });
     }
@@ -883,6 +936,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Draggable Zone Marker (Mouse and Touch)
         let startMouseX = 0, startMouseY = 0, startZoneX = 0, startZoneY = 0;
         zoneEl.addEventListener('pointerdown', (e) => {
+          setActiveTopCard(null);
           if (e.target.closest('.zone-header-btn')) return;
           if (e.button !== undefined && e.button !== 0) return;
           e.stopPropagation();
@@ -1017,6 +1071,7 @@ document.addEventListener('DOMContentLoaded', () => {
       cardEl.className = `m3-arena-card ${isGrouped ? 'is-grouped' : 'is-ungrouped'}${hasCardInFront ? ' has-card-in-front' : ''}${isCurrentlyTopCard ? ' is-tapped-top' : ''}`;
       cardEl.style.left = `${dc.position.x}px`;
       cardEl.style.top = `${dc.position.y}px`;
+      cardEl.dataset.baseZ = dc.zIndex || 10;
       cardEl.style.zIndex = isCurrentlyTopCard ? 500 : dc.zIndex;
       dc.el = cardEl;
       if (isCurrentlyTopCard) {
@@ -1044,6 +1099,7 @@ document.addEventListener('DOMContentLoaded', () => {
           ${dc.count > 1 ? `<button class="card-action-btn btn-arena-split" title="Split 1 copy out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="11" height="11"><circle cx="7" cy="12" r="3"/><circle cx="17" cy="12" r="3"/></svg></button>` : ''}
           ${hasSplitSiblings ? `<button class="card-action-btn btn-arena-merge" title="Unsplit / Merge copies of ${card.name}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="11" height="11"><path d="M8 12h8"/><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="12" r="2.5"/></svg></button>` : ''}
           <button class="card-action-btn btn-arena-info" title="Inspect card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="11" height="11"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></button>
+          ${hasCardInFront ? `<button class="card-action-btn btn-arena-collapse" title="Collapse back into stack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="10" height="10"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>` : ''}
         </div>
       `;
 
@@ -1052,9 +1108,9 @@ document.addEventListener('DOMContentLoaded', () => {
         window.Scryfall.observe(arenaImgEl);
       }
 
-      cardEl.querySelector('.arena-card-header-hitbox')?.addEventListener('click', (e) => {
+      cardEl.querySelector('.btn-arena-collapse')?.addEventListener('click', (e) => {
         e.stopPropagation();
-        setActiveTopCard(cardEl, dc);
+        setActiveTopCard(null);
       });
 
       cardEl.querySelector('.arena-card-link-badge')?.addEventListener('click', (e) => {
@@ -1176,6 +1232,17 @@ document.addEventListener('DOMContentLoaded', () => {
       let mouseStartX = 0, mouseStartY = 0;
       let hasMoved = false;
       let lastTapTime = 0;
+      let justHandledPointerTap = 0;
+
+      cardEl.querySelector('.arena-card-header-hitbox')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (Date.now() - justHandledPointerTap < 400) return;
+        if (activeTopCardEl === cardEl) {
+          setActiveTopCard(null);
+        } else {
+          setActiveTopCard(cardEl, dc);
+        }
+      });
 
       cardEl.addEventListener('click', (e) => {
         if (hasMoved) {
@@ -1183,8 +1250,13 @@ document.addEventListener('DOMContentLoaded', () => {
           e.preventDefault();
           return;
         }
+        if (Date.now() - justHandledPointerTap < 400) return;
         if (e.target.closest('.card-action-btn')) return;
-        setActiveTopCard(cardEl, dc);
+        if (activeTopCardEl === cardEl) {
+          setActiveTopCard(null);
+        } else {
+          setActiveTopCard(cardEl, dc);
+        }
       });
 
       cardEl.addEventListener('dblclick', (e) => {
@@ -1320,13 +1392,18 @@ document.addEventListener('DOMContentLoaded', () => {
           document.querySelectorAll('.m3-arena-card.slot-shift-down').forEach(el => el.classList.remove('slot-shift-down'));
 
           if (!hasMoved) {
-            setActiveTopCard(cardEl, dc);
+            justHandledPointerTap = Date.now();
             const now = Date.now();
             if (now - lastTapTime < 320) {
               if (window.openCardInspector) window.openCardInspector(card);
               lastTapTime = 0;
             } else {
               lastTapTime = now;
+              if (activeTopCardEl === cardEl) {
+                setActiveTopCard(null);
+              } else {
+                setActiveTopCard(cardEl, dc);
+              }
             }
           } else {
             setTimeout(() => { hasMoved = false; }, 80);
@@ -1482,8 +1559,10 @@ document.addEventListener('DOMContentLoaded', () => {
   let panStartY = 0;
 
   deckArenaView?.addEventListener('mousedown', (e) => {
-    if (e.target === deckArenaView || e.target === arenaCanvasMat) {
+    if (activeTopCardEl && !e.target.closest('.m3-arena-card')) {
       setActiveTopCard(null);
+    }
+    if (e.target === deckArenaView || e.target === arenaCanvasMat) {
       isPanningCanvas = true;
       panStartX = e.clientX - state.arena.panX;
       panStartY = e.clientY - state.arena.panY;
@@ -1514,6 +1593,9 @@ document.addEventListener('DOMContentLoaded', () => {
   let initialPinchZoom = 1.0;
 
   deckArenaView?.addEventListener('touchstart', (e) => {
+    if (activeTopCardEl && !e.target.closest('.m3-arena-card')) {
+      setActiveTopCard(null);
+    }
     const isCanvasBg = e.target === deckArenaView ||
                        e.target === arenaCanvasMat ||
                        e.target.classList.contains('arena-group-boundary') ||
@@ -1521,7 +1603,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!isCanvasBg) return;
 
     if (e.touches.length === 1) {
-      setActiveTopCard(null);
       isTouchPanning = true;
       isPinching = false;
       touchPanStartX = e.touches[0].clientX - state.arena.panX;
