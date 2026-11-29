@@ -599,3 +599,13 @@
     padding: 0 4px !important;
   }
 }
+
+/* Compact list toolbar in mobile landscape */
+.flutter-screen-wrapper.mobile-mode.landscape-mode .deck-list-toolbar,
+body.mobile-mode.landscape-mode .deck-list-toolbar,
+@media (orientation: landscape) and (max-height: 550px) {
+  .deck-list-toolbar {
+    padding: 2px 4px 6px 4px !important;
+    margin-bottom: 4px !important;
+  }
+}

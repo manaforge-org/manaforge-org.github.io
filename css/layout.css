@@ -161,6 +161,19 @@ body.standalone-mode .flutter-screen-wrapper.mobile-mode .mobile-status-bar,
   position: relative;
 }
 
+/* Mobile Frame (When in Mobile Landscape Mode) */
+.flutter-screen-wrapper.mobile-mode.landscape-mode .flutter-app-scaffold {
+  width: 844px;
+  height: 390px;
+  max-width: 95vw;
+  max-height: 92vh;
+  border-radius: 36px;
+  box-shadow: 0 0 0 10px #1E1B24, 0 24px 60px rgba(0, 0, 0, 0.8);
+  border: 4px solid #36343B;
+  overflow: hidden;
+  position: relative;
+}
+
 /* Web Frame (When in Responsive Web Mode) */
 .flutter-screen-wrapper.web-mode .flutter-app-scaffold {
   width: 100%;
@@ -712,15 +725,108 @@ body.standalone-mode .flutter-screen-wrapper.mobile-mode .mobile-status-bar,
   width: calc(100% - 32px);
   max-width: 340px;
 }
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 9999;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  pointer-events: none;
+
+.flutter-screen-wrapper.mobile-mode.landscape-mode .toast-container,
+body.mobile-mode.landscape-mode .toast-container,
+body.deck-workspace-active .toast-container {
+  bottom: 16px !important;
+}
+
+/* ============================================================
+   MOBILE LANDSCAPE MODE & DECK WORKSPACE OPTIMIZATIONS
+   ============================================================ */
+
+/* Hide fake notch and simulated status bar in landscape */
+.flutter-screen-wrapper.mobile-mode.landscape-mode .mobile-status-bar,
+body.mobile-mode.landscape-mode .mobile-status-bar {
+  display: none !important;
+}
+
+@media (orientation: landscape) and (max-height: 550px) {
+  .mobile-status-bar {
+    display: none !important;
+  }
+}
+
+/* Compact Flutter App Bar in landscape mode */
+.flutter-screen-wrapper.mobile-mode.landscape-mode .flutter-app-bar,
+body.mobile-mode.landscape-mode .flutter-app-bar {
+  height: 40px !important;
+  padding: 0 12px !important;
+}
+
+@media (orientation: landscape) and (max-height: 550px) {
+  .mobile-mode .flutter-app-bar {
+    height: 40px !important;
+    padding: 0 12px !important;
+  }
+}
+
+/* Hide top App Bar in Deck Workspace detail view (Deck Header replaces it) */
+body.deck-workspace-active .flutter-app-bar,
+.flutter-app-scaffold.deck-workspace-active .flutter-app-bar,
+.flutter-app-scaffold:has(#deck-screen-workspace:not([style*="display: none"])) .flutter-app-bar {
+  display: none !important;
+}
+
+/* Compact Flutter Bottom Navigation in mobile landscape */
+.flutter-screen-wrapper.mobile-mode.landscape-mode .flutter-bottom-nav,
+body.mobile-mode.landscape-mode .flutter-bottom-nav {
+  height: 44px !important;
+  padding: 0 8px !important;
+}
+
+.flutter-screen-wrapper.mobile-mode.landscape-mode .nav-bar-icon-pill,
+body.mobile-mode.landscape-mode .nav-bar-icon-pill {
+  width: 44px !important;
+  height: 24px !important;
+}
+
+.flutter-screen-wrapper.mobile-mode.landscape-mode .nav-bar-icon-pill svg,
+body.mobile-mode.landscape-mode .nav-bar-icon-pill svg {
+  width: 17px !important;
+  height: 17px !important;
+}
+
+.flutter-screen-wrapper.mobile-mode.landscape-mode .nav-bar-label,
+body.mobile-mode.landscape-mode .nav-bar-label {
+  font-size: 0.65rem !important;
+}
+
+@media (orientation: landscape) and (max-height: 550px) {
+  .mobile-mode .flutter-bottom-nav {
+    height: 44px !important;
+    padding: 0 8px !important;
+  }
+  .mobile-mode .nav-bar-icon-pill {
+    width: 44px !important;
+    height: 24px !important;
+  }
+  .mobile-mode .nav-bar-icon-pill svg {
+    width: 17px !important;
+    height: 17px !important;
+  }
+  .mobile-mode .nav-bar-label {
+    font-size: 0.65rem !important;
+  }
+}
+
+/* Completely hide Flutter Bottom Navigation in Deck Workspace mode on mobile */
+.flutter-screen-wrapper.mobile-mode.landscape-mode.deck-workspace-active .flutter-bottom-nav,
+.flutter-screen-wrapper.mobile-mode.landscape-mode .flutter-app-scaffold.deck-workspace-active .flutter-bottom-nav,
+.flutter-screen-wrapper.mobile-mode.landscape-mode .flutter-app-scaffold:has(#deck-screen-workspace:not([style*="display: none"])) .flutter-bottom-nav,
+body.mobile-mode.landscape-mode.deck-workspace-active .flutter-bottom-nav,
+body.mobile-mode.landscape-mode .flutter-app-scaffold:has(#deck-screen-workspace:not([style*="display: none"])) .flutter-bottom-nav,
+body.deck-workspace-active .flutter-screen-wrapper.mobile-mode.landscape-mode .flutter-bottom-nav {
+  display: none !important;
+}
+
+@media (orientation: landscape) and (max-height: 550px) {
+  body.deck-workspace-active .flutter-bottom-nav,
+  .flutter-app-scaffold.deck-workspace-active .flutter-bottom-nav,
+  .flutter-app-scaffold:has(#deck-screen-workspace:not([style*="display: none"])) .flutter-bottom-nav {
+    display: none !important;
+  }
 }
 
 .toast-msg {

@@ -7,6 +7,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const screenWrapper = document.getElementById('screen-wrapper');
   const btnDeviceWeb = document.getElementById('btn-device-web');
   const btnDeviceMobile = document.getElementById('btn-device-mobile');
+  const btnDeviceRotate = document.getElementById('btn-device-rotate');
+  const deviceOrientationLabel = document.getElementById('device-orientation-label');
   const viewportHost = document.querySelector('.flutter-viewport-host');
 
   // Check if deployed to GitHub Pages or running in standalone mode (for real end devices)
@@ -17,8 +19,25 @@ document.addEventListener('DOMContentLoaded', () => {
     || new URLSearchParams(window.location.search).has('standalone')
     || new URLSearchParams(window.location.search).get('frame') === 'false';
 
+  function setLandscapeMode(isLandscape) {
+    if (isLandscape) {
+      screenWrapper?.classList.add('landscape-mode');
+      document.body.classList.add('landscape-mode');
+      btnDeviceRotate?.classList.add('active');
+      if (deviceOrientationLabel) deviceOrientationLabel.textContent = 'Portrait';
+    } else {
+      screenWrapper?.classList.remove('landscape-mode');
+      document.body.classList.remove('landscape-mode');
+      btnDeviceRotate?.classList.remove('active');
+      if (deviceOrientationLabel) deviceOrientationLabel.textContent = 'Landscape';
+    }
+    window.dispatchEvent(new Event('resize'));
+  }
+
   function updateResponsiveMode() {
-    const isMobile = window.matchMedia('(max-width: 768px)').matches;
+    const isMobileWidth = window.matchMedia('(max-width: 768px)').matches;
+    const isLandscapeShallow = window.innerWidth > window.innerHeight && window.innerHeight < 600;
+    const isMobile = isMobileWidth || isLandscapeShallow;
     state.deviceMode = isMobile ? 'mobile' : 'web';
     if (isMobile) {
       screenWrapper?.classList.remove('web-mode');
@@ -26,10 +45,19 @@ document.addEventListener('DOMContentLoaded', () => {
       document.body.classList.add('mobile-mode');
       btnDeviceMobile?.classList.add('active');
       btnDeviceWeb?.classList.remove('active');
+      if (isLandscapeShallow) {
+        document.body.classList.add('landscape-mode');
+        screenWrapper?.classList.add('landscape-mode');
+      } else {
+        document.body.classList.remove('landscape-mode');
+        screenWrapper?.classList.remove('landscape-mode');
+      }
     } else {
       screenWrapper?.classList.remove('mobile-mode');
+      screenWrapper?.classList.remove('landscape-mode');
       screenWrapper?.classList.add('web-mode');
       document.body.classList.remove('mobile-mode');
+      document.body.classList.remove('landscape-mode');
       btnDeviceWeb?.classList.add('active');
       btnDeviceMobile?.classList.remove('active');
     }
@@ -41,12 +69,17 @@ document.addEventListener('DOMContentLoaded', () => {
     if (viewportHost) viewportHost.style.display = 'none';
     updateResponsiveMode();
     window.addEventListener('resize', updateResponsiveMode);
+    window.addEventListener('orientationchange', () => {
+      setTimeout(updateResponsiveMode, 100);
+    });
   }
 
   btnDeviceWeb?.addEventListener('click', () => {
     state.deviceMode = "web";
     btnDeviceWeb.classList.add('active');
     btnDeviceMobile?.classList.remove('active');
+    if (btnDeviceRotate) btnDeviceRotate.style.display = 'none';
+    setLandscapeMode(false);
     screenWrapper?.classList.remove('mobile-mode');
     screenWrapper?.classList.add('web-mode');
     document.body.classList.remove('mobile-mode');
@@ -56,9 +89,15 @@ document.addEventListener('DOMContentLoaded', () => {
     state.deviceMode = "mobile";
     btnDeviceMobile.classList.add('active');
     btnDeviceWeb?.classList.remove('active');
+    if (btnDeviceRotate) btnDeviceRotate.style.display = 'inline-flex';
     screenWrapper?.classList.remove('web-mode');
     screenWrapper?.classList.add('mobile-mode');
     document.body.classList.add('mobile-mode');
+  });
+
+  btnDeviceRotate?.addEventListener('click', () => {
+    const isCurrentlyLandscape = screenWrapper?.classList.contains('landscape-mode');
+    setLandscapeMode(!isCurrentlyLandscape);
   });
 
   // ============================================================
@@ -82,6 +121,14 @@ document.addEventListener('DOMContentLoaded', () => {
     barDests.forEach(btn => btn.classList.toggle('active', btn.dataset.target === targetId));
     viewContents.forEach(sec => sec.classList.toggle('active', sec.id === targetId));
     if (appBarTitle) appBarTitle.textContent = tabTitles[targetId] || 'Manaforge';
+
+    if (targetId === 'view-deckbuilder' && state.deckScreenMode === 'workspace') {
+      document.body.classList.add('deck-workspace-active');
+      document.getElementById('flutter-scaffold')?.classList.add('deck-workspace-active');
+    } else {
+      document.body.classList.remove('deck-workspace-active');
+      document.getElementById('flutter-scaffold')?.classList.remove('deck-workspace-active');
+    }
 
     if (targetId === 'view-settings') {
       if (window.renderSettingsScreen) window.renderSettingsScreen();

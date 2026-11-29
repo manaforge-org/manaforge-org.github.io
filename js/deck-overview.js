@@ -93,6 +93,8 @@ document.addEventListener('DOMContentLoaded', () => {
       state.activeDeckId = deckId;
     }
     state.deckScreenMode = "workspace";
+    document.body.classList.add('deck-workspace-active');
+    document.getElementById('flutter-scaffold')?.classList.add('deck-workspace-active');
     if (overviewScreen) overviewScreen.style.display = 'none';
     if (workspaceScreen) workspaceScreen.style.display = 'flex';
 
@@ -114,6 +116,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function openDecksOverview() {
     state.deckScreenMode = "overview";
+    document.body.classList.remove('deck-workspace-active');
+    document.getElementById('flutter-scaffold')?.classList.remove('deck-workspace-active');
     if (workspaceScreen) workspaceScreen.style.display = 'none';
     const preconViewer = document.getElementById('deck-screen-precon-viewer');
     if (preconViewer) preconViewer.style.display = 'none';
