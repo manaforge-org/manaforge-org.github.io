@@ -66,22 +66,22 @@
 /* Card Artwork Thumbnail */
 .deck-list-thumb-wrap {
   position: relative;
-  width: 52px;
-  height: 38px;
+  width: 72px;
+  height: 50px;
   flex-shrink: 0;
-  border-radius: 6px;
+  border-radius: 7px;
   overflow: hidden;
   cursor: pointer;
   background: var(--md-sys-color-surface-container-highest);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
   border: 1px solid var(--md-sys-color-outline-variant);
   transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
 }
 
 .deck-list-thumb-wrap:hover {
-  transform: scale(1.06);
+  transform: scale(1.05);
   border-color: var(--md-sys-color-primary);
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
 }
 
 .deck-list-card-thumb {
@@ -98,9 +98,9 @@
   right: 2px;
   background: rgba(0, 0, 0, 0.75);
   color: #fff;
-  border-radius: 3px;
-  width: 15px;
-  height: 15px;
+  border-radius: 4px;
+  width: 18px;
+  height: 18px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -351,9 +351,9 @@
 
 .flutter-screen-wrapper.mobile-mode .deck-list-thumb-wrap,
 .mobile-mode .deck-list-thumb-wrap {
-  width: 42px !important;
-  height: 30px !important;
-  border-radius: 5px !important;
+  width: 56px !important;
+  height: 39px !important;
+  border-radius: 6px !important;
 }
 
 .flutter-screen-wrapper.mobile-mode .deck-list-thumb-zoom-icon,
@@ -505,9 +505,9 @@
     font-size: 0.65rem !important;
   }
   .deck-list-thumb-wrap {
-    width: 42px !important;
-    height: 30px !important;
-    border-radius: 5px !important;
+    width: 56px !important;
+    height: 39px !important;
+    border-radius: 6px !important;
   }
   .deck-list-thumb-zoom-icon {
     display: none !important;
