@@ -13,6 +13,149 @@
   display: block;
 }
 
+/* Deck List Toolbar */
+.deck-list-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 4px 10px 4px;
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  margin-bottom: 8px;
+}
+
+.deck-list-toolbar-stats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.deck-list-stat-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--md-shape-corner-full);
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface-variant);
+  border: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.deck-list-stat-pill.val {
+  color: var(--md-sys-color-tertiary);
+  border-color: rgba(125, 82, 96, 0.3);
+}
+
+.deck-list-toolbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.deck-list-view-toggle {
+  height: 28px;
+}
+
+.deck-list-view-toggle .m3-segment-btn {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  gap: 4px;
+}
+
+/* Card Artwork Thumbnail */
+.deck-list-thumb-wrap {
+  position: relative;
+  width: 52px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--md-sys-color-surface-container-highest);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.deck-list-thumb-wrap:hover {
+  transform: scale(1.06);
+  border-color: var(--md-sys-color-primary);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+}
+
+.deck-list-card-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.2s ease;
+}
+
+.deck-list-thumb-zoom-icon {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  border-radius: 3px;
+  width: 15px;
+  height: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  pointer-events: none;
+}
+
+.deck-list-thumb-wrap:hover .deck-list-thumb-zoom-icon {
+  opacity: 1;
+}
+
+/* Compact mode hides thumbnails */
+.deck-list-view-container.compact-mode .deck-list-thumb-wrap {
+  display: none !important;
+}
+
+/* Floating Card Art Preview Tooltip */
+.deck-list-hover-preview {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  background: var(--md-sys-color-surface-container-high);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: 12px;
+  padding: 6px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+  width: 220px;
+  display: none;
+  animation: fadeInDeckListPreview 0.15s ease-out;
+}
+
+@keyframes fadeInDeckListPreview {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.deck-list-hover-preview img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  display: block;
+}
+
+.deck-list-hover-preview-caption {
+  margin-top: 5px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--md-sys-color-on-surface);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .m3-list-section-header {
   font-size: 0.8rem;
   font-weight: 700;
@@ -182,6 +325,47 @@
   padding: 4px 6px !important;
 }
 
+.flutter-screen-wrapper.mobile-mode .deck-list-toolbar,
+.mobile-mode .deck-list-toolbar {
+  padding: 2px 2px 6px 2px !important;
+  margin-bottom: 4px !important;
+}
+
+.flutter-screen-wrapper.mobile-mode .deck-list-stat-pill,
+.mobile-mode .deck-list-stat-pill {
+  font-size: 0.65rem !important;
+  padding: 1px 6px !important;
+}
+
+.flutter-screen-wrapper.mobile-mode .deck-list-view-toggle,
+.mobile-mode .deck-list-view-toggle {
+  height: 24px !important;
+}
+
+.flutter-screen-wrapper.mobile-mode .deck-list-view-toggle .m3-segment-btn,
+.mobile-mode .deck-list-view-toggle .m3-segment-btn {
+  height: 24px !important;
+  padding: 0 6px !important;
+  font-size: 0.65rem !important;
+}
+
+.flutter-screen-wrapper.mobile-mode .deck-list-thumb-wrap,
+.mobile-mode .deck-list-thumb-wrap {
+  width: 42px !important;
+  height: 30px !important;
+  border-radius: 5px !important;
+}
+
+.flutter-screen-wrapper.mobile-mode .deck-list-thumb-zoom-icon,
+.mobile-mode .deck-list-thumb-zoom-icon {
+  display: none !important;
+}
+
+.flutter-screen-wrapper.mobile-mode .deck-list-hover-preview,
+.mobile-mode .deck-list-hover-preview {
+  display: none !important;
+}
+
 .flutter-screen-wrapper.mobile-mode .m3-list-section-header,
 .mobile-mode .m3-list-section-header {
   padding: 6px 4px 2px 4px !important;
@@ -303,6 +487,33 @@
 @media (max-width: 650px) {
   .deck-list-view-container {
     padding: 4px 6px !important;
+  }
+  .deck-list-toolbar {
+    padding: 2px 2px 6px 2px !important;
+    margin-bottom: 4px !important;
+  }
+  .deck-list-stat-pill {
+    font-size: 0.65rem !important;
+    padding: 1px 6px !important;
+  }
+  .deck-list-view-toggle {
+    height: 24px !important;
+  }
+  .deck-list-view-toggle .m3-segment-btn {
+    height: 24px !important;
+    padding: 0 6px !important;
+    font-size: 0.65rem !important;
+  }
+  .deck-list-thumb-wrap {
+    width: 42px !important;
+    height: 30px !important;
+    border-radius: 5px !important;
+  }
+  .deck-list-thumb-zoom-icon {
+    display: none !important;
+  }
+  .deck-list-hover-preview {
+    display: none !important;
   }
   .m3-list-section-header {
     padding: 6px 4px 2px 4px !important;

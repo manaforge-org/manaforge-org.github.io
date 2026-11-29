@@ -1,6 +1,63 @@
 // Manaforge Prototype: Deck Builder List View (Flutter ListView & ListTile)
 
 document.addEventListener('DOMContentLoaded', () => {
+  const hoverPreviewEl = document.getElementById('deck-list-hover-preview');
+  const hoverPreviewImg = document.getElementById('deck-list-hover-preview-img');
+  const hoverPreviewCaption = document.getElementById('deck-list-hover-preview-caption');
+  const deckListContainer = document.getElementById('deck-list-view');
+  const btnStyleArt = document.getElementById('btn-list-style-art');
+  const btnStyleCompact = document.getElementById('btn-list-style-compact');
+
+  function setDeckListStyle(style) {
+    state.deckListStyle = style;
+    if (deckListContainer) {
+      deckListContainer.classList.toggle('compact-mode', style === 'compact');
+    }
+    btnStyleArt?.classList.toggle('active', style === 'art');
+    btnStyleCompact?.classList.toggle('active', style === 'compact');
+  }
+
+  btnStyleArt?.addEventListener('click', () => setDeckListStyle('art'));
+  btnStyleCompact?.addEventListener('click', () => setDeckListStyle('compact'));
+
+  function showHoverPreview(card, imgUrl, anchorEl) {
+    if (window.matchMedia('(pointer: coarse)').matches) return;
+    if (!hoverPreviewEl || !hoverPreviewImg) return;
+
+    hoverPreviewImg.src = imgUrl;
+    if (hoverPreviewCaption) {
+      hoverPreviewCaption.textContent = card.name;
+    }
+    hoverPreviewEl.style.display = 'block';
+
+    const rect = anchorEl.getBoundingClientRect();
+    const previewWidth = 220;
+    const previewHeight = 310;
+
+    let left = rect.right + 12;
+    if (left + previewWidth > window.innerWidth - 10) {
+      left = rect.left - previewWidth - 12;
+    }
+    if (left < 10) left = 10;
+
+    let top = rect.top + (rect.height / 2) - (previewHeight / 2);
+    if (top + previewHeight > window.innerHeight - 10) {
+      top = window.innerHeight - previewHeight - 10;
+    }
+    if (top < 10) top = 10;
+
+    hoverPreviewEl.style.left = `${left}px`;
+    hoverPreviewEl.style.top = `${top}px`;
+  }
+
+  function hideHoverPreview() {
+    if (hoverPreviewEl) {
+      hoverPreviewEl.style.display = 'none';
+    }
+  }
+
+  deckListContainer?.addEventListener('scroll', hideHoverPreview, { passive: true });
+
   function renderListView() {
     const deck = getActiveDeck();
     if (window.consolidateDeckCardsByName) {
@@ -9,6 +66,21 @@ document.addEventListener('DOMContentLoaded', () => {
     const container = document.getElementById('deck-list-categories');
     if (!container) return;
     container.innerHTML = '';
+
+    // Update style classes
+    setDeckListStyle(state.deckListStyle || 'art');
+
+    // Update header stats
+    const totalDeckCards = deck.cards ? deck.cards.reduce((acc, curr) => acc + curr.count, 0) : 0;
+    const totalDeckPrice = deck.cards ? deck.cards.reduce((acc, curr) => {
+      const card = state.cards.find(c => c.id === curr.cardId);
+      return acc + (card ? (card.price_usd || 0) * curr.count : 0);
+    }, 0) : 0;
+
+    const countPill = document.getElementById('deck-list-stat-count');
+    if (countPill) countPill.textContent = `${totalDeckCards} Cards`;
+    const valPill = document.getElementById('deck-list-stat-value');
+    if (valPill) valPill.textContent = `$${totalDeckPrice.toFixed(2)}`;
 
     const groupDefs = window.getGroupingDefinitions ? window.getGroupingDefinitions(state.deckGrouping, deck) : [];
 
@@ -73,6 +145,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const card = state.cards.find(c => c.id === dc.cardId);
         if (!card) return;
 
+        const liveArtCrop = window.Scryfall ? window.Scryfall.getLiveImageUrl(card, true) : (card.art_crop_url || card.image_url || 'logo.svg');
+        const initialArtCrop = window.Scryfall ? window.Scryfall.getInitialSrc(card, true) : (card.art_crop_url || card.image_url || 'logo.svg');
+        const fullLiveImg = window.Scryfall ? window.Scryfall.getLiveImageUrl(card, false) : (card.image_url || 'logo.svg');
+
         const customSelectHtml = (state.deckGrouping === 'custom' && deck.customGroups)
           ? `<select class="m3-custom-group-select" title="Move to Category">
                <option value="" ${!dc.customGroupId ? 'selected' : ''}>— Outside Groups (Free) —</option>
@@ -105,11 +181,23 @@ document.addEventListener('DOMContentLoaded', () => {
         tile.className = 'm3-list-tile';
         tile.innerHTML = `
           <div class="tile-quantity-stepper">
-            <button class="m3-stepper-btn btn-minus">-</button>
+            <button class="m3-stepper-btn btn-minus" title="Decrease Quantity">-</button>
             <span style="font-size: 0.82rem; font-weight: 700; min-width: 14px; text-align: center;">${dc.count}</span>
-            <button class="m3-stepper-btn btn-plus">+</button>
+            <button class="m3-stepper-btn btn-plus" title="Increase Quantity">+</button>
           </div>
-          <div class="m3-tile-content">
+          <div class="deck-list-thumb-wrap" title="View ${card.name} artwork (Click for Art View)" data-card-id="${card.id}">
+            <img class="deck-list-card-thumb scryfall-card-img"
+                 src="${initialArtCrop}"
+                 data-scryfall-src="${liveArtCrop}"
+                 data-fallback="${card.art_crop_url || card.image_url || 'logo.svg'}"
+                 alt="${card.name}"
+                 loading="lazy"
+                 onerror="if(window.Scryfall) window.Scryfall.handleError(this); else this.src='logo.svg';">
+            <div class="deck-list-thumb-zoom-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="10" height="10"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+            </div>
+          </div>
+          <div class="m3-tile-content" title="Click to inspect card">
             <div class="m3-tile-title">${card.name}</div>
             <div class="m3-tile-subtitle">
               <span>${card.type_line.split('—')[0]}</span>
@@ -127,8 +215,32 @@ document.addEventListener('DOMContentLoaded', () => {
             ${customSelectHtml}
             <div class="mana-cost-display">${formatManaSymbols(card.mana_cost)}</div>
           </div>
-          <button class="m3-icon-btn btn-remove-row" style="width: 28px; height: 28px;" title="Remove"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+          <button class="m3-icon-btn btn-remove-row" style="width: 28px; height: 28px;" title="Remove from Deck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
         `;
+
+        const thumbImg = tile.querySelector('.deck-list-card-thumb');
+        if (thumbImg && window.Scryfall) {
+          window.Scryfall.observe(thumbImg);
+        }
+
+        const thumbWrap = tile.querySelector('.deck-list-thumb-wrap');
+        if (thumbWrap) {
+          thumbWrap.addEventListener('click', (e) => {
+            e.stopPropagation();
+            hideHoverPreview();
+            if (window.openCardInspector) {
+              window.openCardInspector(card, 'inspector-tab-overview', true);
+            }
+          });
+
+          thumbWrap.addEventListener('mouseenter', () => {
+            showHoverPreview(card, fullLiveImg, thumbWrap);
+          });
+
+          thumbWrap.addEventListener('mouseleave', () => {
+            hideHoverPreview();
+          });
+        }
 
         tile.querySelector('.btn-deck-slot-link')?.addEventListener('click', (e) => {
           e.stopPropagation();
@@ -169,6 +281,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         tile.querySelector('.m3-tile-content').addEventListener('click', () => {
+          hideHoverPreview();
           if (window.openCardInspector) window.openCardInspector(card);
         });
 
@@ -195,4 +308,5 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   window.renderListView = renderListView;
+  window.setDeckListStyle = setDeckListStyle;
 });

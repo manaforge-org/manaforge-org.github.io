@@ -326,24 +326,26 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  window.openCardInspector = function(card, initialTab = 'inspector-tab-overview') {
+  window.openCardInspector = function(card, initialTab = 'inspector-tab-overview', openInArtCrop = false) {
     if (!card) return;
     if (!card.id && card.cardId) {
       card.id = card.cardId;
     }
     state.selectedCard = card;
-    isArtCropActive = false;
-    if (artCropBtnText) artCropBtnText.textContent = 'Art View';
-    if (inspectorCardImgWrap) inspectorCardImgWrap.classList.remove('art-crop-mode');
+    isArtCropActive = !!openInArtCrop;
+    if (artCropBtnText) artCropBtnText.textContent = isArtCropActive ? 'Full Card' : 'Art View';
+    if (inspectorCardImgWrap) {
+      inspectorCardImgWrap.classList.toggle('art-crop-mode', isArtCropActive);
+    }
 
     // Header & Media
     inspectorCardName.textContent = card.name;
     inspectorCardImg.alt = card.name;
     if (window.Scryfall) {
-      inspectorCardImg.src = window.Scryfall.getInitialSrc(card, false);
-      window.Scryfall.loadInto(inspectorCardImg, card, false);
+      inspectorCardImg.src = window.Scryfall.getInitialSrc(card, isArtCropActive);
+      window.Scryfall.loadInto(inspectorCardImg, card, isArtCropActive);
     } else {
-      inspectorCardImg.src = card.image_url;
+      inspectorCardImg.src = isArtCropActive ? (card.art_crop_url || card.image_url) : card.image_url;
     }
     inspectorCardType.textContent = card.type_line;
     inspectorCardMana.innerHTML = formatManaSymbols(card.mana_cost || '');
