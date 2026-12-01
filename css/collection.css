@@ -237,6 +237,29 @@
   color: var(--md-sys-color-on-surface);
 }
 
+.binder-stat-analytics-chip {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: var(--md-shape-corner-full);
+  border: 1px solid rgba(208, 188, 255, 0.35);
+  background: rgba(103, 80, 164, 0.22);
+  color: var(--md-sys-color-primary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.binder-stat-analytics-chip:hover {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  border-color: var(--md-sys-color-primary);
+}
+
 .binder-slot-badges {
   position: absolute;
   top: 4px;

@@ -1,14 +1,20 @@
 /* ============================================================
-   DECK STATISTICS & SAMPLE HAND MODALS
+   DECK & BINDER ANALYTICS + SAMPLE HAND MODALS
    ============================================================ */
 
 .sample-hand-sheet-modal {
   max-width: 760px;
 }
 
-.deck-stats-sheet-modal {
-  max-width: 680px;
-  max-height: 88vh;
+.deck-stats-sheet-modal,
+.binder-stats-sheet-modal,
+.analytics-sheet-modal {
+  max-width: 740px;
+  max-height: 90vh;
+}
+
+.analytics-sheet-header {
+  gap: 10px;
 }
 
 /* Sample Hand Board */
@@ -25,17 +31,86 @@
   align-items: center;
 }
 
-/* Deck Statistics & Analytics */
+/* Analytics Navigation Tabs */
+.analytics-tabs-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 20px;
+  background: var(--md-sys-color-surface-container);
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  flex-shrink: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.analytics-tabs-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.analytics-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: var(--md-shape-corner-full);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex: 1;
+  transition: all 0.18s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.analytics-tab-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--md-sys-color-on-surface);
+}
+
+.analytics-tab-btn.active {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  border-color: rgba(208, 188, 255, 0.3);
+}
+
+.analytics-sheet-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+  padding-bottom: 24px;
+}
+
+.analytics-tab-panel {
+  display: none;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.analytics-tab-panel.active {
+  display: flex;
+}
+
+/* KPI Summary Grids */
 .stats-summary-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
 }
 
+.stats-summary-grid-6 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
 .stat-summary-card {
   background: var(--md-sys-color-surface-container);
   border-radius: var(--md-shape-corner-medium);
-  padding: 12px 10px;
+  padding: 11px 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -46,7 +121,7 @@
 }
 
 .stat-label {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   color: var(--md-sys-color-on-surface-variant);
@@ -54,21 +129,24 @@
 }
 
 .stat-val {
-  font-size: 1.35rem;
+  font-size: 1.28rem;
   font-weight: 800;
   color: var(--md-sys-color-primary);
+  line-height: 1.15;
 }
 
 .stat-sub {
-  font-size: 0.7rem;
+  font-size: 0.69rem;
   color: var(--md-sys-color-on-surface-variant);
+  line-height: 1.25;
 }
 
+/* Analytics Section Container */
 .stats-section {
   background: var(--md-sys-color-surface-container-low);
   border-radius: var(--md-shape-corner-medium);
   padding: 14px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.06);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -77,19 +155,109 @@
 .stats-section-title {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
-  font-size: 0.85rem;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86rem;
   font-weight: 700;
   color: var(--md-sys-color-on-surface);
 }
 
-/* Mana Curve Histogram */
+.stats-section-subtitle {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.stats-highlight-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: var(--md-shape-corner-full);
+  background: rgba(98, 217, 208, 0.14);
+  color: var(--md-sys-color-tertiary);
+  border: 1px solid rgba(98, 217, 208, 0.28);
+  white-space: nowrap;
+}
+
+/* Mini Segmented Toggle */
+.analytics-mini-toggle {
+  display: inline-flex;
+  align-items: center;
+  background: var(--md-sys-color-surface-container);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-shape-corner-full);
+  padding: 2px;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.analytics-mini-btn {
+  height: 24px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--md-shape-corner-full);
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.analytics-mini-btn.active {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+/* Legends */
+.analytics-legend-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 0.72rem;
+  color: var(--md-sys-color-on-surface-variant);
+  margin-top: -4px;
+}
+
+.analytics-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+}
+
+.legend-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.swatch-creature {
+  background: #62D9D0;
+}
+
+.swatch-spell {
+  background: #B69DF8;
+}
+
+.swatch-demand {
+  background: var(--md-sys-color-primary);
+}
+
+.swatch-source {
+  background: var(--md-sys-color-tertiary);
+}
+
+/* Stacked Mana Curve Histogram */
 .mana-curve-chart {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  height: 140px;
-  padding: 10px 4px 0 4px;
+  height: 146px;
+  padding: 8px 4px 0 4px;
   gap: 8px;
 }
 
@@ -104,7 +272,7 @@
 }
 
 .curve-count-text {
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 700;
   color: var(--md-sys-color-on-surface-variant);
   min-height: 16px;
@@ -112,13 +280,15 @@
 
 .curve-bar-track {
   width: 100%;
-  max-width: 32px;
-  height: 90px;
+  max-width: 34px;
+  height: 94px;
   display: flex;
-  align-items: flex-end;
+  flex-direction: column;
+  justify-content: flex-end;
   background: rgba(255, 255, 255, 0.04);
-  border-radius: 4px;
+  border-radius: 5px;
   padding: 2px;
+  gap: 1px;
 }
 
 .curve-bar-fill {
@@ -127,6 +297,20 @@
   border-radius: 3px;
   transition: height 0.3s cubic-bezier(0.2, 0, 0, 1);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.curve-bar-seg-spell {
+  width: 100%;
+  background: linear-gradient(to top, #9A7CEB, #D0BCFF);
+  border-radius: 3px 3px 1px 1px;
+  transition: height 0.25s ease;
+}
+
+.curve-bar-seg-creature {
+  width: 100%;
+  background: linear-gradient(to top, #2FAEA5, #62D9D0);
+  border-radius: 1px 1px 3px 3px;
+  transition: height 0.25s ease;
 }
 
 .curve-col-label {
@@ -141,11 +325,96 @@
   font-size: 0.85rem;
 }
 
-/* Color Pips Breakdown */
-.color-pips-breakdown {
+/* Segmented Split Bar (Speed Profile / Physical Availability) */
+.analytics-split-bar-wrap {
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+
+.analytics-split-bar {
+  display: flex;
+  width: 100%;
+  height: 14px;
+  border-radius: var(--md-shape-corner-full);
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.06);
+  gap: 2px;
+}
+
+.analytics-split-seg {
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+.analytics-split-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.76rem;
+}
+
+.analytics-split-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.analytics-split-stat b {
+  color: var(--md-sys-color-on-surface);
+}
+
+/* SVG Donut Layout */
+.analytics-donut-layout {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.analytics-donut-wrap {
+  width: 112px;
+  height: 112px;
+  flex-shrink: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.analytics-donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  text-align: center;
+}
+
+.analytics-donut-center-val {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--md-sys-color-on-surface);
+  line-height: 1.1;
+}
+
+.analytics-donut-center-lbl {
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--md-sys-color-on-surface-variant);
+  font-weight: 600;
+}
+
+/* Color Pips & Dual Demand/Source Breakdown */
+.color-pips-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .color-pip-row {
@@ -154,9 +423,99 @@
   gap: 10px;
 }
 
+.color-pip-dot {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.color-pip-label {
+  font-size: 0.78rem;
+  min-width: 68px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.color-pip-val {
+  font-size: 0.72rem;
+  font-weight: 700;
+  min-width: 92px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.color-dual-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 10px;
+  background: var(--md-sys-color-surface-container);
+  border-radius: var(--md-shape-corner-small);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.color-dual-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.color-dual-identity {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.color-balance-badge {
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: var(--md-shape-corner-full);
+}
+
+.color-balance-badge.balanced {
+  background: rgba(129, 199, 132, 0.16);
+  color: #81c784;
+}
+
+.color-balance-badge.short {
+  background: rgba(255, 180, 171, 0.16);
+  color: #ffb4ab;
+}
+
+.color-balance-badge.surplus {
+  background: rgba(98, 217, 208, 0.16);
+  color: #62d9d0;
+}
+
+.color-dual-bar-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+}
+
+.color-dual-bar-tag {
+  min-width: 56px;
+  color: var(--md-sys-color-on-surface-variant);
+  font-weight: 600;
+}
+
+.color-dual-bar-num {
+  min-width: 72px;
+  text-align: right;
+  font-weight: 700;
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
 .pip-progress-track {
   flex: 1;
-  height: 10px;
+  height: 9px;
   background: rgba(255, 255, 255, 0.06);
   border-radius: var(--md-shape-corner-full);
   overflow: hidden;
@@ -168,7 +527,7 @@
   transition: width 0.3s ease;
 }
 
-/* Type Distribution */
+/* Type / Roles / Tiers / Sets Distribution */
 .type-distribution-grid {
   display: flex;
   flex-direction: column;
@@ -181,9 +540,28 @@
   gap: 10px;
 }
 
+.type-stat-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  min-width: 118px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.type-stat-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
 .type-progress-track {
   flex: 1;
-  height: 10px;
+  height: 9px;
   background: rgba(255, 255, 255, 0.06);
   border-radius: var(--md-shape-corner-full);
   overflow: hidden;
@@ -196,26 +574,503 @@
   transition: width 0.3s ease;
 }
 
+.type-stat-value {
+  font-size: 0.75rem;
+  font-weight: 700;
+  min-width: 78px;
+  text-align: right;
+  white-space: nowrap;
+  color: var(--md-sys-color-on-surface);
+}
+
+.type-stat-value .muted {
+  color: var(--md-sys-color-on-surface-variant);
+  font-weight: 500;
+}
+
 /* Rarity Badges */
 .rarity-badges-row {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
   gap: 8px;
 }
 
 .rarity-stat-chip {
-  padding: 4px 10px;
-  border-radius: var(--md-shape-corner-full);
-  font-size: 0.75rem;
-  font-weight: 500;
+  padding: 8px 10px;
+  border-radius: var(--md-shape-corner-small);
+  font-size: 0.74rem;
+  font-weight: 600;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 6px;
+  text-align: center;
+  gap: 2px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
+.rarity-stat-chip-val {
+  font-size: 0.68rem;
+  opacity: 0.85;
+  font-weight: 700;
+}
+
+/* Metric Pills Grid (Land Profile, Playsets, etc.) */
+.analytics-metric-pills-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.analytics-metric-box {
+  background: var(--md-sys-color-surface-container);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: var(--md-shape-corner-small);
+  padding: 9px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+}
+
+.analytics-metric-box-val {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--md-sys-color-on-surface);
+}
+
+.analytics-metric-box-lbl {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.analytics-metric-box-sub {
+  font-size: 0.64rem;
+  color: var(--md-sys-color-on-surface-variant);
+  opacity: 0.85;
+}
+
+/* Opening Hand Land Odds Histogram */
+.odds-histogram {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  align-items: end;
+  height: 120px;
+  padding-top: 8px;
+}
+
+.odds-bar-col {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.odds-bar-pct {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--font-mono);
+}
+
+.odds-bar-track {
+  width: 100%;
+  max-width: 38px;
+  height: 70px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 5px;
+  padding: 2px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.odds-bar-fill {
+  width: 100%;
+  border-radius: 3px;
+  background: rgba(208, 188, 255, 0.45);
+  transition: height 0.3s ease;
+}
+
+.odds-bar-fill.sweet-spot {
+  background: linear-gradient(to top, #2FAEA5, #62D9D0);
+}
+
+.odds-bar-lbl {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Turn-by-Turn Probabilities Matrix */
+.odds-matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.odds-cell {
+  background: var(--md-sys-color-surface-container);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: var(--md-shape-corner-small);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.odds-cell-title {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.odds-cell-val {
+  font-size: 1.05rem;
+  font-weight: 800;
+  font-family: var(--font-mono);
+}
+
+.odds-cell-val.good {
+  color: #81c784;
+}
+
+.odds-cell-val.mid {
+  color: #ffb74d;
+}
+
+.odds-cell-val.low {
+  color: #ffb4ab;
+}
+
+.odds-cell-sub {
+  font-size: 0.65rem;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Interactive Card/Role Draw Lookup */
+.card-odds-lookup-box {
+  background: var(--md-sys-color-surface-container);
+  border: 1px solid rgba(208, 188, 255, 0.2);
+  border-radius: var(--md-shape-corner-small);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card-odds-lookup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.card-odds-lookup-results {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.card-odds-mini {
+  background: var(--md-sys-color-surface-container-low);
+  border-radius: 8px;
+  padding: 6px 8px;
+  text-align: center;
+}
+
+.card-odds-mini-lbl {
+  display: block;
+  font-size: 0.64rem;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.card-odds-mini-val {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--md-sys-color-tertiary);
+  font-family: var(--font-mono);
+}
+
+/* Chips Cloud (Keywords, Artists, Attributes) */
+.analytics-chips-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.analytics-tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--md-shape-corner-full);
+  background: var(--md-sys-color-surface-container);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface);
+}
+
+.analytics-tag-chip .chip-count {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: var(--md-shape-corner-full);
+  background: rgba(208, 188, 255, 0.16);
+  color: var(--md-sys-color-primary);
+}
+
+.analytics-tag-chip.accent-gold .chip-count {
+  background: rgba(248, 190, 67, 0.2);
+  color: #f8be43;
+}
+
+.analytics-tag-chip.accent-teal .chip-count {
+  background: rgba(98, 217, 208, 0.18);
+  color: var(--md-sys-color-tertiary);
+}
+
+/* Top Valuable Cards List */
+.analytics-top-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.analytics-top-card-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  background: var(--md-sys-color-surface-container);
+  border-radius: var(--md-shape-corner-small);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.analytics-top-card-row:hover {
+  background: var(--md-sys-color-surface-container-high);
+  border-color: rgba(208, 188, 255, 0.35);
+  transform: translateX(2px);
+}
+
+.analytics-top-rank {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--md-sys-color-on-surface-variant);
+  width: 18px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.analytics-top-thumb {
+  width: 48px;
+  height: 34px;
+  border-radius: 5px;
+  object-fit: cover;
+  background: #111;
+  flex-shrink: 0;
+}
+
+.analytics-top-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.analytics-top-name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--md-sys-color-on-surface);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.analytics-top-meta {
+  font-size: 0.7rem;
+  color: var(--md-sys-color-on-surface-variant);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.analytics-top-price {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.analytics-top-price-total {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--md-sys-color-tertiary);
+}
+
+.analytics-top-price-sub {
+  display: block;
+  font-size: 0.66rem;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Two-Column Secondary Sections */
+.analytics-two-col-sections {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.analytics-compact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.analytics-compact-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  background: var(--md-sys-color-surface-container);
+  border-radius: 8px;
+  font-size: 0.76rem;
+}
+
+.analytics-compact-row-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.analytics-compact-row-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+}
+
+.analytics-compact-row-val {
+  font-weight: 700;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+
+/* Binder Container Comparison Rows */
+.binder-compare-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  background: var(--md-sys-color-surface-container);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.binder-compare-row:hover {
+  background: var(--md-sys-color-surface-container-high);
+  border-color: rgba(208, 188, 255, 0.35);
+}
+
+.binder-compare-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.78rem;
+}
+
+.binder-compare-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  color: var(--md-sys-color-on-surface);
+}
+
+.binder-compare-vals {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+/* Checked-out Cards Tracker */
+.checked-out-tracker-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 210px;
+  overflow-y: auto;
+}
+
+.checked-out-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--md-sys-color-surface-container);
+  border-radius: 8px;
+  font-size: 0.76rem;
+  cursor: pointer;
+  border: 1px solid rgba(255, 183, 77, 0.14);
+}
+
+.checked-out-row:hover {
+  background: var(--md-sys-color-surface-container-high);
+  border-color: rgba(255, 183, 77, 0.4);
+}
+
+.checked-out-deck-badge {
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: var(--md-shape-corner-full);
+  background: rgba(255, 183, 77, 0.16);
+  color: #ffb74d;
+  white-space: nowrap;
+}
+
+/* Binder Trade Readiness Summary Box */
+.bstats-trade-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  background: rgba(98, 217, 208, 0.08);
+  border: 1px solid rgba(98, 217, 208, 0.22);
+  border-radius: var(--md-shape-corner-small);
+  flex-wrap: wrap;
+}
+
+.set-code-pill {
+  font-size: 0.66rem;
+  font-weight: 800;
+  font-family: var(--font-mono);
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-primary);
+  flex-shrink: 0;
+}
+
 /* ============================================================
-   DECK STATISTICS & SAMPLE HAND - MOBILE VIEW ADJUSTMENTS
+   DECK & BINDER ANALYTICS - MOBILE VIEW ADJUSTMENTS
    ============================================================ */
 .mobile-mode .sample-hand-board,
 .flutter-screen-wrapper.mobile-mode .sample-hand-board {
@@ -224,15 +1079,35 @@
   gap: 6px;
 }
 
+.mobile-mode .analytics-tabs-bar,
+.flutter-screen-wrapper.mobile-mode .analytics-tabs-bar {
+  padding: 6px 10px !important;
+  gap: 4px !important;
+}
+
+.mobile-mode .analytics-tab-btn,
+.flutter-screen-wrapper.mobile-mode .analytics-tab-btn {
+  height: 30px !important;
+  padding: 0 8px !important;
+  font-size: 0.72rem !important;
+  gap: 4px !important;
+}
+
+.mobile-mode .analytics-tab-btn svg,
+.flutter-screen-wrapper.mobile-mode .analytics-tab-btn svg {
+  width: 12px !important;
+  height: 12px !important;
+}
+
 .mobile-mode .stats-summary-grid,
 .flutter-screen-wrapper.mobile-mode .stats-summary-grid {
-  grid-template-columns: repeat(3, 1fr) !important;
+  grid-template-columns: repeat(2, 1fr) !important;
   gap: 6px !important;
 }
 
 .mobile-mode .stat-summary-card,
 .flutter-screen-wrapper.mobile-mode .stat-summary-card {
-  padding: 6px 4px !important;
+  padding: 7px 6px !important;
   gap: 2px !important;
 }
 
@@ -253,34 +1128,142 @@
 
 .mobile-mode .stats-section,
 .flutter-screen-wrapper.mobile-mode .stats-section {
-  padding: 8px 10px !important;
+  padding: 10px 10px !important;
   gap: 8px !important;
 }
 
 .mobile-mode .stats-section-title,
 .flutter-screen-wrapper.mobile-mode .stats-section-title {
   font-size: 0.78rem !important;
-  flex-direction: column !important;
-  align-items: flex-start !important;
-  gap: 2px !important;
+  flex-wrap: wrap !important;
 }
 
 .mobile-mode .mana-curve-chart,
 .flutter-screen-wrapper.mobile-mode .mana-curve-chart {
-  height: 100px !important;
+  height: 106px !important;
   padding: 4px 2px 0 2px !important;
   gap: 3px !important;
 }
 
 .mobile-mode .curve-bar-track,
 .flutter-screen-wrapper.mobile-mode .curve-bar-track {
-  max-width: 20px !important;
-  height: 65px !important;
+  max-width: 22px !important;
+  height: 68px !important;
 }
 
 .mobile-mode .curve-count-text,
 .flutter-screen-wrapper.mobile-mode .curve-count-text {
   font-size: 0.66rem !important;
+}
+
+.mobile-mode .analytics-donut-layout,
+.flutter-screen-wrapper.mobile-mode .analytics-donut-layout {
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 10px !important;
+}
+
+.mobile-mode .analytics-donut-wrap,
+.flutter-screen-wrapper.mobile-mode .analytics-donut-wrap {
+  width: 96px !important;
+  height: 96px !important;
+  align-self: center !important;
+}
+
+.mobile-mode .analytics-donut-layout > .type-distribution-grid,
+.flutter-screen-wrapper.mobile-mode .analytics-donut-layout > .type-distribution-grid,
+.mobile-mode .analytics-donut-layout > .color-pips-breakdown,
+.flutter-screen-wrapper.mobile-mode .analytics-donut-layout > .color-pips-breakdown {
+  width: 100% !important;
+}
+
+.mobile-mode .color-pip-row,
+.flutter-screen-wrapper.mobile-mode .color-pip-row {
+  gap: 6px !important;
+}
+
+.mobile-mode .color-pip-label,
+.flutter-screen-wrapper.mobile-mode .color-pip-label {
+  min-width: 60px !important;
+  font-size: 0.72rem !important;
+}
+
+.mobile-mode .color-pip-val,
+.flutter-screen-wrapper.mobile-mode .color-pip-val {
+  min-width: 78px !important;
+  font-size: 0.68rem !important;
+}
+
+.mobile-mode .rarity-badges-row,
+.flutter-screen-wrapper.mobile-mode .rarity-badges-row,
+.mobile-mode .analytics-metric-pills-grid,
+.flutter-screen-wrapper.mobile-mode .analytics-metric-pills-grid {
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 6px !important;
+}
+
+.mobile-mode .odds-matrix-grid,
+.flutter-screen-wrapper.mobile-mode .odds-matrix-grid,
+.mobile-mode .card-odds-lookup-results,
+.flutter-screen-wrapper.mobile-mode .card-odds-lookup-results {
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 6px !important;
+}
+
+.mobile-mode .analytics-two-col-sections,
+.flutter-screen-wrapper.mobile-mode .analytics-two-col-sections {
+  grid-template-columns: 1fr !important;
+  gap: 10px !important;
+}
+
+.mobile-mode .type-stat-label,
+.flutter-screen-wrapper.mobile-mode .type-stat-label {
+  min-width: 92px !important;
+  font-size: 0.72rem !important;
+}
+
+.mobile-mode .type-stat-value,
+.flutter-screen-wrapper.mobile-mode .type-stat-value {
+  min-width: 64px !important;
+  font-size: 0.7rem !important;
+}
+
+#binder-stats-container-select {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2;
+}
+
+.mobile-mode #binder-stats-container-select,
+.flutter-screen-wrapper.mobile-mode #binder-stats-container-select {
+  max-width: 148px !important;
+  font-size: 0.7rem !important;
+  height: 30px !important;
+  padding: 0 22px 0 8px !important;
+}
+
+/* Mobile Landscape Overrides for Analytics Sheets */
+.flutter-screen-wrapper.mobile-mode.landscape-mode .analytics-sheet-modal,
+body.mobile-mode.landscape-mode .analytics-sheet-modal {
+  max-height: 94% !important;
+}
+
+.flutter-screen-wrapper.mobile-mode.landscape-mode .stats-summary-grid,
+body.mobile-mode.landscape-mode .stats-summary-grid {
+  grid-template-columns: repeat(3, 1fr) !important;
+}
+
+.flutter-screen-wrapper.mobile-mode.landscape-mode .analytics-donut-layout,
+body.mobile-mode.landscape-mode .analytics-donut-layout {
+  flex-direction: row !important;
+}
+
+.flutter-screen-wrapper.mobile-mode.landscape-mode .analytics-metric-pills-grid,
+body.mobile-mode.landscape-mode .analytics-metric-pills-grid,
+.flutter-screen-wrapper.mobile-mode.landscape-mode .rarity-badges-row,
+body.mobile-mode.landscape-mode .rarity-badges-row {
+  grid-template-columns: repeat(4, 1fr) !important;
 }
 
 @media (max-width: 600px) {
@@ -289,12 +1272,21 @@
     padding: 8px;
     gap: 6px;
   }
+  .analytics-tabs-bar {
+    padding: 6px 10px !important;
+    gap: 4px !important;
+  }
+  .analytics-tab-btn {
+    height: 30px !important;
+    padding: 0 8px !important;
+    font-size: 0.72rem !important;
+  }
   .stats-summary-grid {
-    grid-template-columns: repeat(3, 1fr) !important;
+    grid-template-columns: repeat(2, 1fr) !important;
     gap: 6px !important;
   }
   .stat-summary-card {
-    padding: 6px 4px !important;
+    padding: 7px 6px !important;
     gap: 2px !important;
   }
   .stat-label {
@@ -307,25 +1299,58 @@
     font-size: 0.60rem !important;
   }
   .stats-section {
-    padding: 8px 10px !important;
+    padding: 10px 10px !important;
     gap: 8px !important;
   }
   .stats-section-title {
     font-size: 0.78rem !important;
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    gap: 2px !important;
+    flex-wrap: wrap !important;
   }
   .mana-curve-chart {
-    height: 100px !important;
+    height: 106px !important;
     padding: 4px 2px 0 2px !important;
     gap: 3px !important;
   }
   .curve-bar-track {
-    max-width: 20px !important;
-    height: 65px !important;
+    max-width: 22px !important;
+    height: 68px !important;
   }
   .curve-count-text {
     font-size: 0.66rem !important;
+  }
+  .analytics-donut-layout {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+  .analytics-donut-wrap {
+    align-self: center !important;
+  }
+  .analytics-donut-layout > .type-distribution-grid,
+  .analytics-donut-layout > .color-pips-breakdown {
+    width: 100% !important;
+  }
+  .rarity-badges-row,
+  .analytics-metric-pills-grid,
+  .odds-matrix-grid,
+  .card-odds-lookup-results {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 6px !important;
+  }
+  .analytics-two-col-sections {
+    grid-template-columns: 1fr !important;
+  }
+  .type-stat-label {
+    min-width: 92px !important;
+    font-size: 0.72rem !important;
+  }
+  .type-stat-value {
+    min-width: 64px !important;
+    font-size: 0.7rem !important;
+  }
+  #binder-stats-container-select {
+    max-width: 128px !important;
+    font-size: 0.7rem !important;
+    height: 28px !important;
   }
 }

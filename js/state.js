@@ -24,7 +24,7 @@ const state = {
   deckListStyle: "art", // 'art' (Visual with card artworks) or 'compact' (Dense text list)
   deckGrouping: "type", // 'type', 'cmc', 'color', 'rarity', 'none'
   deckSorting: "cmc-asc", // 'cmc-asc', 'cmc-desc', 'name-asc', 'price-desc', 'color'
-  activeTab: "view-search",
+  activeTab: "view-home",
   cardsTab: "search", // 'search' or 'sets'
   selectedSetCode: "DMR",
   setsSearch: "",

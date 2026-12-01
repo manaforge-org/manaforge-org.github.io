@@ -109,6 +109,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const appBarTitle = document.getElementById('app-bar-title-text');
 
   const tabTitles = {
+    'view-home': 'Home',
     'view-search': 'Cards',
     'view-collection': 'Binders',
     'view-deckbuilder': 'Deck Builder',
@@ -130,7 +131,9 @@ document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('flutter-scaffold')?.classList.remove('deck-workspace-active');
     }
 
-    if (targetId === 'view-settings') {
+    if (targetId === 'view-home') {
+      if (window.renderHomeView) window.renderHomeView();
+    } else if (targetId === 'view-settings') {
       if (window.renderSettingsScreen) window.renderSettingsScreen();
     } else if (targetId === 'view-deckbuilder') {
       const overviewScreen = document.getElementById('deck-screen-overview');
@@ -191,6 +194,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ============================================================
   // INITIAL BOOTSTRAP
   // ============================================================
+  if (window.renderHomeView) window.renderHomeView();
   if (window.updateCriteriaAndRender) window.updateCriteriaAndRender();
   if (window.renderBindersOverview) window.renderBindersOverview();
   if (window.renderCollection) window.renderCollection();

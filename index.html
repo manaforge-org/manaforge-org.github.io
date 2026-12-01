@@ -10,7 +10,7 @@
   <!-- Mana Font by Andrew Gioia -->
   <link rel="stylesheet" href="mana-font/css/mana.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mana-font@latest/css/mana.min.css">
-  <link rel="stylesheet" href="style.css?v=43">
+  <link rel="stylesheet" href="style.css?v=48">
   <link rel="icon" type="image/svg+xml" href="logo.svg">
 </head>
 <body data-deployed="true" class="standalone-mode">
@@ -61,7 +61,7 @@
       <!-- Flutter Material 3 AppBar -->
       <header class="flutter-app-bar">
         <div class="app-bar-leading">
-          <h2 class="app-bar-title" id="app-bar-title-text">Cards</h2>
+          <h2 class="app-bar-title" id="app-bar-title-text">Home</h2>
         </div>
 
         <div class="app-bar-actions">
@@ -102,7 +102,14 @@
 
         <!-- Flutter Web Navigation Rail (Left side on Web / Tablet) -->
         <nav class="flutter-nav-rail">
-          <button class="nav-rail-destination active" data-target="view-search">
+          <button class="nav-rail-destination active" data-target="view-home">
+            <div class="nav-rail-icon-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            </div>
+            <span class="nav-rail-label">Home</span>
+          </button>
+
+          <button class="nav-rail-destination" data-target="view-search">
             <div class="nav-rail-icon-pill">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
             </div>
@@ -132,9 +139,100 @@
         </nav>
 
         <!-- ========================================================
+             TAB 0: HOMEPAGE DASHBOARD (FLUTTER M3)
+             ======================================================== -->
+        <section class="scaffold-view-content active" id="view-home">
+          <div class="home-scroll-container">
+            <div class="home-inner">
+              <!-- Welcome & Quick Search -->
+              <div class="home-hero">
+                <div class="home-hero-heading">
+                  <img src="logo.svg" alt="Sparkbinder" class="home-hero-logo">
+                  <div>
+                    <h1 class="home-hero-title">Sparkbinder</h1>
+                    <p class="home-hero-subtitle">Your Magic: The Gathering collection and deck hub</p>
+                  </div>
+                </div>
+                <form class="home-search-form" id="home-quick-search-form">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17" class="home-search-icon"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                  <input type="text" id="home-quick-search-input" class="home-search-input" placeholder="Search cards, types, or oracle text..." autocomplete="off">
+                  <button type="submit" class="m3-btn-filled home-search-submit">Search</button>
+                </form>
+              </div>
+
+              <!-- 4 Simple Summary KPI Cards -->
+              <div class="home-stats-grid">
+                <button type="button" class="home-stat-card" id="home-kpi-collection">
+                  <span class="home-stat-label">Collection Value</span>
+                  <span class="home-stat-value accent-teal" id="home-stat-value">$0.00</span>
+                  <span class="home-stat-sub" id="home-stat-copies">0 cards owned</span>
+                </button>
+                <button type="button" class="home-stat-card" id="home-kpi-decks">
+                  <span class="home-stat-label">Decks</span>
+                  <span class="home-stat-value" id="home-stat-decks">0</span>
+                  <span class="home-stat-sub" id="home-stat-decks-sub">0 total deck cards</span>
+                </button>
+                <button type="button" class="home-stat-card" id="home-kpi-binders">
+                  <span class="home-stat-label">Binders &amp; Boxes</span>
+                  <span class="home-stat-value" id="home-stat-binders">0</span>
+                  <span class="home-stat-sub" id="home-stat-foils">0 foil copies</span>
+                </button>
+                <button type="button" class="home-stat-card" id="home-kpi-catalog">
+                  <span class="home-stat-label">Card Catalog</span>
+                  <span class="home-stat-value" id="home-stat-catalog">0</span>
+                  <span class="home-stat-sub" id="home-stat-sets">Browse all cards &amp; sets</span>
+                </button>
+              </div>
+
+              <!-- Quick Actions -->
+              <div class="home-quick-actions">
+                <button type="button" class="home-action-pill primary" id="home-action-new-deck">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="15" height="15"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                  <span>New Deck</span>
+                </button>
+                <button type="button" class="home-action-pill" id="home-action-new-binder">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+                  <span>New Binder</span>
+                </button>
+                <button type="button" class="home-action-pill" id="home-action-analytics">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                  <span>Analytics</span>
+                </button>
+                <button type="button" class="home-action-pill" id="home-action-trade">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                  <span>Trade Calc</span>
+                </button>
+              </div>
+
+              <!-- Decks Section -->
+              <div class="home-section">
+                <div class="home-section-header">
+                  <h2 class="home-section-title">Your Decks</h2>
+                  <button type="button" class="home-section-link" id="home-link-all-decks">View all</button>
+                </div>
+                <div class="home-decks-grid" id="home-decks-grid">
+                  <!-- Rendered dynamically by home.js -->
+                </div>
+              </div>
+
+              <!-- Binders Section -->
+              <div class="home-section">
+                <div class="home-section-header">
+                  <h2 class="home-section-title">Your Binders</h2>
+                  <button type="button" class="home-section-link" id="home-link-all-binders">View all</button>
+                </div>
+                <div class="home-binders-grid" id="home-binders-grid">
+                  <!-- Rendered dynamically by home.js -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================
              TAB 1: CARD SEARCH & DATABASE (FLUTTER M3)
              ======================================================== -->
-        <section class="scaffold-view-content active" id="view-search">
+        <section class="scaffold-view-content" id="view-search">
           <!-- Top Tab Switcher: Search All Cards vs Browse Sets -->
           <div style="padding: 10px 16px 0 16px; background: var(--md-sys-color-surface); display: flex; align-items: center; justify-content: space-between;">
             <div class="m3-segmented-button-group">
@@ -517,10 +615,16 @@
                   <h2 class="binders-header-title">My Binders & Boxes</h2>
                   <span class="binders-header-count" id="binders-overview-count">4 Containers</span>
                 </div>
-                <button class="m3-btn-filled" id="btn-create-binder-modal" style="height: 38px; padding: 0 16px; font-weight: 600; font-size: 0.84rem; gap: 6px;">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                  <span>New Binder / Box</span>
-                </button>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <button class="m3-btn-outlined" id="btn-open-all-binders-stats" title="View Collection & Binders Analytics" style="height: 38px; padding: 0 14px; font-weight: 600; font-size: 0.82rem; gap: 6px;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                    <span>Analytics</span>
+                  </button>
+                  <button class="m3-btn-filled" id="btn-create-binder-modal" style="height: 38px; padding: 0 16px; font-weight: 600; font-size: 0.84rem; gap: 6px;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    <span>New Binder / Box</span>
+                  </button>
+                </div>
               </div>
 
               <div class="binders-controls-row">
@@ -601,6 +705,12 @@
                 <button class="m3-btn-filled" id="btn-binder-quick-dump" style="height: 32px; padding: 0 12px; font-size: 0.78rem; font-weight: 600; gap: 5px;">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="13" height="13"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                   <span id="btn-binder-dump-label">+ Dump Cards</span>
+                </button>
+
+                <!-- Binder Analytics Button -->
+                <button class="m3-btn-outlined" id="btn-open-binder-stats" style="height: 32px; padding: 0 10px; font-size: 0.76rem; font-weight: 600; gap: 5px;" title="Binder Valuation, Capacity & Inventory Analytics">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                  <span>Analytics</span>
                 </button>
 
                 <!-- Customize Binder / Box Button -->
@@ -763,6 +873,10 @@
                   <span class="binder-stat-pill">Value: <b id="binder-stat-val">$0.00</b></span>
                   <span class="binder-stat-pill">Foils: <b id="binder-stat-foils">0</b></span>
                   <span class="binder-stat-pill" id="binder-stat-layout-pill">Layout: <b>3x3 Standard Page</b></span>
+                  <button type="button" class="binder-stat-analytics-chip" id="btn-binder-bar-analytics" title="Open Full Binder Analytics">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                    <span>Detailed Stats</span>
+                  </button>
                 </div>
 
                 <!-- Slots Grid (dynamic class: .binder-grid-2x2, .binder-grid-3x3, .binder-grid-4x3, .binder-grid-4x4, or .binder-unrestricted-grid) -->
@@ -1323,30 +1437,37 @@
 
       <!-- Flutter Mobile NavigationBar Widget (Shown in Mobile Mode) -->
       <nav class="flutter-bottom-nav">
-        <button class="nav-bar-destination active" data-target="view-search">
+        <button class="nav-bar-destination active" data-target="view-home">
           <div class="nav-bar-icon-pill">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="21" height="21"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
           </div>
-          <span class="nav-bar-label">Search</span>
+          <span class="nav-bar-label">Home</span>
+        </button>
+
+        <button class="nav-bar-destination" data-target="view-search">
+          <div class="nav-bar-icon-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="21" height="21"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          </div>
+          <span class="nav-bar-label">Cards</span>
         </button>
 
         <button class="nav-bar-destination" data-target="view-collection">
           <div class="nav-bar-icon-pill">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="21" height="21"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
           </div>
-          <span class="nav-bar-label">Collection</span>
+          <span class="nav-bar-label">Binders</span>
         </button>
 
         <button class="nav-bar-destination" data-target="view-deckbuilder">
           <div class="nav-bar-icon-pill">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="21" height="21"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
           </div>
-          <span class="nav-bar-label">Deck Builder</span>
+          <span class="nav-bar-label">Decks</span>
         </button>
 
         <button class="nav-bar-destination" data-target="view-settings" id="nav-bar-btn-settings" title="Settings">
           <div class="nav-bar-icon-pill">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="21" height="21"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
           </div>
           <span class="nav-bar-label">Settings</span>
         </button>
@@ -2044,79 +2165,432 @@
 
   <!-- Deck Analytics & Mana Curve Modal -->
   <div class="m3-bottom-sheet-scrim" id="deck-stats-sheet-scrim">
-    <div class="m3-bottom-sheet deck-stats-sheet-modal">
+    <div class="m3-bottom-sheet deck-stats-sheet-modal analytics-sheet-modal">
       <div class="m3-drag-handle"></div>
-      <div class="m3-sheet-header">
-        <div style="display: flex; align-items: center; gap: 8px;">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--md-sys-color-primary)" stroke-width="2" width="20" height="20"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
-          <span class="m3-sheet-title" id="stats-deck-title">Deck Analytics</span>
+      <div class="m3-sheet-header analytics-sheet-header">
+        <div style="display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--md-sys-color-primary)" stroke-width="2" width="20" height="20" style="flex-shrink: 0;"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+          <span class="m3-sheet-title" id="stats-deck-title" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Deck Analytics</span>
         </div>
-        <button class="m3-icon-btn" id="btn-close-deck-stats">&times;</button>
+        <button class="m3-icon-btn" id="btn-close-deck-stats" aria-label="Close Deck Analytics">&times;</button>
       </div>
-      <div class="m3-sheet-body" style="display: flex; flex-direction: column; gap: 18px; overflow-y: auto; padding-bottom: 24px;">
-        
-        <!-- Summary Stat Cards Row -->
-        <div class="stats-summary-grid">
-          <div class="stat-summary-card">
-            <span class="stat-label">Total Cards</span>
-            <span class="stat-val" id="stat-total-cards">60</span>
-            <span class="stat-sub" id="stat-main-side">57 Main / 3 Side</span>
+
+      <!-- Analytics Navigation Tabs -->
+      <div class="analytics-tabs-bar" id="deck-analytics-tabs" role="tablist">
+        <button type="button" class="analytics-tab-btn active" data-tab="overview" role="tab" aria-selected="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          <span>Overview</span>
+        </button>
+        <button type="button" class="analytics-tab-btn" data-tab="mana" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+          <span>Mana &amp; Odds</span>
+        </button>
+        <button type="button" class="analytics-tab-btn" data-tab="strategy" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          <span>Roles &amp; Value</span>
+        </button>
+      </div>
+
+      <div class="m3-sheet-body analytics-sheet-body">
+        <!-- TAB 1: OVERVIEW -->
+        <div class="analytics-tab-panel active" id="deck-analytics-panel-overview">
+          <!-- Expanded 6-Card Summary Grid -->
+          <div class="stats-summary-grid stats-summary-grid-6">
+            <div class="stat-summary-card">
+              <span class="stat-label">Total Cards</span>
+              <span class="stat-val" id="stat-total-cards">60</span>
+              <span class="stat-sub" id="stat-main-side">57 Main / 3 Side</span>
+            </div>
+            <div class="stat-summary-card">
+              <span class="stat-label">Avg Mana Value</span>
+              <span class="stat-val" id="stat-avg-cmc">1.82</span>
+              <span class="stat-sub" id="stat-median-cmc">Median: 2.0 (Non-land)</span>
+            </div>
+            <div class="stat-summary-card">
+              <span class="stat-label">Deck Value</span>
+              <span class="stat-val" style="color: var(--md-sys-color-tertiary);" id="stat-deck-price">$810.70</span>
+              <span class="stat-sub" id="stat-foil-count">4 Foil cards</span>
+            </div>
+            <div class="stat-summary-card">
+              <span class="stat-label">Land Ratio</span>
+              <span class="stat-val" id="stat-land-ratio">39%</span>
+              <span class="stat-sub" id="stat-land-rec">18 Lands (Rec: 20-22)</span>
+            </div>
+            <div class="stat-summary-card">
+              <span class="stat-label">Collection Owned</span>
+              <span class="stat-val" style="color: #81c784;" id="stat-ownership-pct">84%</span>
+              <span class="stat-sub" id="stat-ownership-sub">0 Proxies / Missing</span>
+            </div>
+            <div class="stat-summary-card">
+              <span class="stat-label">EDHREC Saltiness</span>
+              <span class="stat-val" style="color: #ffb74d;" id="stat-salt-score">1.42</span>
+              <span class="stat-sub" id="stat-salt-sub">0 Game Changers</span>
+            </div>
           </div>
-          <div class="stat-summary-card">
-            <span class="stat-label">Avg Mana Value</span>
-            <span class="stat-val" id="stat-avg-cmc">1.82</span>
-            <span class="stat-sub">Non-land cards</span>
+
+          <!-- 1. Stacked Mana Curve Histogram -->
+          <div class="stats-section">
+            <div class="stats-section-title">
+              <div>
+                <span>Mana Curve</span>
+                <span class="stats-section-subtitle" id="stats-curve-subtitle">Creatures vs. Non-Creatures (Mainboard)</span>
+              </div>
+              <div class="analytics-mini-toggle" id="deck-curve-mode-toggle">
+                <button type="button" class="analytics-mini-btn active" data-curve-mode="stacked">Stacked</button>
+                <button type="button" class="analytics-mini-btn" data-curve-mode="total">Total</button>
+              </div>
+            </div>
+            <div class="analytics-legend-row" id="stats-curve-legend">
+              <span class="analytics-legend-item"><span class="legend-swatch swatch-creature"></span>Creatures</span>
+              <span class="analytics-legend-item"><span class="legend-swatch swatch-spell"></span>Non-Creature Spells</span>
+            </div>
+            <div class="mana-curve-chart" id="stats-mana-curve">
+              <!-- Dynamic stacked bars: 0, 1, 2, 3, 4, 5, 6, 7+ -->
+            </div>
           </div>
-          <div class="stat-summary-card">
-            <span class="stat-label">Deck Value</span>
-            <span class="stat-val" style="color: var(--md-sys-color-tertiary);" id="stat-deck-price">$810.70</span>
-            <span class="stat-sub" id="stat-foil-count">4 Foil cards</span>
+
+          <!-- 2. Spell Speed & Timing Profile -->
+          <div class="stats-section">
+            <div class="stats-section-title">
+              <span>Spell Speed Profile</span>
+              <span class="stats-section-subtitle">Instant / Flash vs. Sorcery Speed</span>
+            </div>
+            <div id="stats-speed-profile">
+              <!-- Dynamic segmented speed bar -->
+            </div>
+          </div>
+
+          <!-- 3. Card Types Breakdown + SVG Donut -->
+          <div class="stats-section">
+            <div class="stats-section-title">
+              <span>Card Types</span>
+              <span class="stats-section-subtitle">Mainboard Composition</span>
+            </div>
+            <div class="analytics-donut-layout">
+              <div class="analytics-donut-wrap" id="stats-type-donut"></div>
+              <div class="type-distribution-grid" id="stats-type-grid" style="flex: 1; min-width: 0;"></div>
+            </div>
+          </div>
+
+          <!-- 4. Rarity Distribution -->
+          <div class="stats-section">
+            <div class="stats-section-title">
+              <span>Rarity Distribution</span>
+              <span class="stats-section-subtitle">Count &amp; Value Share</span>
+            </div>
+            <div class="rarity-badges-row" id="stats-rarity-row"></div>
           </div>
         </div>
 
-        <!-- 1. Mana Curve Histogram -->
-        <div class="stats-section">
-          <div class="stats-section-title">
-            <span>Mana Curve</span>
-            <span style="font-size: 0.75rem; color: var(--md-sys-color-on-surface-variant);">CMC Distribution (Non-land)</span>
+        <!-- TAB 2: MANA & ODDS -->
+        <div class="analytics-tab-panel" id="deck-analytics-panel-mana">
+          <!-- 1. Mana Production vs Demand -->
+          <div class="stats-section">
+            <div class="stats-section-title">
+              <span>Mana Demand vs. Production</span>
+              <span class="stats-section-subtitle">Casting Pips vs. Color Sources</span>
+            </div>
+            <div class="analytics-legend-row">
+              <span class="analytics-legend-item"><span class="legend-swatch swatch-demand"></span>Pip Demand %</span>
+              <span class="analytics-legend-item"><span class="legend-swatch swatch-source"></span>Mana Sources %</span>
+            </div>
+            <div class="color-pips-breakdown" id="stats-color-pips">
+              <!-- Dynamic dual comparison bars -->
+            </div>
           </div>
-          <div class="mana-curve-chart" id="stats-mana-curve">
-            <!-- Dynamic bars: 0, 1, 2, 3, 4, 5, 6, 7+ -->
+
+          <!-- 2. Mana Base & Land Profile -->
+          <div class="stats-section">
+            <div class="stats-section-title">
+              <span>Mana Base Profile</span>
+              <span class="stats-section-subtitle">Land Speed &amp; Ramp Sources</span>
+            </div>
+            <div class="analytics-metric-pills-grid" id="stats-land-profile"></div>
+          </div>
+
+          <!-- 3. Opening Hand Land Probabilities (Hypergeometric) -->
+          <div class="stats-section">
+            <div class="stats-section-title">
+              <span>Opening 7-Card Hand Land Odds</span>
+              <span class="stats-highlight-pill" id="stats-keepable-pill">Keepable (2-4): --%</span>
+            </div>
+            <div class="odds-histogram" id="stats-opening-hand-lands"></div>
+          </div>
+
+          <!-- 4. On-Curve Hit Odds & Custom Card Draw Calculator -->
+          <div class="stats-section">
+            <div class="stats-section-title">
+              <div>
+                <span>Turn-by-Turn Probabilities</span>
+                <span class="stats-section-subtitle">Exact Hypergeometric Distribution</span>
+              </div>
+              <div class="analytics-mini-toggle" id="deck-odds-turn-order">
+                <button type="button" class="analytics-mini-btn active" data-order="play">On Play</button>
+                <button type="button" class="analytics-mini-btn" data-order="draw">On Draw</button>
+              </div>
+            </div>
+            <div class="odds-matrix-grid" id="stats-turn-odds"></div>
+
+            <div class="card-odds-lookup-box">
+              <div class="card-odds-lookup-header">
+                <span style="font-size: 0.78rem; font-weight: 700;">Card / Role Draw Odds</span>
+                <select class="m3-input" id="stats-card-odds-select" style="height: 30px; padding: 0 8px; font-size: 0.75rem; max-width: 240px;">
+                  <option value="">Select a card or role...</option>
+                </select>
+              </div>
+              <div class="card-odds-lookup-results" id="stats-card-odds-output"></div>
+            </div>
           </div>
         </div>
 
-        <!-- 2. Mana Symbols & Colors (using Andrew Gioia's Mana Font) -->
-        <div class="stats-section">
-          <div class="stats-section-title">
-            <span>Color Breakdown & Mana Pips</span>
-            <span style="font-size: 0.75rem; color: var(--md-sys-color-on-surface-variant);">Pips in Casting Costs</span>
+        <!-- TAB 3: ROLES & VALUE -->
+        <div class="analytics-tab-panel" id="deck-analytics-panel-strategy">
+          <!-- 1. Deck Roles & Packages -->
+          <div class="stats-section">
+            <div class="stats-section-title">
+              <span>Deck Roles &amp; Packages</span>
+              <span class="stats-section-subtitle">Functional Categories</span>
+            </div>
+            <div class="type-distribution-grid" id="stats-roles-grid"></div>
           </div>
-          <div class="color-pips-breakdown" id="stats-color-pips">
-            <!-- Dynamic pip bars: W, U, B, R, G, C -->
+
+          <!-- 2. Keywords & Mechanics Synergy -->
+          <div class="stats-section">
+            <div class="stats-section-title">
+              <span>Keywords &amp; Tribal Synergies</span>
+              <span class="stats-section-subtitle">Recurring Mechanics &amp; Subtypes</span>
+            </div>
+            <div class="analytics-chips-cloud" id="stats-keywords-cloud"></div>
+          </div>
+
+          <!-- 3. Price Tier Distribution -->
+          <div class="stats-section">
+            <div class="stats-section-title">
+              <span>Price Tiers</span>
+              <span class="stats-section-subtitle" id="stats-price-concentration">Budget vs. High-End</span>
+            </div>
+            <div class="type-distribution-grid" id="stats-price-tiers"></div>
+          </div>
+
+          <!-- 4. Top 5 Most Valuable Cards -->
+          <div class="stats-section">
+            <div class="stats-section-title">
+              <span>Most Valuable Cards</span>
+              <span class="stats-section-subtitle">Tap card to inspect</span>
+            </div>
+            <div class="analytics-top-cards-list" id="stats-top-cards"></div>
+          </div>
+
+          <!-- 5. Saltiest Cards & Physical Binder Sources -->
+          <div class="analytics-two-col-sections">
+            <div class="stats-section">
+              <div class="stats-section-title">
+                <span>Physical Binder Sources</span>
+                <span class="stats-section-subtitle">Checked-out copies</span>
+              </div>
+              <div id="stats-binder-sources"></div>
+            </div>
+            <div class="stats-section">
+              <div class="stats-section-title">
+                <span>Saltiest Cards</span>
+                <span class="stats-section-subtitle">EDHREC Score (0-4)</span>
+              </div>
+              <div id="stats-saltiest-cards"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Binder & Collection Analytics Modal -->
+  <div class="m3-bottom-sheet-scrim" id="binder-stats-sheet-scrim">
+    <div class="m3-bottom-sheet binder-stats-sheet-modal analytics-sheet-modal">
+      <div class="m3-drag-handle"></div>
+      <div class="m3-sheet-header analytics-sheet-header">
+        <div style="display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1;">
+          <span class="binder-color-dot" id="bstats-accent-dot" style="background: var(--md-sys-color-primary);"></span>
+          <span class="m3-sheet-title" id="binder-stats-title" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Binder Analytics</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 6px; flex-shrink: 0;">
+          <select class="m3-input" id="binder-stats-container-select" title="Switch Binder / Collection Scope" style="height: 32px; padding: 0 8px; font-size: 0.76rem; font-weight: 600; max-width: 180px;">
+            <option value="all">All Binders &amp; Boxes</option>
+          </select>
+          <button class="m3-icon-btn" id="btn-close-binder-stats" aria-label="Close Binder Analytics">&times;</button>
+        </div>
+      </div>
+
+      <!-- Binder Analytics Tabs -->
+      <div class="analytics-tabs-bar" id="binder-analytics-tabs" role="tablist">
+        <button type="button" class="analytics-tab-btn active" data-tab="overview" role="tab" aria-selected="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          <span>Overview</span>
+        </button>
+        <button type="button" class="analytics-tab-btn" data-tab="value" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+          <span>Value &amp; Sets</span>
+        </button>
+        <button type="button" class="analytics-tab-btn" data-tab="inventory" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+          <span>Inventory &amp; Health</span>
+        </button>
+      </div>
+
+      <div class="m3-sheet-body analytics-sheet-body">
+        <!-- BINDER TAB 1: OVERVIEW -->
+        <div class="analytics-tab-panel active" id="binder-analytics-panel-overview">
+          <div class="stats-summary-grid stats-summary-grid-6">
+            <div class="stat-summary-card">
+              <span class="stat-label">Total Copies</span>
+              <span class="stat-val" id="bstat-total-copies">0</span>
+              <span class="stat-sub" id="bstat-unique-cards">0 Unique Printings</span>
+            </div>
+            <div class="stat-summary-card">
+              <span class="stat-label">Binder Value</span>
+              <span class="stat-val" style="color: var(--md-sys-color-tertiary);" id="bstat-binder-value">$0.00</span>
+              <span class="stat-sub" id="bstat-total-owned-val">Avg $0.00 / card</span>
+            </div>
+            <div class="stat-summary-card">
+              <span class="stat-label">Foil Copies</span>
+              <span class="stat-val" style="color: #f8be43;" id="bstat-foil-count">0</span>
+              <span class="stat-sub" id="bstat-foil-val">0% of container</span>
+            </div>
+            <div class="stat-summary-card">
+              <span class="stat-label" id="bstat-capacity-label">Pages &amp; Fill</span>
+              <span class="stat-val" id="bstat-capacity-val">1 Pg</span>
+              <span class="stat-sub" id="bstat-capacity-sub">0 / 9 Pockets</span>
+            </div>
+            <div class="stat-summary-card">
+              <span class="stat-label">In Decks</span>
+              <span class="stat-val" style="color: #ffb74d;" id="bstat-utilization-pct">0%</span>
+              <span class="stat-sub" id="bstat-utilization-sub">0 copies checked out</span>
+            </div>
+            <div class="stat-summary-card">
+              <span class="stat-label">Notable Cards</span>
+              <span class="stat-val" style="color: #ce93d8;" id="bstat-special-count">0</span>
+              <span class="stat-sub" id="bstat-special-sub">Reserved / Game Changers</span>
+            </div>
+          </div>
+
+          <!-- Container Share or Multi-Binder Comparison -->
+          <div class="stats-section" id="bstats-comparison-section">
+            <div class="stats-section-title">
+              <span id="bstats-container-comparison-title">Collection Share</span>
+              <span class="stats-section-subtitle" id="bstats-container-comparison-sub">Value &amp; Copy Distribution</span>
+            </div>
+            <div id="bstats-container-comparison"></div>
+          </div>
+
+          <!-- Color Distribution Donut + Bars -->
+          <div class="stats-section">
+            <div class="stats-section-title">
+              <span>Color Distribution</span>
+              <span class="stats-section-subtitle">Copies &amp; Value by Color</span>
+            </div>
+            <div class="analytics-donut-layout">
+              <div class="analytics-donut-wrap" id="bstats-color-donut"></div>
+              <div class="color-pips-breakdown" id="bstats-color-bars" style="flex: 1; min-width: 0;"></div>
+            </div>
+          </div>
+
+          <!-- Card Types -->
+          <div class="stats-section">
+            <div class="stats-section-title">
+              <span>Card Types</span>
+              <span class="stats-section-subtitle">Container Composition</span>
+            </div>
+            <div class="type-distribution-grid" id="bstats-type-grid"></div>
+          </div>
+
+          <!-- Rarity Breakdown -->
+          <div class="stats-section">
+            <div class="stats-section-title">
+              <span>Rarity Breakdown</span>
+              <span class="stats-section-subtitle">Copies &amp; Dollar Share</span>
+            </div>
+            <div class="rarity-badges-row" id="bstats-rarity-row"></div>
           </div>
         </div>
 
-        <!-- 3. Card Types Breakdown -->
-        <div class="stats-section">
-          <div class="stats-section-title">
-            <span>Card Types</span>
-            <span style="font-size: 0.75rem; color: var(--md-sys-color-on-surface-variant);">Composition</span>
+        <!-- BINDER TAB 2: VALUE & SETS -->
+        <div class="analytics-tab-panel" id="binder-analytics-panel-value">
+          <!-- Price Tiers & Value Concentration -->
+          <div class="stats-section">
+            <div class="stats-section-title">
+              <span>Price Tiers &amp; Concentration</span>
+              <span class="stats-highlight-pill" id="bstats-concentration-badge">Top 5: --% of Value</span>
+            </div>
+            <div class="type-distribution-grid" id="bstats-price-tiers"></div>
           </div>
-          <div class="type-distribution-grid" id="stats-type-grid">
-            <!-- Dynamic type rows: Creatures, Instants, Sorceries, Artifacts, Lands, etc. -->
+
+          <!-- Crown Jewels: Top 5 Most Valuable Cards -->
+          <div class="stats-section">
+            <div class="stats-section-title">
+              <span>Crown Jewels (Top Valuable Cards)</span>
+              <span class="stats-section-subtitle">Tap card to inspect</span>
+            </div>
+            <div class="analytics-top-cards-list" id="bstats-top-cards"></div>
+          </div>
+
+          <!-- Set / Expansion Distribution -->
+          <div class="stats-section">
+            <div class="stats-section-title">
+              <span>Sets &amp; Expansions</span>
+              <span class="stats-section-subtitle" id="bstats-sets-count-sub">0 Sets Represented</span>
+            </div>
+            <div class="type-distribution-grid" id="bstats-sets-grid"></div>
+          </div>
+
+          <!-- Top Artists -->
+          <div class="stats-section">
+            <div class="stats-section-title">
+              <span>Featured Artists</span>
+              <span class="stats-section-subtitle">Most represented illustrators</span>
+            </div>
+            <div class="analytics-chips-cloud" id="bstats-artists-cloud"></div>
           </div>
         </div>
 
-        <!-- 4. Rarity Distribution -->
-        <div class="stats-section">
-          <div class="stats-section-title">
-            <span>Rarity Distribution</span>
+        <!-- BINDER TAB 3: INVENTORY & HEALTH -->
+        <div class="analytics-tab-panel" id="binder-analytics-panel-inventory">
+          <!-- Physical Location: In Binder vs Checked Out -->
+          <div class="stats-section">
+            <div class="stats-section-title">
+              <span>Physical Status</span>
+              <span class="stats-section-subtitle">In Binder vs. Checked Out to Decks</span>
+            </div>
+            <div id="bstats-availability-bar"></div>
+            <div id="bstats-checked-out-list" style="margin-top: 6px;"></div>
           </div>
-          <div class="rarity-badges-row" id="stats-rarity-row">
-            <!-- Mythic, Rare, Uncommon, Common -->
+
+          <!-- Card Conditions -->
+          <div class="stats-section">
+            <div class="stats-section-title">
+              <span>Condition Breakdown</span>
+              <span class="stats-section-subtitle">Grading Distribution</span>
+            </div>
+            <div class="type-distribution-grid" id="bstats-condition-grid"></div>
+          </div>
+
+          <!-- Playset Completion & Duplicates -->
+          <div class="stats-section">
+            <div class="stats-section-title">
+              <span>Playset &amp; Duplicate Analysis</span>
+              <span class="stats-section-subtitle">Unique Cards by Copy Count</span>
+            </div>
+            <div class="analytics-metric-pills-grid" id="bstats-playset-grid"></div>
+          </div>
+
+          <!-- Finish, Special Attributes & Trade Readiness -->
+          <div class="stats-section">
+            <div class="stats-section-title">
+              <span>Attributes &amp; Trade Readiness</span>
+              <span class="stats-section-subtitle">Finishes, Promos &amp; Trade Pool</span>
+            </div>
+            <div class="analytics-chips-cloud" id="bstats-attributes-row"></div>
+            <div class="bstats-trade-box" id="bstats-trade-summary"></div>
           </div>
         </div>
-
       </div>
     </div>
   </div>
@@ -2721,20 +3195,22 @@
   <script src="cards-data.js?v=46"></script>
   <script src="js/precons-data.js?v=45"></script>
   <script src="js/sets-data.js?v=45"></script>
-  <script src="js/state.js?v=55"></script>
+  <script src="js/state.js?v=56"></script>
   <script src="js/scryfall-images.js?v=45"></script>
   <script src="js/inspector.js?v=46"></script>
-  <script src="js/binder-overview.js?v=48"></script>
-  <script src="js/collection.js?v=49"></script>
+  <script src="js/home.js?v=1"></script>
+  <script src="js/binder-overview.js?v=50"></script>
+  <script src="js/binder-stats.js?v=3"></script>
+  <script src="js/collection.js?v=50"></script>
   <script src="js/search.js?v=51"></script>
-  <script src="js/deck-overview.js?v=56"></script>
+  <script src="js/deck-overview.js?v=58"></script>
   <script src="js/deck-list.js?v=58"></script>
   <script src="js/deck-arena.js?v=60"></script>
   <script src="js/deck-quickadd.js?v=55"></script>
-  <script src="js/deck-stats.js?v=49"></script>
+  <script src="js/deck-stats.js?v=51"></script>
   <script src="js/precons.js?v=48"></script>
   <script src="js/sets.js?v=48"></script>
-  <script src="js/main.js?v=50"></script>
+  <script src="js/main.js?v=51"></script>
   <script src="js/deck-legality.js?v=48"></script>
   <script src="js/financial-trading.js?v=48"></script>
   <script src="js/powersync-offline.js?v=55"></script>

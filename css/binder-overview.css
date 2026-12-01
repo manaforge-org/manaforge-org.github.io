@@ -520,6 +520,20 @@
 }
 
 /* Responsive adjustments */
+.mobile-mode .binder-viewer-actions-group,
+.flutter-screen-wrapper.mobile-mode .binder-viewer-actions-group {
+  flex-wrap: wrap !important;
+  margin-left: 0 !important;
+  gap: 6px !important;
+  width: 100%;
+}
+
+.mobile-mode .binders-header-top-row,
+.flutter-screen-wrapper.mobile-mode .binders-header-top-row {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 @media (max-width: 600px) {
   .binders-overview-screen {
     padding: 12px;
@@ -529,6 +543,16 @@
   }
   .binder-viewer-header {
     flex-wrap: wrap;
+  }
+  .binder-viewer-actions-group {
+    flex-wrap: wrap !important;
+    margin-left: 0 !important;
+    gap: 6px !important;
+    width: 100%;
+  }
+  .binders-header-top-row {
+    flex-wrap: wrap;
+    gap: 8px;
   }
 }
 

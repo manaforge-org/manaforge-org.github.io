@@ -301,10 +301,14 @@ document.addEventListener('DOMContentLoaded', () => {
       // Quick Stats
       cardEl.querySelector('.btn-quick-stats')?.addEventListener('click', (e) => {
         e.stopPropagation();
-        openDeckWorkspace(deck.id);
-        const btnOpenStats = document.getElementById('btn-open-deck-stats');
-        if (btnOpenStats) {
-          btnOpenStats.click();
+        if (window.openDeckStatsModal) {
+          window.openDeckStatsModal(deck);
+        } else {
+          openDeckWorkspace(deck.id);
+          const btnOpenStats = document.getElementById('btn-open-deck-stats');
+          if (btnOpenStats) {
+            btnOpenStats.click();
+          }
         }
       });
 

@@ -355,7 +355,7 @@ body.standalone-mode .flutter-screen-wrapper.mobile-mode .mobile-status-bar,
   display: flex;
   align-items: center;
   justify-content: space-around;
-  padding: 0 12px;
+  padding: 0 6px;
   flex-shrink: 0;
   z-index: 50;
 }
@@ -373,11 +373,12 @@ body.standalone-mode .flutter-screen-wrapper.mobile-mode .mobile-status-bar,
   border: none;
   cursor: pointer;
   flex: 1;
+  min-width: 0;
 }
 
 .nav-bar-icon-pill {
-  width: 64px;
-  height: 32px;
+  width: 54px;
+  height: 30px;
   border-radius: var(--md-shape-corner-full);
   display: flex;
   align-items: center;
@@ -396,9 +397,10 @@ body.standalone-mode .flutter-screen-wrapper.mobile-mode .mobile-status-bar,
 }
 
 .nav-bar-label {
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-weight: 500;
   color: var(--md-sys-color-on-surface-variant);
+  white-space: nowrap;
 }
 
 .nav-bar-destination.active .nav-bar-label {
@@ -765,7 +767,7 @@ body.mobile-mode.landscape-mode .flutter-app-bar {
 /* Hide top App Bar in Deck Workspace detail view (Deck Header replaces it) */
 body.deck-workspace-active .flutter-app-bar,
 .flutter-app-scaffold.deck-workspace-active .flutter-app-bar,
-.flutter-app-scaffold:has(#deck-screen-workspace:not([style*="display: none"])) .flutter-app-bar {
+.flutter-app-scaffold:has(#view-deckbuilder.active #deck-screen-workspace:not([style*="display: none"])) .flutter-app-bar {
   display: none !important;
 }
 
@@ -814,9 +816,9 @@ body.mobile-mode.landscape-mode .nav-bar-label {
 /* Completely hide Flutter Bottom Navigation in Deck Workspace mode on mobile */
 .flutter-screen-wrapper.mobile-mode.landscape-mode.deck-workspace-active .flutter-bottom-nav,
 .flutter-screen-wrapper.mobile-mode.landscape-mode .flutter-app-scaffold.deck-workspace-active .flutter-bottom-nav,
-.flutter-screen-wrapper.mobile-mode.landscape-mode .flutter-app-scaffold:has(#deck-screen-workspace:not([style*="display: none"])) .flutter-bottom-nav,
+.flutter-screen-wrapper.mobile-mode.landscape-mode .flutter-app-scaffold:has(#view-deckbuilder.active #deck-screen-workspace:not([style*="display: none"])) .flutter-bottom-nav,
 body.mobile-mode.landscape-mode.deck-workspace-active .flutter-bottom-nav,
-body.mobile-mode.landscape-mode .flutter-app-scaffold:has(#deck-screen-workspace:not([style*="display: none"])) .flutter-bottom-nav,
+body.mobile-mode.landscape-mode .flutter-app-scaffold:has(#view-deckbuilder.active #deck-screen-workspace:not([style*="display: none"])) .flutter-bottom-nav,
 body.deck-workspace-active .flutter-screen-wrapper.mobile-mode.landscape-mode .flutter-bottom-nav {
   display: none !important;
 }
@@ -824,7 +826,7 @@ body.deck-workspace-active .flutter-screen-wrapper.mobile-mode.landscape-mode .f
 @media (orientation: landscape) and (max-height: 550px) {
   body.deck-workspace-active .flutter-bottom-nav,
   .flutter-app-scaffold.deck-workspace-active .flutter-bottom-nav,
-  .flutter-app-scaffold:has(#deck-screen-workspace:not([style*="display: none"])) .flutter-bottom-nav {
+  .flutter-app-scaffold:has(#view-deckbuilder.active #deck-screen-workspace:not([style*="display: none"])) .flutter-bottom-nav {
     display: none !important;
   }
 }
