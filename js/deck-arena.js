@@ -695,15 +695,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const targetEntry = existing || deck.cards[deck.cards.length - 1];
     const lastSlot = targetEntry && targetEntry.physicalSlots ? targetEntry.physicalSlots[targetEntry.physicalSlots.length - 1] : null;
     if (lastSlot && !lastSlot.isUnlinked) {
-      showToast(`Added 1x ${cardName} (Checked out from ${lastSlot.binderName || 'Binder'})`);
+      showToast(`Moved 1x ${cardName} from ${lastSlot.binderName || 'Binder'} to deck`);
     } else {
-      showToast(`Added 1x ${cardName} as Proxy (No copies in binders)`);
+      showToast(`Added 1x ${cardName} as Proxy (no physical copies in binders)`);
     }
 
-    renderDeckBuilder();
-    if (window.renderCollection) window.renderCollection();
-    if (window.renderBindersOverview) window.renderBindersOverview();
-    if (window.renderDecksOverview) window.renderDecksOverview();
+    if (window.refreshAllCollectionViews) {
+      window.refreshAllCollectionViews();
+    } else {
+      renderDeckBuilder();
+      if (window.renderCollection) window.renderCollection();
+      if (window.renderBindersOverview) window.renderBindersOverview();
+      if (window.renderDecksOverview) window.renderDecksOverview();
+    }
   }
 
   function removeCardFromActiveDeck(cardId, isSideboard = false) {
@@ -723,6 +727,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (idx !== -1) {
       const removedCard = deck.cards[idx];
       const zoneId = state.deckGrouping === 'custom' ? removedCard.customGroupId : removedCard.pileId;
+      const releaseInfo = window.releaseDeckCardSlots
+        ? window.releaseDeckCardSlots(removedCard, 1)
+        : { releasedBinders: [], releasedProxies: 0 };
+
       if (removedCard.count > 1) {
         removedCard.count--;
         if (window.ensureDeckCardPhysicalSlots) {
@@ -734,11 +742,21 @@ document.addEventListener('DOMContentLoaded', () => {
           compactZoneCards(zoneId);
         }
       }
-      showToast(`Returned 1x ${targetName} to ${targetCard?.binder || 'Binder'}`);
-      renderDeckBuilder();
-      if (window.renderCollection) window.renderCollection();
-      if (window.renderBindersOverview) window.renderBindersOverview();
-      if (window.renderDecksOverview) window.renderDecksOverview();
+
+      if (releaseInfo.releasedBinders.length > 0) {
+        showToast(`Returned 1x ${targetName} to ${releaseInfo.releasedBinders[0]}`);
+      } else {
+        showToast(`Removed 1x ${targetName} proxy from deck`);
+      }
+
+      if (window.refreshAllCollectionViews) {
+        window.refreshAllCollectionViews();
+      } else {
+        renderDeckBuilder();
+        if (window.renderCollection) window.renderCollection();
+        if (window.renderBindersOverview) window.renderBindersOverview();
+        if (window.renderDecksOverview) window.renderDecksOverview();
+      }
     }
   }
 
@@ -1141,7 +1159,17 @@ document.addEventListener('DOMContentLoaded', () => {
         if (window.ensureDeckCardPhysicalSlots) {
           window.ensureDeckCardPhysicalSlots(dc, deck);
         }
-        renderDeckBuilder();
+        const lastSlot = dc.physicalSlots ? dc.physicalSlots[dc.physicalSlots.length - 1] : null;
+        if (lastSlot && !lastSlot.isUnlinked) {
+          showToast(`Moved 1x ${card.name} from ${lastSlot.binderName || 'Binder'} to deck`);
+        } else {
+          showToast(`Added 1x ${card.name} as Proxy (no physical copies in binders)`);
+        }
+        if (window.refreshAllCollectionViews) {
+          window.refreshAllCollectionViews();
+        } else {
+          renderDeckBuilder();
+        }
       });
 
       const btnSplit = cardEl.querySelector('.btn-arena-split');
@@ -1152,6 +1180,7 @@ document.addEventListener('DOMContentLoaded', () => {
             setActiveTopCard(cardEl, dc);
             return;
           }
+          const movedSlot = (dc.physicalSlots && dc.physicalSlots.length > 0) ? dc.physicalSlots.pop() : null;
           dc.count--;
           if (window.ensureDeckCardPhysicalSlots) {
             window.ensureDeckCardPhysicalSlots(dc, deck);
@@ -1170,7 +1199,7 @@ document.addEventListener('DOMContentLoaded', () => {
             pileId: dc.pileId,
             position: { x: posX, y: posY },
             zIndex: (dc.zIndex || 10) + 1,
-            physicalSlots: []
+            physicalSlots: movedSlot ? [{ ...movedSlot, slotIndex: 1 }] : []
           };
           if (window.ensureDeckCardPhysicalSlots) {
             window.ensureDeckCardPhysicalSlots(splitEntry, deck);
@@ -1424,8 +1453,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (mergeTarget) {
               mergeTarget.count += dc.count;
+              if (dc.physicalSlots && dc.physicalSlots.length > 0) {
+                mergeTarget.physicalSlots = (mergeTarget.physicalSlots || []).concat(dc.physicalSlots);
+              }
               const dcIdx = deck.cards.indexOf(dc);
               if (dcIdx !== -1) deck.cards.splice(dcIdx, 1);
+              if (window.ensureDeckCardPhysicalSlots) {
+                window.ensureDeckCardPhysicalSlots(mergeTarget, deck);
+              }
 
               if (oldZoneId) {
                 compactZoneCards(oldZoneId);

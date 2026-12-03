@@ -147,16 +147,23 @@
     (window.SAMPLE_CARDS || []).forEach(c => sampleCardMap.set(c.id, c));
 
     deck.cards.forEach(deckCard => {
-      const cardRef = sampleCardMap.get(deckCard.cardId || deckCard.id) || deckCard;
+      const cardRef = sampleCardMap.get(deckCard.cardId || deckCard.id) || (window.state?.cards?.find(c => c.id === (deckCard.cardId || deckCard.id))) || deckCard;
       const countNeeded = deckCard.count || 1;
       totalDeckCards += countNeeded;
 
-      const physicalOwned = cardRef.owned !== undefined ? cardRef.owned : 0;
-      const availableOwned = Math.min(countNeeded, physicalOwned);
+      // Enforce strict physical exclusivity: count physical copies linked to THIS deck's slots
+      let availableOwned = 0;
+      if (window.ensureDeckCardPhysicalSlots) {
+        const slots = window.ensureDeckCardPhysicalSlots(deckCard, deck);
+        availableOwned = slots.filter(s => !s.isUnlinked).length;
+      } else {
+        const physicalOwned = cardRef.owned !== undefined ? cardRef.owned : 0;
+        availableOwned = Math.min(countNeeded, physicalOwned);
+      }
       ownedCount += availableOwned;
 
-      if (countNeeded > physicalOwned) {
-        const missingQty = countNeeded - physicalOwned;
+      if (countNeeded > availableOwned) {
+        const missingQty = countNeeded - availableOwned;
         const unitPrice = cardRef.price_usd || 1.50;
         const totalCardCost = missingQty * unitPrice;
         estCostUSD += totalCardCost;
@@ -166,7 +173,7 @@
           name: cardRef.name || deckCard.name,
           missingQty,
           countNeeded,
-          ownedQty: physicalOwned,
+          ownedQty: availableOwned,
           unitPrice,
           totalCost: totalCardCost,
           setCode: (cardRef.set_code || 'SET').toUpperCase(),

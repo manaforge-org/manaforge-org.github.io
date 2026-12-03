@@ -391,8 +391,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (state.activeDeckId === deck.id) {
       state.activeDeckId = state.decks[0].id;
     }
-    showToast(`Deck "${deck.name}" deleted`);
-    renderDecksOverview();
+    showToast(`Deck "${deck.name}" deleted (physical cards returned to binders)`);
+    if (window.refreshAllCollectionViews) {
+      window.refreshAllCollectionViews();
+    } else {
+      renderDecksOverview();
+      if (window.renderCollection) window.renderCollection();
+      if (window.renderBindersOverview) window.renderBindersOverview();
+    }
   }
 
   // ============================================================
@@ -547,11 +553,16 @@ document.addEventListener('DOMContentLoaded', () => {
       return cName.toLowerCase() === cardName.toLowerCase();
     });
 
+    let targetEntry = null;
+    let prevSlotLen = 0;
+
     if (existing) {
+      prevSlotLen = (existing.physicalSlots || []).length;
       existing.count = (existing.count || 1) + countToAdd;
       if (window.ensureDeckCardPhysicalSlots) {
         window.ensureDeckCardPhysicalSlots(existing, deck);
       }
+      targetEntry = existing;
     } else {
       let targetPile = isSideboard ? 'pile_sideboard' : 'pile_main';
       if (deck.piles && deck.piles.length > 0) {
@@ -575,15 +586,25 @@ document.addEventListener('DOMContentLoaded', () => {
         window.ensureDeckCardPhysicalSlots(newEntry, deck);
       }
       deck.cards.push(newEntry);
+      targetEntry = newEntry;
     }
 
-    if (state.deckScreenMode === 'workspace' && state.activeDeckId === deckId) {
-      if (window.renderDeckBuilder) window.renderDeckBuilder();
+    const newSlots = (targetEntry && targetEntry.physicalSlots) ? targetEntry.physicalSlots.slice(prevSlotLen) : [];
+    const movedSlots = newSlots.filter(s => !s.isUnlinked);
+    const proxySlotsCount = newSlots.length - movedSlots.length;
+    const sourceBinders = Array.from(new Set(movedSlots.map(s => s.binderName || 'Binder')));
+
+    if (window.refreshAllCollectionViews) {
+      window.refreshAllCollectionViews();
+    } else {
+      if (state.deckScreenMode === 'workspace' && state.activeDeckId === deckId) {
+        if (window.renderDeckBuilder) window.renderDeckBuilder();
+      }
+      if (window.renderDecksOverview) window.renderDecksOverview();
+      if (window.renderCollection) window.renderCollection();
+      if (window.renderBindersOverview) window.renderBindersOverview();
     }
-    if (window.renderDecksOverview) window.renderDecksOverview();
-    if (window.renderCollection) window.renderCollection();
-    if (window.renderBindersOverview) window.renderBindersOverview();
-    return deck;
+    return { deck, movedCount: movedSlots.length, proxyCount: proxySlotsCount, sourceBinders };
   }
 
   function openChooseDeckModal(cardOrId, options = {}) {
@@ -735,10 +756,17 @@ document.addEventListener('DOMContentLoaded', () => {
   function executeAddCardToDeck(deck) {
     if (!activeTargetCard || !deck) return;
     const isSideboard = (activeTargetBoard === 'side');
-    addCardToDeck(deck.id, activeTargetCard.id, { isSideboard, count: activeTargetQty });
+    const result = addCardToDeck(deck.id, activeTargetCard.id, { isSideboard, count: activeTargetQty });
     playCardDropSound();
-    const qtyText = activeTargetQty > 1 ? `${activeTargetQty}x ` : '';
-    showToast(`Added ${qtyText}${activeTargetCard.name} to "${deck.name}" (${isSideboard ? 'Sideboard' : 'Mainboard'})`);
+    const boardLabel = isSideboard ? 'Sideboard' : 'Mainboard';
+    if (result && result.movedCount > 0 && result.proxyCount === 0) {
+      showToast(`Moved ${result.movedCount}x ${activeTargetCard.name} from ${result.sourceBinders.join(', ')} to "${deck.name}" (${boardLabel})`);
+    } else if (result && result.movedCount > 0 && result.proxyCount > 0) {
+      showToast(`Moved ${result.movedCount}x from ${result.sourceBinders.join(', ')} + ${result.proxyCount}x proxy to "${deck.name}"`);
+    } else {
+      const qtyText = activeTargetQty > 1 ? `${activeTargetQty}x ` : '';
+      showToast(`Added ${qtyText}${activeTargetCard.name} as Proxy to "${deck.name}" (no physical copies in binders)`);
+    }
     closeChooseDeckModal();
   }
 

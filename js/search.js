@@ -2157,6 +2157,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const bTarget = c.binderName.toLowerCase();
         const cBinder = (card.binder || card.binderId || '').toLowerCase();
         if (cBinder !== bTarget) return false;
+        const b = window.getCardPhysicalBreakdown ? window.getCardPhysicalBreakdown(card.id) : null;
+        if (b ? b.inBinderCount <= 0 : ((card.owned || 0) <= 0)) return false;
       }
       if (c.isSigned && !card.is_signed) return false;
       if (c.isAltered && !card.is_altered) return false;

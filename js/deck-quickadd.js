@@ -70,6 +70,19 @@ document.addEventListener('DOMContentLoaded', () => {
       const liveImg = window.Scryfall ? window.Scryfall.getLiveImageUrl(card) : (card.image_url || 'logo.svg');
       const initialSrc = window.Scryfall ? window.Scryfall.getInitialSrc(card) : (card.image_url || 'logo.svg');
 
+      const phys = window.getCardPhysicalBreakdown ? window.getCardPhysicalBreakdown(card.id) : null;
+      const inBinderCount = phys ? phys.inBinderCount : (card.owned || 0);
+      const inDecksCount = phys ? phys.inDecksCount : 0;
+
+      let storageBadgeHtml = '';
+      if (inBinderCount > 0) {
+        storageBadgeHtml = `<span class="coll-badge owned">${inBinderCount}x in ${card.binder || 'Binder'}</span>`;
+      } else if (inDecksCount > 0) {
+        storageBadgeHtml = `<span class="coll-badge missing" style="color: #ffb74d; border-color: rgba(255,183,77,0.4);">0 in binders (${inDecksCount}x in decks)</span>`;
+      } else {
+        storageBadgeHtml = `<span class="coll-badge missing">0 owned</span>`;
+      }
+
       tile.innerHTML = `
         <img class="quick-add-card-thumb scryfall-card-img" src="${initialSrc}" data-scryfall-src="${liveImg}" data-fallback="${card.image_url || 'logo.svg'}" alt="${card.name}" loading="lazy" onerror="if(window.Scryfall) window.Scryfall.handleError(this); else this.src='logo.svg';">
         <div class="quick-add-card-info">
@@ -82,9 +95,8 @@ document.addEventListener('DOMContentLoaded', () => {
             <span style="color: var(--md-sys-color-tertiary); font-weight: 700;">$${(card.price_usd || 0).toFixed(2)}</span>
           </div>
           <div class="tile-coll-badges" style="margin-top: 3px;">
-            <span class="coll-badge owned">${card.owned || 0}x owned</span>
+            ${storageBadgeHtml}
             <span class="coll-badge cond">${card.condition || 'NM'}</span>
-            ${card.binder ? `<span class="coll-badge binder">${card.binder}</span>` : ''}
           </div>
           ${inDeckCount > 0 ? `<div style="margin-top: 3px;"><span class="quick-add-in-deck-badge">${inDeckCount}x in deck</span></div>` : ''}
         </div>
@@ -198,13 +210,11 @@ document.addEventListener('DOMContentLoaded', () => {
             window.addCardToActiveDeck(card.id, null, { x: dropX, y: dropY });
           }
           if (window.triggerHaptic) window.triggerHaptic('medium');
-          showToast(`Placed ${card.name} on board`);
         } else if (targetUnder.closest('#deck-list-view')) {
           if (window.addCardToActiveDeck) {
             window.addCardToActiveDeck(card.id);
           }
           if (window.triggerHaptic) window.triggerHaptic('medium');
-          showToast(`Added ${card.name} to deck`);
         }
       });
 
@@ -242,8 +252,6 @@ document.addEventListener('DOMContentLoaded', () => {
       if (window.addCardToActiveDeck) {
         window.addCardToActiveDeck(cardId, null, { x: dropX, y: dropY });
       }
-      const c = state.cards.find(x => x.id === cardId);
-      showToast(`Placed ${c ? c.name : 'card'} on board`);
     });
   }
 
@@ -260,8 +268,6 @@ document.addEventListener('DOMContentLoaded', () => {
       if (window.addCardToActiveDeck) {
         window.addCardToActiveDeck(cardId);
       }
-      const c = state.cards.find(x => x.id === cardId);
-      showToast(`Added ${c ? c.name : 'card'} to deck`);
     });
   }
 

@@ -271,13 +271,39 @@ document.addEventListener('DOMContentLoaded', () => {
 
         tile.querySelector('.btn-plus').addEventListener('click', () => {
           dc.count++;
-          if (window.renderDeckBuilder) window.renderDeckBuilder();
+          if (window.ensureDeckCardPhysicalSlots) {
+            window.ensureDeckCardPhysicalSlots(dc, deck);
+          }
+          const lastSlot = dc.physicalSlots ? dc.physicalSlots[dc.physicalSlots.length - 1] : null;
+          if (lastSlot && !lastSlot.isUnlinked) {
+            showToast(`Moved 1x ${card.name} from ${lastSlot.binderName || 'Binder'} to deck`);
+          } else {
+            showToast(`Added 1x ${card.name} as Proxy (no physical copies in binders)`);
+          }
+          if (window.refreshAllCollectionViews) {
+            window.refreshAllCollectionViews();
+          } else if (window.renderDeckBuilder) {
+            window.renderDeckBuilder();
+          }
         });
 
         tile.querySelector('.btn-remove-row').addEventListener('click', () => {
+          const releaseInfo = window.releaseDeckCardSlots
+            ? window.releaseDeckCardSlots(dc, dc.count || 1)
+            : { releasedBinders: [], releasedProxies: 0 };
           const idx = deck.cards.indexOf(dc);
           if (idx !== -1) deck.cards.splice(idx, 1);
-          if (window.renderDeckBuilder) window.renderDeckBuilder();
+          if (releaseInfo.releasedBinders.length > 0) {
+            const uniqueBinders = Array.from(new Set(releaseInfo.releasedBinders)).join(', ');
+            showToast(`Returned ${releaseInfo.releasedBinders.length}x ${card.name} to ${uniqueBinders}`);
+          } else {
+            showToast(`Removed ${card.name} from deck`);
+          }
+          if (window.refreshAllCollectionViews) {
+            window.refreshAllCollectionViews();
+          } else if (window.renderDeckBuilder) {
+            window.renderDeckBuilder();
+          }
         });
 
         tile.querySelector('.m3-tile-content').addEventListener('click', () => {

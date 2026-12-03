@@ -1208,9 +1208,25 @@ function ensureDeckCardPhysicalSlots(deckCard, deck) {
 
   const neededCount = deckCard.count || 1;
 
-  // Trim if count decreased (returning released physical copies to binder)
+  // Trim if count decreased (prefer removing unlinked proxies before releasing real physical copies back to binders)
   if (deckCard.physicalSlots.length > neededCount) {
-    deckCard.physicalSlots = deckCard.physicalSlots.slice(0, neededCount);
+    let toRemove = deckCard.physicalSlots.length - neededCount;
+    while (toRemove > 0 && deckCard.physicalSlots.length > 0) {
+      let unlinkedIdx = -1;
+      for (let i = deckCard.physicalSlots.length - 1; i >= 0; i--) {
+        if (deckCard.physicalSlots[i].isUnlinked) {
+          unlinkedIdx = i;
+          break;
+        }
+      }
+      if (unlinkedIdx !== -1) {
+        deckCard.physicalSlots.splice(unlinkedIdx, 1);
+      } else {
+        deckCard.physicalSlots.pop();
+      }
+      toRemove--;
+    }
+    deckCard.physicalSlots.forEach((s, i) => { s.slotIndex = i + 1; });
   }
 
   // Validate existing slots: if a slot is linked to a card that is over-claimed, unclaim it
@@ -1278,6 +1294,58 @@ function ensureDeckCardPhysicalSlots(deckCard, deck) {
 }
 
 /**
+ * Remove countToRemove slots from a deck card entry, releasing unlinked proxies first
+ * and returning linked physical copies back to their binders.
+ * Returns { releasedBinders: string[], releasedProxies: number }.
+ */
+function releaseDeckCardSlots(deckCard, countToRemove = 1) {
+  const releasedBinders = [];
+  let releasedProxies = 0;
+  if (!deckCard || !Array.isArray(deckCard.physicalSlots)) {
+    return { releasedBinders, releasedProxies };
+  }
+
+  let remaining = Math.min(countToRemove, deckCard.physicalSlots.length);
+  while (remaining > 0 && deckCard.physicalSlots.length > 0) {
+    let removeIdx = -1;
+    for (let i = deckCard.physicalSlots.length - 1; i >= 0; i--) {
+      if (deckCard.physicalSlots[i].isUnlinked) {
+        removeIdx = i;
+        break;
+      }
+    }
+    if (removeIdx === -1) {
+      removeIdx = deckCard.physicalSlots.length - 1;
+    }
+    const [removed] = deckCard.physicalSlots.splice(removeIdx, 1);
+    if (removed && !removed.isUnlinked) {
+      releasedBinders.push(removed.binderName || 'Binder');
+    } else {
+      releasedProxies++;
+    }
+    remaining--;
+  }
+  deckCard.physicalSlots.forEach((s, i) => { s.slotIndex = i + 1; });
+  return { releasedBinders, releasedProxies };
+}
+
+/**
+ * Refresh all collection, binder, deck, quick-add, search, and home views
+ * so physical card movements between binders and decks stay strictly in sync.
+ */
+function refreshAllCollectionViews() {
+  if (window.renderDeckBuilder) window.renderDeckBuilder();
+  if (window.renderDecksOverview) window.renderDecksOverview();
+  if (window.renderCollection) window.renderCollection();
+  if (window.renderBindersOverview) window.renderBindersOverview();
+  if (window.renderQuickAddCards) window.renderQuickAddCards();
+  if (window.renderHomeView) window.renderHomeView();
+  if (window.renderSearchResults) window.renderSearchResults();
+  if (window.updateDeckHeaderPills) window.updateDeckHeaderPills();
+  if (window.refreshBinderStatsIfOpen) window.refreshBinderStatsIfOpen();
+}
+
+/**
  * Return a copy of a card from a deck back to its home binder.
  * Unlinks the physical slot in the deck, keeping the deck intact as a proxy.
  */
@@ -1306,25 +1374,23 @@ function returnCardCopyFromDeck(cardOrId, deckId = null) {
   }
 
   if (foundSlot && targetDeck) {
+    const destBinder = foundSlot.binderName || card?.binder || 'Binder';
     foundSlot.isUnlinked = true;
     foundSlot.linkedCardId = null;
     foundSlot.binderName = null;
     foundSlot.pocketNumber = null;
     foundSlot.pageNumber = null;
 
-    showToast(`Returned 1x ${cardName} to ${card?.binder || 'Binder'}`);
+    showToast(`Returned 1x ${cardName} to ${destBinder}`);
 
-    if (window.renderCollection) window.renderCollection();
-    if (window.renderBindersOverview) window.renderBindersOverview();
-    if (window.renderDeckBuilder) window.renderDeckBuilder();
-    if (window.renderDecksOverview) window.renderDecksOverview();
+    refreshAllCollectionViews();
     if (state.selectedCard && window.openCardInspector) {
       window.openCardInspector(state.selectedCard);
     }
     return true;
   }
 
-  showToast(`No checked-out copies found in decks`);
+  showToast(`No physical copies found in decks`);
   return false;
 }
 
@@ -1345,6 +1411,8 @@ window.getCardPrintings = getCardPrintings;
 window.getAllPrintingsCatalog = getAllPrintingsCatalog;
 window.consolidateDeckCardsByName = consolidateDeckCardsByName;
 window.ensureDeckCardPhysicalSlots = ensureDeckCardPhysicalSlots;
+window.releaseDeckCardSlots = releaseDeckCardSlots;
+window.refreshAllCollectionViews = refreshAllCollectionViews;
 window.findCardById = findCardById;
 window.getCardPhysicalBreakdown = getCardPhysicalBreakdown;
 window.getPhysicalCardsAvailableForName = getPhysicalCardsAvailableForName;

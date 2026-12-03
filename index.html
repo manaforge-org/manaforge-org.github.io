@@ -868,13 +868,6 @@
                   <option value="price">Group: Price Tier</option>
                 </select>
 
-                <!-- Physical Availability Select -->
-                <select class="m3-input" id="binder-filter-availability" style="height: 32px; padding: 0 8px; font-size: 0.74rem;" title="Filter by Physical Availability (In Binder vs In Decks)">
-                  <option value="in-binder">In Binder (Present)</option>
-                  <option value="checked-out">Checked Out to Decks</option>
-                  <option value="all">All (Include In Decks)</option>
-                </select>
-
                 <!-- Clear Filters Button -->
                 <button class="m3-btn-text filter-toolbar-reset-btn" id="btn-clear-binder-filters" style="display: none; height: 32px; font-size: 0.74rem; padding: 0 8px; color: var(--md-sys-color-primary);" title="Reset All Filters">Reset</button>
               </div>
@@ -2457,9 +2450,9 @@
         <div class="analytics-tab-panel active" id="binder-analytics-panel-overview">
           <div class="stats-summary-grid stats-summary-grid-6">
             <div class="stat-summary-card">
-              <span class="stat-label">Total Copies</span>
+              <span class="stat-label">Cards in Binder</span>
               <span class="stat-val" id="bstat-total-copies">0</span>
-              <span class="stat-sub" id="bstat-unique-cards">0 Unique Printings</span>
+              <span class="stat-sub" id="bstat-unique-cards">0 unique cards stored</span>
             </div>
             <div class="stat-summary-card">
               <span class="stat-label">Binder Value</span>
@@ -2477,9 +2470,9 @@
               <span class="stat-sub" id="bstat-capacity-sub">0 / 9 Pockets</span>
             </div>
             <div class="stat-summary-card">
-              <span class="stat-label">In Decks</span>
-              <span class="stat-val" style="color: #ffb74d;" id="bstat-utilization-pct">0%</span>
-              <span class="stat-sub" id="bstat-utilization-sub">0 copies checked out</span>
+              <span class="stat-label">Moved to Decks</span>
+              <span class="stat-val" style="color: #ffb74d;" id="bstat-utilization-pct">0</span>
+              <span class="stat-sub" id="bstat-utilization-sub">0% of owned (in decks)</span>
             </div>
             <div class="stat-summary-card">
               <span class="stat-label">Notable Cards</span>
@@ -2569,11 +2562,11 @@
 
         <!-- BINDER TAB 3: INVENTORY & HEALTH -->
         <div class="analytics-tab-panel" id="binder-analytics-panel-inventory">
-          <!-- Physical Location: In Binder vs Checked Out -->
+          <!-- Physical Location: Stored in Binders vs Moved to Decks -->
           <div class="stats-section">
             <div class="stats-section-title">
-              <span>Physical Status</span>
-              <span class="stats-section-subtitle">In Binder vs. Checked Out to Decks</span>
+              <span>Collection Placement</span>
+              <span class="stats-section-subtitle">Stored in Binders vs. Moved to Decks</span>
             </div>
             <div id="bstats-availability-bar"></div>
             <div id="bstats-checked-out-list" style="margin-top: 6px;"></div>
@@ -3211,26 +3204,26 @@
   <script src="cards-data.js?v=46"></script>
   <script src="js/precons-data.js?v=45"></script>
   <script src="js/sets-data.js?v=45"></script>
-  <script src="js/state.js?v=56"></script>
+  <script src="js/state.js?v=57"></script>
   <script src="js/scryfall-images.js?v=45"></script>
-  <script src="js/inspector.js?v=46"></script>
-  <script src="js/home.js?v=2"></script>
-  <script src="js/binder-overview.js?v=50"></script>
-  <script src="js/binder-stats.js?v=3"></script>
-  <script src="js/collection.js?v=50"></script>
-  <script src="js/search.js?v=51"></script>
-  <script src="js/deck-overview.js?v=58"></script>
-  <script src="js/deck-list.js?v=58"></script>
-  <script src="js/deck-arena.js?v=60"></script>
-  <script src="js/deck-quickadd.js?v=55"></script>
+  <script src="js/inspector.js?v=47"></script>
+  <script src="js/home.js?v=3"></script>
+  <script src="js/binder-overview.js?v=51"></script>
+  <script src="js/binder-stats.js?v=4"></script>
+  <script src="js/collection.js?v=51"></script>
+  <script src="js/search.js?v=52"></script>
+  <script src="js/deck-overview.js?v=59"></script>
+  <script src="js/deck-list.js?v=59"></script>
+  <script src="js/deck-arena.js?v=61"></script>
+  <script src="js/deck-quickadd.js?v=56"></script>
   <script src="js/deck-stats.js?v=51"></script>
-  <script src="js/precons.js?v=48"></script>
+  <script src="js/precons.js?v=49"></script>
   <script src="js/sets.js?v=48"></script>
   <script src="js/main.js?v=51"></script>
-  <script src="js/deck-legality.js?v=48"></script>
+  <script src="js/deck-legality.js?v=49"></script>
   <script src="js/financial-trading.js?v=48"></script>
   <script src="js/powersync-offline.js?v=56"></script>
-  <script src="js/haptics-gestures.js?v=48"></script>
+  <script src="js/haptics-gestures.js?v=49"></script>
   <script src="js/settings.js?v=55"></script>
 </body>
 </html>

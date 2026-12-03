@@ -34,7 +34,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const binderFilterKeyword = document.getElementById('binder-filter-keyword');
   const binderSortSelect = document.getElementById('binder-sort-select');
   const binderGroupingSelect = document.getElementById('binder-grouping-select');
-  const binderFilterAvailabilitySelect = document.getElementById('binder-filter-availability');
   const btnClearBinderFilters = document.getElementById('btn-clear-binder-filters');
   const binderMatchCountEl = document.getElementById('binder-match-count');
 
@@ -67,7 +66,6 @@ document.addEventListener('DOMContentLoaded', () => {
     state.binderFilterKeyword = "";
     state.binderSort = "default";
     state.binderGrouping = "none";
-    state.binderFilterAvailability = "in-binder";
 
     if (binderCardSearchInput) binderCardSearchInput.value = "";
     binderColorBtns.forEach(btn => btn.classList.remove('active'));
@@ -83,7 +81,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (binderFilterKeyword) binderFilterKeyword.value = "";
     if (binderSortSelect) binderSortSelect.value = "default";
     if (binderGroupingSelect) binderGroupingSelect.value = "none";
-    if (binderFilterAvailabilitySelect) binderFilterAvailabilitySelect.value = "in-binder";
     if (btnClearBinderFilters) btnClearBinderFilters.style.display = "none";
   }
 
@@ -102,21 +99,32 @@ document.addEventListener('DOMContentLoaded', () => {
       (state.criteria.artist && state.criteria.artist.trim()) ||
       (state.criteria.keywords && state.criteria.keywords.size > 0) ||
       (state.binderSort && state.binderSort !== 'default') ||
-      (state.binderGrouping && state.binderGrouping !== 'none') ||
-      (state.binderFilterAvailability && state.binderFilterAvailability !== 'in-binder')
+      (state.binderGrouping && state.binderGrouping !== 'none')
     );
   }
 
-  function getFilteredBinderCards(allCards) {
-    let matched = [...allCards];
+  function getPresentBinderCards(binder) {
+    if (!binder) return [];
+    const rawBinderCards = state.cards.filter(c => c.binder === binder.name || c.binderId === binder.id);
+    return rawBinderCards
+      .map(c => {
+        const breakdown = window.getCardPhysicalBreakdown ? window.getCardPhysicalBreakdown(c.id) : null;
+        const inBinderCount = breakdown ? breakdown.inBinderCount : (c.owned || 1);
+        return {
+          ...c,
+          inBinderCount
+        };
+      })
+      .filter(c => c.inBinderCount > 0);
+  }
 
-    // 0. Physical Availability Filter (in-binder vs checked-out vs all)
-    const avail = state.binderFilterAvailability || 'in-binder';
-    if (avail === 'in-binder') {
-      matched = matched.filter(card => (card.inBinderCount || 0) > 0);
-    } else if (avail === 'checked-out') {
-      matched = matched.filter(card => (card.inDecksCount || 0) > 0);
-    }
+  function getFilteredBinderCards(allCards) {
+    // Strictly enforce physical exclusivity: only cards physically present in this binder
+    let matched = allCards.filter(card => {
+      if (card.inBinderCount !== undefined) return card.inBinderCount > 0;
+      const b = window.getCardPhysicalBreakdown ? window.getCardPhysicalBreakdown(card.id) : null;
+      return b ? b.inBinderCount > 0 : ((card.owned || 0) > 0);
+    });
 
     // 1. Text Search
     if (state.binderCardSearch && state.binderCardSearch.trim()) {
@@ -326,23 +334,9 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    // Retrieve matching cards for this container with live physical status breakdown
-    const rawBinderCards = state.cards.filter(c => c.binder === currentBinder.name || c.binderId === currentBinder.id);
-    const allBinderCards = rawBinderCards.map(c => {
-      const breakdown = window.getCardPhysicalBreakdown ? window.getCardPhysicalBreakdown(c.id) : null;
-      const inBinderCount = breakdown ? breakdown.inBinderCount : (c.owned || 1);
-      const inDecksCount = breakdown ? breakdown.inDecksCount : 0;
-      const inDecksList = breakdown ? breakdown.inDecksList : [];
-      return {
-        ...c,
-        inBinderCount,
-        inDecksCount,
-        inDecksList,
-        isCheckedOut: inBinderCount === 0 && inDecksCount > 0
-      };
-    });
-
-    const filteredCards = getFilteredBinderCards(allBinderCards);
+    // Retrieve only physical cards currently stored in this container (deck cards are removed)
+    const presentBinderCards = getPresentBinderCards(currentBinder);
+    const filteredCards = getFilteredBinderCards(presentBinderCards);
 
     const isFiltered = hasActiveInBinderFilters();
     if (btnClearBinderFilters) {
@@ -354,30 +348,24 @@ document.addEventListener('DOMContentLoaded', () => {
       binderQuickDot.style.display = isFiltered ? 'inline-block' : 'none';
     }
 
-    const avail = state.binderFilterAvailability || 'in-binder';
-    const presentCount = allBinderCards.filter(c => c.inBinderCount > 0).length;
+    const presentCount = presentBinderCards.length;
     if (binderMatchCountEl) {
       const isMobile = document.body.classList.contains('mobile-mode') || window.innerWidth <= 600;
       if (isMobile) {
-        binderMatchCountEl.textContent = isFiltered ? `${filteredCards.length}/${allBinderCards.length}` : `${allBinderCards.length} Cards`;
+        binderMatchCountEl.textContent = isFiltered ? `${filteredCards.length}/${presentCount}` : `${presentCount} ${presentCount === 1 ? 'Card' : 'Cards'}`;
       } else {
         if (isFiltered) {
-          binderMatchCountEl.textContent = `Showing ${filteredCards.length} of ${allBinderCards.length}`;
+          binderMatchCountEl.textContent = `Showing ${filteredCards.length} of ${presentCount}`;
         } else {
-          binderMatchCountEl.textContent = `${presentCount} in binder (${allBinderCards.length} total)`;
+          binderMatchCountEl.textContent = `${presentCount} ${presentCount === 1 ? 'Card' : 'Cards'}`;
         }
       }
     }
 
-    if (binderFilterAvailabilitySelect) {
-      binderFilterAvailabilitySelect.value = avail;
-    }
-
     // Update Stats Bar (strictly cards physically present in the binder)
-    const totalCardsCount = allBinderCards.reduce((sum, c) => sum + (c.inBinderCount || 0), 0);
-    const totalValue = allBinderCards.reduce((sum, c) => sum + ((c.inBinderCount || 0) * (c.price_usd || 0)), 0);
-    const totalFoils = allBinderCards.reduce((sum, c) => sum + Math.min(c.inBinderCount || 0, (c.owned_foil || (c.is_foil ? (c.owned || 1) : 0))), 0);
-    const totalCheckedOut = allBinderCards.reduce((sum, c) => sum + (c.inDecksCount || 0), 0);
+    const totalCardsCount = presentBinderCards.reduce((sum, c) => sum + (c.inBinderCount || 0), 0);
+    const totalValue = presentBinderCards.reduce((sum, c) => sum + ((c.inBinderCount || 0) * (c.price_usd || 0)), 0);
+    const totalFoils = presentBinderCards.reduce((sum, c) => sum + Math.min(c.inBinderCount || 0, (c.owned_foil || (c.is_foil ? (c.owned || 1) : 0))), 0);
 
     if (binderStatCards) binderStatCards.textContent = totalCardsCount;
     if (binderStatVal) binderStatVal.textContent = `$${totalValue.toFixed(2)}`;
@@ -398,15 +386,14 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     if (binderStatLayoutPill) {
-      const checkedOutSuffix = totalCheckedOut > 0 ? ` · <span style="color:#ffb74d;"><b>${totalCheckedOut} Sleeved in Decks</b></span>` : '';
       if (isBox) {
         const groupSuffix = grouping !== 'none' ? ` · Group: <b>${groupTitleMap[grouping] || grouping}</b>` : '';
-        binderStatLayoutPill.innerHTML = `Format: <b>Card Box · Continuous Flow (Single Page)</b>${groupSuffix}${checkedOutSuffix}`;
+        binderStatLayoutPill.innerHTML = `Format: <b>Card Box · Continuous Flow (Single Page)</b>${groupSuffix}`;
       } else {
         const pSize = currentBinder.pageSize || 9;
         const layoutText = currentBinder.layout || '3x3';
         const groupSuffix = grouping !== 'none' ? ` · Group: <b>${groupTitleMap[grouping] || grouping}</b>` : '';
-        binderStatLayoutPill.innerHTML = `Format: <b>${layoutText} (${pSize} Pockets / Page)</b>${groupSuffix}${checkedOutSuffix}`;
+        binderStatLayoutPill.innerHTML = `Format: <b>${layoutText} (${pSize} Pockets / Page)</b>${groupSuffix}`;
       }
     }
 
@@ -484,8 +471,8 @@ document.addEventListener('DOMContentLoaded', () => {
           const sectionEl = document.createElement('div');
           sectionEl.className = 'binder-group-section';
 
-          const grpVal = grp.cards.reduce((sum, c) => sum + ((c.owned || 1) * (c.price_usd || 0)), 0);
-          const grpCount = grp.cards.reduce((sum, c) => sum + (c.owned || 1), 0);
+          const grpVal = grp.cards.reduce((sum, c) => sum + ((c.inBinderCount || 0) * (c.price_usd || 0)), 0);
+          const grpCount = grp.cards.reduce((sum, c) => sum + (c.inBinderCount || 0), 0);
           let manaHtml = grp.mana ? `<i class="ms ms-${grp.mana} ms-cost ms-shadow" style="font-size:0.9rem;"></i>` : '';
 
           sectionEl.innerHTML = `
@@ -582,15 +569,24 @@ document.addEventListener('DOMContentLoaded', () => {
     if (cardsToRender.length === 0) {
       const emptyState = document.createElement('div');
       emptyState.className = 'binder-empty-search';
-      emptyState.innerHTML = `
-        <div style="font-size: 1rem; font-weight: 600; margin-bottom: 6px;">No cards match your filter</div>
-        <p style="font-size: 0.8rem; margin-bottom: 14px;">Try adjusting your criteria, mana colors, or card types.</p>
-        <button class="m3-btn-outlined" id="btn-empty-reset-filters" style="margin: 0 auto; height: 34px; padding: 0 14px; font-size: 0.78rem;">Clear Filters</button>
-      `;
-      emptyState.querySelector('#btn-empty-reset-filters')?.addEventListener('click', () => {
-        resetInBinderFilters();
-        renderCollection();
-      });
+      if (isFiltered) {
+        emptyState.innerHTML = `
+          <div style="font-size: 1rem; font-weight: 600; margin-bottom: 6px;">No cards match your filter</div>
+          <p style="font-size: 0.8rem; margin-bottom: 14px;">Try adjusting your criteria, mana colors, or card types.</p>
+          <button class="m3-btn-outlined" id="btn-empty-reset-filters" style="margin: 0 auto; height: 34px; padding: 0 14px; font-size: 0.78rem;">Clear Filters</button>
+        `;
+        emptyState.querySelector('#btn-empty-reset-filters')?.addEventListener('click', () => {
+          resetInBinderFilters();
+          renderCollection();
+        });
+      } else {
+        emptyState.innerHTML = `
+          <div style="font-size: 1rem; font-weight: 600; margin-bottom: 6px;">This Binder is Empty</div>
+          <p style="font-size: 0.8rem; margin-bottom: 14px;">Add physical cards to this binder or return cards from your decks.</p>
+          <button class="m3-btn-filled" id="btn-empty-binder-add" style="margin: 0 auto; height: 34px; padding: 0 14px; font-size: 0.78rem;">+ Add Card</button>
+        `;
+        emptyState.querySelector('#btn-empty-binder-add')?.addEventListener('click', openDumpCardsModal);
+      }
       binderPocketsGrid.appendChild(emptyState);
       return;
     }
@@ -637,10 +633,6 @@ document.addEventListener('DOMContentLoaded', () => {
   function createCardSlotElement(card, pocketNumber, groupBadge = '') {
     const pocket = document.createElement('div');
     pocket.className = 'binder-m3-slot';
-    const isCheckedOut = (card.inBinderCount === 0 && (card.inDecksCount || 0) > 0);
-    if (isCheckedOut) {
-      pocket.classList.add('is-checked-out');
-    }
 
     const condClass = (card.condition || 'NM').toLowerCase();
     let flagsHtml = '';
@@ -654,33 +646,11 @@ document.addEventListener('DOMContentLoaded', () => {
       groupPillHtml = `<span class="binder-group-tag">${groupBadge}</span>`;
     }
 
-    let statusPillHtml = '';
-    if (isCheckedOut) {
-      const deckName = card.inDecksList && card.inDecksList[0] ? card.inDecksList[0].deckName : 'Deck';
-      statusPillHtml = `
-        <span class="binder-checked-out-tag">Checked Out</span>
-        <span class="binder-in-deck-tag" title="In deck: ${deckName}">In: ${deckName}</span>
-      `;
-    }
-
-    let bottomBarHtml = '';
-    if (isCheckedOut) {
-      bottomBarHtml = `
-        <span class="binder-count-pill" style="background:#e65100;">0 in binder (${card.inDecksCount} in deck)</span>
-        <button class="btn-binder-return-slot" title="Return 1 physical copy to this binder" data-card-id="${card.id}">Return</button>
-      `;
-    } else {
-      const deckCountBadge = (card.inDecksCount || 0) > 0 
-        ? `<span class="binder-in-deck-pill" title="${card.inDecksCount} copies sleeved in decks">+${card.inDecksCount} in deck</span>` 
-        : '';
-      bottomBarHtml = `
-        <div style="display: flex; align-items: center; gap: 2px;">
-          <span class="binder-count-pill">${card.inBinderCount || card.owned || 1}x in binder</span>
-          ${deckCountBadge}
-        </div>
-        <span class="binder-price-pill">$${(card.price_usd || 0).toFixed(2)}</span>
-      `;
-    }
+    const displayQty = card.inBinderCount !== undefined ? card.inBinderCount : (card.owned || 1);
+    const bottomBarHtml = `
+      <span class="binder-count-pill">${displayQty}x</span>
+      <span class="binder-price-pill">$${(card.price_usd || 0).toFixed(2)}</span>
+    `;
 
     const liveImg = window.Scryfall ? window.Scryfall.getLiveImageUrl(card) : (card.image_url || 'logo.svg');
     const initialSrc = window.Scryfall ? window.Scryfall.getInitialSrc(card) : (card.image_url || 'logo.svg');
@@ -692,7 +662,6 @@ document.addEventListener('DOMContentLoaded', () => {
           <span class="binder-slot-index-pill">#${pocketNumber}</span>
           <span class="binder-condition-tag ${condClass}">${card.condition || 'NM'}</span>
           ${groupPillHtml}
-          ${statusPillHtml}
         </div>
         <div style="display: flex; gap: 2px;">${flagsHtml}</div>
       </div>
@@ -700,16 +669,6 @@ document.addEventListener('DOMContentLoaded', () => {
         ${bottomBarHtml}
       </div>
     `;
-
-    const returnBtn = pocket.querySelector('.btn-binder-return-slot');
-    if (returnBtn) {
-      returnBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        if (window.returnCardCopyFromDeck) {
-          window.returnCardCopyFromDeck(card.id);
-        }
-      });
-    }
 
     const pocketImgEl = pocket.querySelector('.scryfall-card-img');
     if (pocketImgEl && window.Scryfall) {
@@ -813,12 +772,6 @@ document.addEventListener('DOMContentLoaded', () => {
     renderCollection();
   });
 
-  binderFilterAvailabilitySelect?.addEventListener('change', (e) => {
-    state.binderFilterAvailability = e.target.value;
-    state.binderPageIndex = 0;
-    renderCollection();
-  });
-
   btnClearBinderFilters?.addEventListener('click', () => {
     resetInBinderFilters();
     state.binderPageIndex = 0;
@@ -841,8 +794,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   btnBinderNext?.addEventListener('click', () => {
     const currentBinder = state.binders.find(b => b.id === state.selectedBinderId) || state.binders[0];
-    const allBinderCards = state.cards.filter(c => c.binder === currentBinder.name || c.binderId === currentBinder.id);
-    const filteredCards = getFilteredBinderCards(allBinderCards);
+    const presentBinderCards = getPresentBinderCards(currentBinder);
+    const filteredCards = getFilteredBinderCards(presentBinderCards);
     const pageSize = currentBinder.pageSize || 9;
     const totalPages = Math.max(1, Math.ceil(filteredCards.length / pageSize));
 
@@ -1033,8 +986,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     showToast(`Added ${count}x "${card.name}" to ${binder.name}`);
-    renderCollection();
-    if (window.renderBindersOverview) window.renderBindersOverview();
+    if (window.refreshAllCollectionViews) {
+      window.refreshAllCollectionViews();
+    } else {
+      renderCollection();
+      if (window.renderBindersOverview) window.renderBindersOverview();
+    }
   }
 
   function openDumpCardsModal() {

@@ -63,7 +63,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function getBinderPreviewCards(binder) {
-    const cards = state.cards.filter(c => c.binder === binder.name || c.binderId === binder.id);
+    const cards = state.cards.filter(c => {
+      if (c.binder !== binder.name && c.binderId !== binder.id) return false;
+      const b = window.getCardPhysicalBreakdown ? window.getCardPhysicalBreakdown(c.id) : null;
+      return b ? b.inBinderCount > 0 : ((c.owned || 0) > 0);
+    });
     return cards.slice(0, 4);
   }
 
@@ -118,10 +122,15 @@ document.addEventListener('DOMContentLoaded', () => {
       if (typeFilter === 'binder' && binder.type === 'box') return false;
       if (typeFilter === 'box' && binder.type !== 'box') return false;
 
-      // Search Query
+      // Search Query (only match cards physically inside this binder)
       if (searchTerm) {
         const matchesName = binder.name && binder.name.toLowerCase().includes(searchTerm);
-        const matchesCard = state.cards.some(c => (c.binder === binder.name || c.binderId === binder.id) && c.name.toLowerCase().includes(searchTerm));
+        const matchesCard = state.cards.some(c => {
+          if (c.binder !== binder.name && c.binderId !== binder.id) return false;
+          const b = window.getCardPhysicalBreakdown ? window.getCardPhysicalBreakdown(c.id) : null;
+          const present = b ? b.inBinderCount > 0 : ((c.owned || 0) > 0);
+          return present && c.name.toLowerCase().includes(searchTerm);
+        });
         if (!matchesName && !matchesCard) return false;
       }
       return true;
@@ -230,10 +239,9 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
 
           <div class="binder-card-stats-row">
-            <span class="binder-card-count-pill">${stats.totalCards} in binder</span>
+            <span class="binder-card-count-pill">${stats.totalCards} ${stats.totalCards === 1 ? 'Card' : 'Cards'}</span>
             <span class="binder-card-value">$${stats.totalValue.toFixed(2)}</span>
             <span style="font-size: 0.76rem; color: #f8be43; font-weight: 700;">${stats.totalFoils} Foils</span>
-            ${stats.totalCheckedOut > 0 ? `<span style="font-size: 0.72rem; color: #ffb74d; font-weight: 700; background: rgba(255,183,77,0.12); padding: 1px 6px; border-radius: 4px;">${stats.totalCheckedOut} in decks</span>` : ''}
           </div>
 
           <div class="binder-card-meta-text">

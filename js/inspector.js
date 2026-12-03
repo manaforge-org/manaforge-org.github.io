@@ -576,11 +576,15 @@ document.addEventListener('DOMContentLoaded', () => {
       collProxyFlag.textContent = card.is_proxy ? 'High-Res Playtest Proxy' : 'Authentic WotC Card';
     }
 
-    // Storage: Binder placement with physical presence indicator
+    // Storage: Binder placement with strict physical exclusivity
     if (collBinderLoc) {
-      if (card.binder) {
-        const binderCards = state.cards.filter(c => c.binder === card.binder);
-        const cardIndex = binderCards.findIndex(c => c.id === card.id);
+      if (card.binder && inBinderCount > 0) {
+        const presentBinderCards = state.cards.filter(c => {
+          if (c.binder !== card.binder) return false;
+          const b = window.getCardPhysicalBreakdown ? window.getCardPhysicalBreakdown(c.id) : null;
+          return b ? b.inBinderCount > 0 : ((c.owned || 0) > 0);
+        });
+        const cardIndex = presentBinderCards.findIndex(c => c.id === card.id);
         const binderObj = state.binders.find(b => b.name === card.binder || b.id === card.binderId);
         let locDesc = '';
         if (binderObj && binderObj.type === 'box') {
@@ -591,14 +595,11 @@ document.addEventListener('DOMContentLoaded', () => {
           const slotNum = cardIndex >= 0 ? (cardIndex % pageSize) + 1 : 1;
           locDesc = `<b>${card.binder}</b> — Page ${pageNum}, Pocket #${slotNum}`;
         }
-
-        if (inBinderCount > 0) {
-          collBinderLoc.innerHTML = `${locDesc} <span style="display:inline-block; margin-left:6px; font-weight:700; color:#81c784;">(${inBinderCount} of ${ownedCount} present)</span>`;
-        } else {
-          collBinderLoc.innerHTML = `${locDesc} <span style="display:inline-block; margin-left:6px; font-weight:700; color:#ffb74d;">(0 of ${ownedCount} present — all copies in decks)</span>`;
-        }
+        collBinderLoc.innerHTML = `${locDesc} <span style="display:inline-block; margin-left:6px; font-weight:700; color:#81c784;">(${inBinderCount} ${inBinderCount === 1 ? 'copy' : 'copies'} in binder)</span>`;
+      } else if (inDecksCount > 0) {
+        collBinderLoc.innerHTML = `<span style="font-weight:700; color:#ffb74d;">Not in any binder</span> <span style="color: var(--md-sys-color-on-surface-variant);">(all ${ownedCount} ${ownedCount === 1 ? 'copy is' : 'copies are'} currently in decks)</span>`;
       } else {
-        collBinderLoc.textContent = 'Not currently assigned to a binder';
+        collBinderLoc.textContent = 'Not currently stored in a binder';
       }
     }
 
@@ -827,9 +828,13 @@ document.addEventListener('DOMContentLoaded', () => {
           const linked = (deckEntry.physicalSlots || []).filter(s => !s.isUnlinked).length;
           slotLinkerStatusSummary.textContent = `${linked}/${deckEntry.count} Copies Linked to Binders`;
         }
-        if (window.renderDeckBuilder) window.renderDeckBuilder();
-        if (window.renderCollection) window.renderCollection();
-        if (window.renderBindersOverview) window.renderBindersOverview();
+        if (window.refreshAllCollectionViews) {
+          window.refreshAllCollectionViews();
+        } else {
+          if (window.renderDeckBuilder) window.renderDeckBuilder();
+          if (window.renderCollection) window.renderCollection();
+          if (window.renderBindersOverview) window.renderBindersOverview();
+        }
         showToast(`Unlinked Slot #${slot.slotIndex} (returned to binder)`);
       });
 
@@ -885,10 +890,14 @@ document.addEventListener('DOMContentLoaded', () => {
                   const linked = (deckEntry.physicalSlots || []).filter(s => !s.isUnlinked).length;
                   slotLinkerStatusSummary.textContent = `${linked}/${deckEntry.count} Physical Copies Assigned`;
                 }
-                if (window.renderDeckBuilder) window.renderDeckBuilder();
-                if (window.renderCollection) window.renderCollection();
-                if (window.renderBindersOverview) window.renderBindersOverview();
-                showToast(`Assigned Copy #${slot.slotIndex} from ${binderTitle}`);
+                if (window.refreshAllCollectionViews) {
+                  window.refreshAllCollectionViews();
+                } else {
+                  if (window.renderDeckBuilder) window.renderDeckBuilder();
+                  if (window.renderCollection) window.renderCollection();
+                  if (window.renderBindersOverview) window.renderBindersOverview();
+                }
+                showToast(`Moved Copy #${slot.slotIndex} from ${binderTitle} to deck`);
               });
             } else {
               opt.innerHTML = `
@@ -921,9 +930,14 @@ document.addEventListener('DOMContentLoaded', () => {
             const linked = (deckEntry.physicalSlots || []).filter(s => !s.isUnlinked).length;
             slotLinkerStatusSummary.textContent = `${linked}/${deckEntry.count} Physical Copies Assigned`;
           }
-          if (window.renderDeckBuilder) window.renderDeckBuilder();
-          if (window.renderCollection) window.renderCollection();
-          if (window.renderBindersOverview) window.renderBindersOverview();
+          if (window.refreshAllCollectionViews) {
+            window.refreshAllCollectionViews();
+          } else {
+            if (window.renderDeckBuilder) window.renderDeckBuilder();
+            if (window.renderCollection) window.renderCollection();
+            if (window.renderBindersOverview) window.renderBindersOverview();
+          }
+          showToast(`Slot #${slot.slotIndex} set to Proxy (physical copy returned to binder)`);
         });
         pickerBox.appendChild(unlinkedOpt);
 
@@ -951,7 +965,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.ensureDeckCardPhysicalSlots(deckCard, activeDeck);
 
     if (slotLinkerModalTitle) slotLinkerModalTitle.textContent = `Physical Card Assignment — ${deckCard.name}`;
-    if (slotLinkerModalSubtitle) slotLinkerModalSubtitle.textContent = `Assign physical copies from your collection to this deck (checked out from storage)`;
+    if (slotLinkerModalSubtitle) slotLinkerModalSubtitle.textContent = `Assign physical copies from your collection to this deck (removed from binder while in deck)`;
 
     const updateModalSummary = () => {
       const linked = (deckCard.physicalSlots || []).filter(s => !s.isUnlinked).length;
@@ -989,7 +1003,11 @@ document.addEventListener('DOMContentLoaded', () => {
       if (slotLinkerStatusSummary) {
         slotLinkerStatusSummary.textContent = `${linked}/${activeModalDeckCard.count} Physical Copies Assigned`;
       }
-      if (window.renderDeckBuilder) window.renderDeckBuilder();
+      if (window.refreshAllCollectionViews) {
+        window.refreshAllCollectionViews();
+      } else if (window.renderDeckBuilder) {
+        window.renderDeckBuilder();
+      }
       showToast(`Auto-assigned ${linked} physical copies to deck`);
     }
   });

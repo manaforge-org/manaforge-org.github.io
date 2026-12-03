@@ -62,13 +62,9 @@
       if (action === 'inspect') {
         if (window.openCardInspector) window.openCardInspector(activeContextCard);
       } else if (action === 'add-deck') {
-        const deck = window.getActiveDeck ? window.getActiveDeck() : null;
-        if (deck) {
-          const existing = deck.cards.find(c => (c.cardId || c.id) === activeContextCard.id);
-          if (existing) existing.count = (existing.count || 1) + 1;
-          else deck.cards.push({ cardId: activeContextCard.id, name: activeContextCard.name, count: 1, position: { x: 40, y: 50 } });
+        if (window.addCardToActiveDeck) {
+          window.addCardToActiveDeck(activeContextCard.id);
           window.dispatchEvent(new CustomEvent('manaforge:deck-changed'));
-          if (window.showToast) window.showToast(`Added 1x ${activeContextCard.name} to ${deck.name}`);
         }
       } else if (action === 'toggle-foil') {
         activeContextCard.is_foil = !activeContextCard.is_foil;

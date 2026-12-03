@@ -739,8 +739,16 @@ document.addEventListener('DOMContentLoaded', () => {
       const globalValEl = document.getElementById('global-card-val');
       if (globalCountEl) globalCountEl.textContent = totalCount.toLocaleString();
       if (globalValEl) globalValEl.textContent = `$${totalVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
 
-      if (window.renderCollection) window.renderCollection();
+    // Enforce strict physical exclusivity: claim physical copies into the imported deck so they do not also sit in binders
+    if (window.ensureDeckCardPhysicalSlots) {
+      (newDeck.cards || []).forEach(dc => window.ensureDeckCardPhysicalSlots(dc, newDeck));
+    }
+    if (window.refreshAllCollectionViews) {
+      window.refreshAllCollectionViews();
+    } else if (window.renderCollection) {
+      window.renderCollection();
     }
 
     closeImportPreconModal();

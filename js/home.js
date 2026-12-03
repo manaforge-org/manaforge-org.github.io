@@ -45,14 +45,20 @@ document.addEventListener('DOMContentLoaded', () => {
     // 1. Collection & Catalog KPIs
     let totalValue = 0;
     let totalOwnedCopies = 0;
+    let inBinderTotalCopies = 0;
+    let inDecksTotalCopies = 0;
     let totalFoils = 0;
     const uniqueSets = new Set();
 
     state.cards.forEach(c => {
       const b = window.getCardPhysicalBreakdown ? window.getCardPhysicalBreakdown(c.id) : null;
       const owned = b ? b.totalOwned : (c.owned || 0);
+      const inB = b ? b.inBinderCount : (c.owned || 0);
+      const inD = b ? b.inDecksCount : 0;
       if (owned > 0) {
         totalOwnedCopies += owned;
+        inBinderTotalCopies += inB;
+        inDecksTotalCopies += inD;
         totalValue += owned * (c.price_usd || 0);
         totalFoils += Math.min(owned, c.owned_foil || (c.is_foil ? owned : 0));
       }
@@ -64,7 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 0);
 
     if (statValueEl) statValueEl.textContent = fmtMoney(totalValue);
-    if (statCopiesEl) statCopiesEl.textContent = `${totalOwnedCopies} cards owned`;
+    if (statCopiesEl) statCopiesEl.textContent = `${inBinderTotalCopies} in binders · ${inDecksTotalCopies} in decks`;
     if (statDecksEl) statDecksEl.textContent = state.decks.length;
     if (statDecksSubEl) statDecksSubEl.textContent = `${totalDeckCards} cards across decks`;
     if (statBindersEl) statBindersEl.textContent = state.binders.length;
@@ -140,17 +146,16 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         state.binders.forEach(binder => {
           const cards = state.cards.filter(c => c.binder === binder.name || c.binderId === binder.id);
-          let copiesTotal = 0;
           let inBinderCopies = 0;
-          let valTotal = 0;
+          let inBinderValue = 0;
 
           cards.forEach(c => {
             const b = window.getCardPhysicalBreakdown ? window.getCardPhysicalBreakdown(c.id) : null;
-            const owned = b ? b.totalOwned : (c.owned || 0);
             const inB = b ? b.inBinderCount : (c.owned || 0);
-            copiesTotal += owned;
-            inBinderCopies += inB;
-            valTotal += owned * (c.price_usd || 0);
+            if (inB > 0) {
+              inBinderCopies += inB;
+              inBinderValue += inB * (c.price_usd || 0);
+            }
           });
 
           const isBox = binder.type === 'box';
@@ -160,10 +165,10 @@ document.addEventListener('DOMContentLoaded', () => {
           cardEl.innerHTML = `
             <div class="home-binder-left">
               <div class="home-binder-name">${binder.name}</div>
-              <div class="home-binder-sub">${inBinderCopies} in binder · ${copiesTotal} total</div>
+              <div class="home-binder-sub">${inBinderCopies} ${inBinderCopies === 1 ? 'card' : 'cards'}</div>
             </div>
             <div class="home-binder-right">
-              <span class="home-binder-val">${fmtMoney(valTotal)}</span>
+              <span class="home-binder-val">${fmtMoney(inBinderValue)}</span>
               <span class="home-binder-type">${isBox ? 'Card Box' : `${binder.layout || '3x3'} Binder`}</span>
             </div>
           `;

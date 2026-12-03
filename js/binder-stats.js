@@ -148,24 +148,22 @@ document.addEventListener('DOMContentLoaded', () => {
       dotEl.style.background = isAll ? 'var(--md-sys-color-tertiary)' : (activeBinder.color || '#6A55A3');
     }
 
-    // Gather all binder totals for collection share & multi-container comparison
+    // Gather all binder totals for collection share & multi-container comparison (strictly cards physically in binders)
     const allBinderSummaries = state.binders.map(b => computeSingleBinderTotals(b));
-    const grandTotalValue = allBinderSummaries.reduce((s, b) => s + b.totalValue, 0);
-    const grandTotalCopies = allBinderSummaries.reduce((s, b) => s + b.totalOwnedCopies, 0);
+    const grandInBinderValue = allBinderSummaries.reduce((s, b) => s + b.inBinderValue, 0);
+    const grandInBinderCopies = allBinderSummaries.reduce((s, b) => s + b.inBinderCopies, 0);
 
     // Filter cards for active scope
     const scopeCards = isAll
       ? state.cards.filter(c => (c.owned || 0) > 0 || (c.owned_foil || 0) > 0 || Boolean(c.binder))
       : state.cards.filter(c => c.binder === activeBinder.name || c.binderId === activeBinder.id);
 
-    // Aggregate Metrics
+    // Aggregate Metrics (strictly cards physically present in binder(s); deck cards tracked separately as excluded)
     let totalOwnedCopies = 0;
     let inBinderCopies = 0;
     let inDecksCopies = 0;
-    let uniqueOwnedPrintings = 0;
     let presentUniqueSlots = 0;
 
-    let totalOwnedValue = 0;
     let inBinderValue = 0;
     let inDecksValue = 0;
 
@@ -242,42 +240,51 @@ document.addEventListener('DOMContentLoaded', () => {
       const cnt = getCardCounts(card);
       if (cnt.totalOwned <= 0) return;
 
-      uniqueOwnedPrintings++;
-      if (cnt.inBinderCount > 0) presentUniqueSlots++;
-
       const unitPrice = card.price_usd || 0;
-      const lineTotalVal = cnt.totalOwned * unitPrice;
       const lineBinderVal = cnt.inBinderCount * unitPrice;
       const lineDeckVal = cnt.inDecksCount * unitPrice;
 
       totalOwnedCopies += cnt.totalOwned;
       inBinderCopies += cnt.inBinderCount;
       inDecksCopies += cnt.inDecksCount;
-
-      totalOwnedValue += lineTotalVal;
       inBinderValue += lineBinderVal;
       inDecksValue += lineDeckVal;
 
-      // Foils
-      const cFoils = Math.min(cnt.totalOwned, card.owned_foil || (card.is_foil ? cnt.totalOwned : 0));
-      const cRegs = Math.max(0, cnt.totalOwned - cFoils);
+      if (cnt.inDecksCount > 0) {
+        checkedOutCards.push({
+          card,
+          inDecksCount: cnt.inDecksCount,
+          inDecksList: cnt.inDecksList,
+          lineDeckVal
+        });
+      }
+
+      // Strictly exclude cards that have no physical copies remaining in the binder
+      const qty = cnt.inBinderCount;
+      if (qty <= 0) return;
+
+      presentUniqueSlots++;
+
+      // Foils (strictly copies physically in the binder)
+      const cFoils = Math.min(qty, card.owned_foil || (card.is_foil ? qty : 0));
+      const cRegs = Math.max(0, qty - cFoils);
       foilCopies += cFoils;
       regularCopies += cRegs;
       foilEstValue += cFoils * (card.foil_price_usd || unitPrice);
 
       // Special Flags
-      if (card.is_reserved) reservedCopies += cnt.totalOwned;
-      if (card.is_game_changer) gameChangerCopies += cnt.totalOwned;
-      if (card.is_promo) promoCopies += cnt.totalOwned;
-      if (card.is_signed) signedCopies += cnt.totalOwned;
-      if (card.is_altered) alteredCopies += cnt.totalOwned;
-      if (card.has_multiple_faces) multiFaceCopies += cnt.totalOwned;
+      if (card.is_reserved) reservedCopies += qty;
+      if (card.is_game_changer) gameChangerCopies += qty;
+      if (card.is_promo) promoCopies += qty;
+      if (card.is_signed) signedCopies += qty;
+      if (card.is_altered) alteredCopies += qty;
+      if (card.has_multiple_faces) multiFaceCopies += qty;
 
-      // Trade Flag
+      // Trade Flag (only physical copies in binder are available to trade)
       if (state.cardTradeFlags && state.cardTradeFlags[card.id]) {
         tradeFlagUnique++;
-        tradeFlagCopies += cnt.inBinderCount || cnt.totalOwned;
-        tradeFlagValue += (cnt.inBinderCount || cnt.totalOwned) * unitPrice;
+        tradeFlagCopies += qty;
+        tradeFlagValue += lineBinderVal;
       }
 
       // Color Bucket
@@ -288,38 +295,38 @@ document.addEventListener('DOMContentLoaded', () => {
       if (isLand) cKey = 'L';
       else if (colors.length > 1) cKey = 'M';
       else if (colors.length === 1 && colorBuckets[colors[0]]) cKey = colors[0];
-      colorBuckets[cKey].count += cnt.totalOwned;
-      colorBuckets[cKey].value += lineTotalVal;
+      colorBuckets[cKey].count += qty;
+      colorBuckets[cKey].value += lineBinderVal;
 
       // Types
-      if (tl.includes('Creature')) typeCounts.Creatures += cnt.totalOwned;
-      else if (tl.includes('Planeswalker')) typeCounts.Planeswalkers += cnt.totalOwned;
-      else if (tl.includes('Battle')) typeCounts.Battles += cnt.totalOwned;
-      else if (tl.includes('Instant')) typeCounts.Instants += cnt.totalOwned;
-      else if (tl.includes('Sorcery')) typeCounts.Sorceries += cnt.totalOwned;
-      else if (isLand) typeCounts.Lands += cnt.totalOwned;
-      else if (tl.includes('Artifact')) typeCounts.Artifacts += cnt.totalOwned;
-      else if (tl.includes('Enchantment')) typeCounts.Enchantments += cnt.totalOwned;
+      if (tl.includes('Creature')) typeCounts.Creatures += qty;
+      else if (tl.includes('Planeswalker')) typeCounts.Planeswalkers += qty;
+      else if (tl.includes('Battle')) typeCounts.Battles += qty;
+      else if (tl.includes('Instant')) typeCounts.Instants += qty;
+      else if (tl.includes('Sorcery')) typeCounts.Sorceries += qty;
+      else if (isLand) typeCounts.Lands += qty;
+      else if (tl.includes('Artifact')) typeCounts.Artifacts += qty;
+      else if (tl.includes('Enchantment')) typeCounts.Enchantments += qty;
 
       // Rarity
       const r = (card.rarity || 'common').toLowerCase();
       if (rarityCounts[r] !== undefined) {
-        rarityCounts[r] += cnt.totalOwned;
-        rarityValues[r] += lineTotalVal;
+        rarityCounts[r] += qty;
+        rarityValues[r] += lineBinderVal;
       }
 
       // Price Tiers
       const tier = priceTiers.find(t => unitPrice >= t.min && unitPrice < t.max) || priceTiers[priceTiers.length - 1];
-      tier.count += cnt.totalOwned;
-      tier.value += lineTotalVal;
+      tier.count += qty;
+      tier.value += lineBinderVal;
 
       // Sets
       const sCode = card.set_code || 'UNK';
       if (!setMap[sCode]) {
         setMap[sCode] = { code: sCode, name: card.set_name || sCode, count: 0, value: 0 };
       }
-      setMap[sCode].count += cnt.totalOwned;
-      setMap[sCode].value += lineTotalVal;
+      setMap[sCode].count += qty;
+      setMap[sCode].value += lineBinderVal;
 
       // Artists
       const artist = card.artist_name || card.artist;
@@ -330,32 +337,21 @@ document.addEventListener('DOMContentLoaded', () => {
       // Condition
       const condRaw = (card.condition || 'NM').toUpperCase();
       const condKey = condBuckets[condRaw] ? condRaw : 'NM';
-      condBuckets[condKey].count += cnt.totalOwned;
-      condBuckets[condKey].value += lineTotalVal;
+      condBuckets[condKey].count += qty;
+      condBuckets[condKey].value += lineBinderVal;
 
-      // Playsets
+      // Playsets (copies physically in binder)
       const lowerName = (card.name || card.id).toLowerCase();
-      nameCopyTotals[lowerName] = (nameCopyTotals[lowerName] || 0) + cnt.totalOwned;
+      nameCopyTotals[lowerName] = (nameCopyTotals[lowerName] || 0) + qty;
 
-      // Valuable & Checked Out tracking
+      // Valuable Cards in Binder
       valuableCards.push({
         card,
-        totalOwned: cnt.totalOwned,
-        inBinderCount: cnt.inBinderCount,
-        inDecksCount: cnt.inDecksCount,
+        inBinderCount: qty,
         unitPrice,
-        lineTotalVal,
+        lineBinderVal,
         cFoils
       });
-
-      if (cnt.inDecksCount > 0) {
-        checkedOutCards.push({
-          card,
-          inDecksCount: cnt.inDecksCount,
-          inDecksList: cnt.inDecksList,
-          lineDeckVal
-        });
-      }
     });
 
     // ---- KPI SUMMARY CARDS ----
@@ -364,15 +360,15 @@ document.addEventListener('DOMContentLoaded', () => {
       if (el) el.textContent = text;
     };
 
-    const avgCardVal = totalOwnedCopies > 0 ? totalOwnedValue / totalOwnedCopies : 0;
-    const foilPct = totalOwnedCopies > 0 ? Math.round((foilCopies / totalOwnedCopies) * 100) : 0;
+    const avgCardVal = inBinderCopies > 0 ? inBinderValue / inBinderCopies : 0;
+    const foilPct = inBinderCopies > 0 ? Math.round((foilCopies / inBinderCopies) * 100) : 0;
     const utilPct = totalOwnedCopies > 0 ? Math.round((inDecksCopies / totalOwnedCopies) * 100) : 0;
     const notableTotal = reservedCopies + gameChangerCopies + promoCopies;
 
-    setEl('bstat-total-copies', totalOwnedCopies);
-    setEl('bstat-unique-cards', `${uniqueOwnedPrintings} unique (${inBinderCopies} in binder)`);
-    setEl('bstat-binder-value', fmtMoney(totalOwnedValue));
-    setEl('bstat-total-owned-val', `In binder: ${fmtMoney(inBinderValue)} · Avg ${fmtMoney(avgCardVal)}`);
+    setEl('bstat-total-copies', inBinderCopies);
+    setEl('bstat-unique-cards', `${presentUniqueSlots} unique ${presentUniqueSlots === 1 ? 'card' : 'cards'} stored`);
+    setEl('bstat-binder-value', fmtMoney(inBinderValue));
+    setEl('bstat-total-owned-val', `Avg ${fmtMoney(avgCardVal)} / card`);
     setEl('bstat-foil-count', foilCopies);
     setEl('bstat-foil-val', `${foilPct}% foil · Est. ${fmtMoney(foilEstValue)}`);
 
@@ -397,8 +393,8 @@ document.addEventListener('DOMContentLoaded', () => {
       setEl('bstat-capacity-sub', `${presentUniqueSlots}/${totalPockets} pockets (${fillPct}%)`);
     }
 
-    setEl('bstat-utilization-pct', `${utilPct}%`);
-    setEl('bstat-utilization-sub', `${inDecksCopies} copies in decks (${fmtMoney(inDecksValue)})`);
+    setEl('bstat-utilization-pct', inDecksCopies);
+    setEl('bstat-utilization-sub', `${utilPct}% of owned (${fmtMoney(inDecksValue)} in decks)`);
     setEl('bstat-special-count', notableTotal);
     const spParts = [];
     if (gameChangerCopies > 0) spParts.push(`${gameChangerCopies} Game Changers`);
@@ -415,16 +411,16 @@ document.addEventListener('DOMContentLoaded', () => {
       compContainer.innerHTML = '';
       if (isAll) {
         if (compTitle) compTitle.textContent = 'Binders & Boxes Comparison';
-        if (compSub) compSub.textContent = 'Tap any container to drill down';
+        if (compSub) compSub.textContent = 'Cards currently stored in each container';
         const list = document.createElement('div');
         list.style.display = 'flex';
         list.style.flexDirection = 'column';
         list.style.gap = '7px';
 
         [...allBinderSummaries]
-          .sort((a, b) => b.totalValue - a.totalValue)
+          .sort((a, b) => b.inBinderValue - a.inBinderValue)
           .forEach(summary => {
-            const valPct = grandTotalValue > 0 ? Math.round((summary.totalValue / grandTotalValue) * 100) : 0;
+            const valPct = grandInBinderValue > 0 ? Math.round((summary.inBinderValue / grandInBinderValue) * 100) : 0;
             const row = document.createElement('div');
             row.className = 'binder-compare-row';
             row.innerHTML = `
@@ -435,12 +431,12 @@ document.addEventListener('DOMContentLoaded', () => {
                   <span style="font-size: 0.66rem; font-weight: 500; color: var(--md-sys-color-on-surface-variant);">${summary.isBox ? 'Box' : (summary.binder.layout || '3x3')}</span>
                 </span>
                 <span class="binder-compare-vals">
-                  <span style="color: var(--md-sys-color-on-surface-variant);">${summary.totalOwnedCopies} copies</span>
-                  <span style="color: var(--md-sys-color-tertiary);">${fmtMoney(summary.totalValue)} (${valPct}%)</span>
+                  <span style="color: var(--md-sys-color-on-surface-variant);">${summary.inBinderCopies} ${summary.inBinderCopies === 1 ? 'card' : 'cards'}</span>
+                  <span style="color: var(--md-sys-color-tertiary);">${fmtMoney(summary.inBinderValue)} (${valPct}%)</span>
                 </span>
               </div>
               <div class="pip-progress-track">
-                <div class="pip-progress-fill" style="width: ${Math.max(2, valPct)}%; background: ${summary.binder.color || '#6A55A3'};"></div>
+                <div class="pip-progress-fill" style="width: ${summary.inBinderValue > 0 ? Math.max(2, valPct) : 0}%; background: ${summary.binder.color || '#6A55A3'};"></div>
               </div>
             `;
             row.addEventListener('click', () => renderBinderAnalytics(summary.binder.id));
@@ -448,11 +444,11 @@ document.addEventListener('DOMContentLoaded', () => {
           });
         compContainer.appendChild(list);
       } else {
-        if (compTitle) compTitle.textContent = 'Share of Total Collection';
+        if (compTitle) compTitle.textContent = 'Share of Stored Binders';
         if (compSub) compSub.textContent = `Compared across all ${state.binders.length} containers`;
 
-        const valShare = grandTotalValue > 0 ? Math.round((totalOwnedValue / grandTotalValue) * 100) : 0;
-        const copyShare = grandTotalCopies > 0 ? Math.round((totalOwnedCopies / grandTotalCopies) * 100) : 0;
+        const valShare = grandInBinderValue > 0 ? Math.round((inBinderValue / grandInBinderValue) * 100) : 0;
+        const copyShare = grandInBinderCopies > 0 ? Math.round((inBinderCopies / grandInBinderCopies) * 100) : 0;
         const accent = activeBinder.color || '#6A55A3';
 
         compContainer.innerHTML = `
@@ -462,14 +458,14 @@ document.addEventListener('DOMContentLoaded', () => {
               <div class="type-progress-track">
                 <div class="type-progress-fill" style="width: ${valShare}%; background: ${accent};"></div>
               </div>
-              <span class="type-stat-value">${valShare}% <span class="muted">of ${fmtMoney(grandTotalValue)}</span></span>
+              <span class="type-stat-value">${valShare}% <span class="muted">of ${fmtMoney(grandInBinderValue)}</span></span>
             </div>
             <div class="type-stat-row">
               <span class="type-stat-label">Copy Share</span>
               <div class="type-progress-track">
                 <div class="type-progress-fill" style="width: ${copyShare}%; background: var(--md-sys-color-tertiary);"></div>
               </div>
-              <span class="type-stat-value">${copyShare}% <span class="muted">(${totalOwnedCopies}/${grandTotalCopies})</span></span>
+              <span class="type-stat-value">${copyShare}% <span class="muted">(${inBinderCopies}/${grandInBinderCopies})</span></span>
             </div>
           </div>
           <div style="margin-top: 8px; display: flex; justify-content: flex-end;">
@@ -487,18 +483,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const donutSegs = activeColorBuckets.map(b => ({ label: b.label, value: b.count, color: b.color }));
 
     if (colorDonutEl) {
-      colorDonutEl.innerHTML = buildDonutSvg(donutSegs, totalOwnedCopies, 'Copies');
+      colorDonutEl.innerHTML = buildDonutSvg(donutSegs, inBinderCopies, 'In Binder');
     }
 
     if (colorBarsEl) {
       colorBarsEl.innerHTML = '';
       if (activeColorBuckets.length === 0) {
-        colorBarsEl.innerHTML = '<div style="font-size: 0.78rem; color: var(--md-sys-color-on-surface-variant);">No cards in this container.</div>';
+        colorBarsEl.innerHTML = '<div style="font-size: 0.78rem; color: var(--md-sys-color-on-surface-variant);">No cards currently stored in this container.</div>';
       } else {
         activeColorBuckets
           .sort((a, b) => b.count - a.count)
           .forEach(b => {
-            const pct = totalOwnedCopies > 0 ? Math.round((b.count / totalOwnedCopies) * 100) : 0;
+            const pct = inBinderCopies > 0 ? Math.round((b.count / inBinderCopies) * 100) : 0;
             const iconHtml = ['w', 'u', 'b', 'r', 'g', 'c'].includes(b.icon)
               ? `<i class="ms ms-${b.icon} ms-cost"></i>`
               : `<span class="type-stat-dot color-pip-dot" style="background: ${b.color};"></span>`;
@@ -533,10 +529,10 @@ document.addEventListener('DOMContentLoaded', () => {
       };
       const entries = Object.entries(typeCounts).filter(([, c]) => c > 0).sort((a, b) => b[1] - a[1]);
       if (entries.length === 0) {
-        typeGrid.innerHTML = '<div style="font-size: 0.78rem; color: var(--md-sys-color-on-surface-variant);">No cards found.</div>';
+        typeGrid.innerHTML = '<div style="font-size: 0.78rem; color: var(--md-sys-color-on-surface-variant);">No cards stored in this container.</div>';
       } else {
         entries.forEach(([tName, cnt]) => {
-          const pct = totalOwnedCopies > 0 ? Math.round((cnt / totalOwnedCopies) * 100) : 0;
+          const pct = inBinderCopies > 0 ? Math.round((cnt / inBinderCopies) * 100) : 0;
           const col = typePalette[tName] || 'var(--md-sys-color-primary)';
           const row = document.createElement('div');
           row.className = 'type-stat-row';
@@ -579,9 +575,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ---- TAB 2: PRICE TIERS & VALUE CONCENTRATION ----
-    const top5List = [...valuableCards].sort((a, b) => b.lineTotalVal - a.lineTotalVal).slice(0, 5);
-    const top5Sum = top5List.reduce((s, x) => s + x.lineTotalVal, 0);
-    const top5SharePct = totalOwnedValue > 0 ? Math.round((top5Sum / totalOwnedValue) * 100) : 0;
+    const top5List = [...valuableCards].sort((a, b) => b.lineBinderVal - a.lineBinderVal).slice(0, 5);
+    const top5Sum = top5List.reduce((s, x) => s + x.lineBinderVal, 0);
+    const top5SharePct = inBinderValue > 0 ? Math.round((top5Sum / inBinderValue) * 100) : 0;
     const concBadge = document.getElementById('bstats-concentration-badge');
     if (concBadge) concBadge.textContent = `Top 5: ${top5SharePct}% of Value`;
 
@@ -589,7 +585,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (priceTiersEl) {
       priceTiersEl.innerHTML = '';
       priceTiers.forEach(t => {
-        const valPct = totalOwnedValue > 0 ? Math.round((t.value / totalOwnedValue) * 100) : 0;
+        const valPct = inBinderValue > 0 ? Math.round((t.value / inBinderValue) * 100) : 0;
         const row = document.createElement('div');
         row.className = 'type-stat-row';
         row.innerHTML = `
@@ -608,10 +604,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (topCardsEl) {
       topCardsEl.innerHTML = '';
       if (top5List.length === 0) {
-        topCardsEl.innerHTML = '<div style="font-size: 0.78rem; color: var(--md-sys-color-on-surface-variant);">No cards in this container yet.</div>';
+        topCardsEl.innerHTML = '<div style="font-size: 0.78rem; color: var(--md-sys-color-on-surface-variant);">No cards currently stored in this container.</div>';
       } else {
         top5List.forEach((entry, idx) => {
-          const share = totalOwnedValue > 0 ? Math.round((entry.lineTotalVal / totalOwnedValue) * 100) : 0;
+          const share = inBinderValue > 0 ? Math.round((entry.lineBinderVal / inBinderValue) * 100) : 0;
           const liveSrc = window.Scryfall ? window.Scryfall.getLiveImageUrl(entry.card, true) : (entry.card.art_crop_url || entry.card.image_url);
           const initSrc = window.Scryfall ? window.Scryfall.getInitialSrc(entry.card, true) : (entry.card.art_crop_url || entry.card.image_url);
 
@@ -623,7 +619,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="analytics-top-info">
               <div class="analytics-top-name">${entry.card.name}</div>
               <div class="analytics-top-meta">
-                <span>${entry.totalOwned}x ${fmtMoney(entry.unitPrice)}</span>
+                <span>${entry.inBinderCount}x ${fmtMoney(entry.unitPrice)}</span>
                 <span>·</span>
                 <span>${entry.card.set_code || 'MTG'}</span>
                 <span>·</span>
@@ -633,7 +629,7 @@ document.addEventListener('DOMContentLoaded', () => {
               </div>
             </div>
             <div class="analytics-top-price">
-              <span class="analytics-top-price-total">${fmtMoney(entry.lineTotalVal)}</span>
+              <span class="analytics-top-price-total">${fmtMoney(entry.lineBinderVal)}</span>
               <span class="analytics-top-price-sub">${share}% share</span>
             </div>
           `;
@@ -696,7 +692,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    // ---- TAB 3: PHYSICAL STATUS & CHECKED-OUT TRACKER ----
+    // ---- TAB 3: PHYSICAL LOCATION (STORED IN BINDERS VS. MOVED TO DECKS) ----
     const availBarEl = document.getElementById('bstats-availability-bar');
     if (availBarEl) {
       const presentPct = totalOwnedCopies > 0 ? Math.round((inBinderCopies / totalOwnedCopies) * 100) : 100;
@@ -710,11 +706,11 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="analytics-split-labels">
             <span class="analytics-split-stat">
               <span class="type-stat-dot" style="background: #62D9D0;"></span>
-              Available in Binder: <b>${inBinderCopies} (${presentPct}%)</b> · ${fmtMoney(inBinderValue)}
+              Stored in ${isAll ? 'Binders' : 'Binder'}: <b>${inBinderCopies} (${presentPct}%)</b> · ${fmtMoney(inBinderValue)}
             </span>
             <span class="analytics-split-stat">
               <span class="type-stat-dot" style="background: #ffb74d;"></span>
-              Checked Out to Decks: <b>${inDecksCopies} (${outPct}%)</b> · ${fmtMoney(inDecksValue)}
+              Moved to Decks (not in binder): <b>${inDecksCopies} (${outPct}%)</b> · ${fmtMoney(inDecksValue)}
             </span>
           </div>
         </div>
@@ -725,7 +721,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (checkedOutListEl) {
       checkedOutListEl.innerHTML = '';
       if (checkedOutCards.length === 0) {
-        checkedOutListEl.innerHTML = '<div style="font-size: 0.75rem; color: var(--md-sys-color-on-surface-variant); padding-top: 4px;">All cards from this container are currently physically stored in the binder.</div>';
+        checkedOutListEl.innerHTML = '<div style="font-size: 0.75rem; color: var(--md-sys-color-on-surface-variant); padding-top: 4px;">All owned copies from this container are physically stored in the binder.</div>';
       } else {
         const listWrap = document.createElement('div');
         listWrap.className = 'checked-out-tracker-list';
@@ -745,12 +741,19 @@ document.addEventListener('DOMContentLoaded', () => {
             row.innerHTML = `
               <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0;">
                 <span style="font-weight: 700; color: var(--md-sys-color-on-surface); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${item.card.name}</span>
-                <span style="font-size: 0.68rem; color: var(--md-sys-color-on-surface-variant);">${item.inDecksCount}x checked out · ${fmtMoney(item.lineDeckVal)}</span>
+                <span style="font-size: 0.68rem; color: var(--md-sys-color-on-surface-variant);">${item.inDecksCount}x in decks (removed from binder) · ${fmtMoney(item.lineDeckVal)}</span>
               </div>
-              <div style="display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end;">
+              <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end;">
                 ${deckBadges}
+                <button type="button" class="m3-btn-outlined btn-bstats-return" style="height: 24px; padding: 0 8px; font-size: 0.68rem;">Return 1x</button>
               </div>
             `;
+            row.querySelector('.btn-bstats-return')?.addEventListener('click', (e) => {
+              e.stopPropagation();
+              if (window.returnCardCopyFromDeck) {
+                window.returnCardCopyFromDeck(item.card.id);
+              }
+            });
             row.addEventListener('click', () => {
               binderStatsScrim?.classList.remove('open');
               if (window.openCardInspector) window.openCardInspector(item.card);
@@ -766,7 +769,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (condGrid) {
       condGrid.innerHTML = '';
       Object.values(condBuckets).forEach(cb => {
-        const pct = totalOwnedCopies > 0 ? Math.round((cb.count / totalOwnedCopies) * 100) : 0;
+        const pct = inBinderCopies > 0 ? Math.round((cb.count / inBinderCopies) * 100) : 0;
         const row = document.createElement('div');
         row.className = 'type-stat-row';
         row.innerHTML = `
@@ -884,4 +887,9 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   window.openBinderStatsModal = renderBinderAnalytics;
+  window.refreshBinderStatsIfOpen = function() {
+    if (binderStatsScrim?.classList.contains('open')) {
+      renderBinderAnalytics(currentScopeId);
+    }
+  };
 });
