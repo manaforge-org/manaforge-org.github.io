@@ -93,11 +93,10 @@
   box-shadow: 0 0 6px rgba(255, 152, 0, 0.6);
 }
 
-/* --- Mobile Header Optimization --- */
+/* --- Mobile Header Optimization (Hide global AppBar on mobile; utilities live on Homepage) --- */
 .mobile-mode .flutter-app-bar,
 .flutter-screen-wrapper.mobile-mode .flutter-app-bar {
-  height: 56px;
-  padding: 0 12px;
+  display: none !important;
 }
 
 .mobile-mode .app-bar-leading,
@@ -169,10 +168,15 @@
   height: 8px;
 }
 
+@media (max-width: 768px) {
+  .flutter-app-bar {
+    display: none !important;
+  }
+}
+
 @media (max-width: 600px) {
   .flutter-app-bar {
-    height: 56px;
-    padding: 0 12px;
+    display: none !important;
   }
   .app-bar-leading {
     gap: 8px;

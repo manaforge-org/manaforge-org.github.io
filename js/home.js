@@ -239,7 +239,24 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   document.getElementById('home-action-trade')?.addEventListener('click', () => {
-    document.getElementById('btn-open-trade-calc')?.click();
+    if (window.openTradeModal) window.openTradeModal();
+    else document.getElementById('btn-open-trade-calc')?.click();
+  });
+
+  // Homepage Mobile Utility Buttons (Trade, Portfolio, Sync)
+  document.getElementById('home-btn-trade')?.addEventListener('click', () => {
+    if (window.openTradeModal) window.openTradeModal();
+    else document.getElementById('btn-open-trade-calc')?.click();
+  });
+
+  document.getElementById('home-btn-portfolio')?.addEventListener('click', () => {
+    if (window.openPortfolioModal) window.openPortfolioModal();
+    else document.getElementById('btn-open-portfolio')?.click();
+  });
+
+  document.getElementById('home-btn-powersync')?.addEventListener('click', () => {
+    if (window.openPowerSyncModal) window.openPowerSyncModal();
+    else document.getElementById('btn-powersync-status')?.click();
   });
 
   // Section "View all" Links

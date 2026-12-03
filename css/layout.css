@@ -750,17 +750,17 @@ body.mobile-mode.landscape-mode .mobile-status-bar {
   }
 }
 
-/* Compact Flutter App Bar in landscape mode */
+/* Hide Flutter App Bar on mobile (portrait & landscape) - bottom nav + homepage utilities replace it */
+.flutter-screen-wrapper.mobile-mode .flutter-app-bar,
+body.mobile-mode .flutter-app-bar,
 .flutter-screen-wrapper.mobile-mode.landscape-mode .flutter-app-bar,
 body.mobile-mode.landscape-mode .flutter-app-bar {
-  height: 40px !important;
-  padding: 0 12px !important;
+  display: none !important;
 }
 
-@media (orientation: landscape) and (max-height: 550px) {
-  .mobile-mode .flutter-app-bar {
-    height: 40px !important;
-    padding: 0 12px !important;
+@media (max-width: 768px), (orientation: landscape) and (max-height: 550px) {
+  .flutter-app-bar {
+    display: none !important;
   }
 }
 

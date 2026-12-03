@@ -27,10 +27,47 @@
   gap: 14px;
 }
 
+.home-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
 .home-hero-heading {
   display: flex;
   align-items: center;
   gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.home-mobile-utilities {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.home-mobile-utilities .app-bar-pill-btn,
+.home-mobile-utilities .powersync-status-pill {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  padding: 0;
+  border-radius: 50%;
+  justify-content: center;
+  gap: 0;
+}
+
+.home-mobile-utilities .app-bar-pill-btn span,
+.home-mobile-utilities .powersync-status-pill .sync-label {
+  display: none;
+}
+
+.home-mobile-utilities .powersync-status-pill .sync-dot {
+  width: 8px;
+  height: 8px;
 }
 
 .home-hero-logo {
@@ -407,7 +444,20 @@
 
 .mobile-mode .home-hero-subtitle,
 .flutter-screen-wrapper.mobile-mode .home-hero-subtitle {
-  font-size: 0.74rem !important;
+  font-size: 0.72rem !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mobile-mode .home-mobile-utilities,
+.flutter-screen-wrapper.mobile-mode .home-mobile-utilities {
+  display: flex !important;
+}
+
+.mobile-mode #home-action-trade,
+.flutter-screen-wrapper.mobile-mode #home-action-trade {
+  display: none !important;
 }
 
 .mobile-mode .home-search-input,
@@ -482,6 +532,15 @@ body.mobile-mode.landscape-mode .home-decks-grid,
 .flutter-screen-wrapper.mobile-mode.landscape-mode .home-binders-grid,
 body.mobile-mode.landscape-mode .home-binders-grid {
   grid-template-columns: repeat(2, 1fr) !important;
+}
+
+@media (max-width: 768px), (orientation: landscape) and (max-height: 550px) {
+  .home-mobile-utilities {
+    display: flex !important;
+  }
+  #home-action-trade {
+    display: none !important;
+  }
 }
 
 @media (max-width: 600px) {

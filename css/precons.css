@@ -63,9 +63,8 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
-  padding: 16px;
-  overflow-y: auto;
-  flex: 1;
+  padding: 4px 0 36px 0;
+  overflow: visible;
 }
 
 .precon-set-section {
@@ -409,8 +408,33 @@
 /* Categorized Precon Card List */
 .precon-card-list-container {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
-  padding: 16px;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px 16px 36px 16px;
+}
+
+.mobile-mode .precon-viewer-screen,
+.flutter-screen-wrapper.mobile-mode .precon-viewer-screen {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mobile-mode .precon-card-list-container,
+.flutter-screen-wrapper.mobile-mode .precon-card-list-container {
+  overflow: visible;
+  flex: 0 0 auto;
+}
+
+@media (max-width: 650px) {
+  .precon-viewer-screen {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .precon-card-list-container {
+    overflow: visible;
+    flex: 0 0 auto;
+  }
 }
 
 .precon-category-section {

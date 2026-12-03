@@ -6,7 +6,12 @@
   flex: 1;
   display: flex;
   flex-direction: column;
+  height: 100%;
+  min-height: 0;
   overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
   padding: 18px 24px;
   background: var(--md-sys-color-surface);
 }
@@ -50,6 +55,7 @@
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
+  margin-bottom: 16px;
 }
 
 .decks-search-box {
@@ -93,6 +99,7 @@
   gap: 6px;
   overflow-x: auto;
   padding: 2px 0;
+  touch-action: pan-x pan-y;
 }
 
 .decks-format-chip {
@@ -127,7 +134,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
   gap: 18px;
-  padding-bottom: 24px;
+  padding-bottom: 36px;
 }
 
 .m3-deck-card {
@@ -363,6 +370,17 @@
 }
 
 /* Responsive adjustments */
+.mobile-mode .decks-overview-screen,
+.flutter-screen-wrapper.mobile-mode .decks-overview-screen {
+  padding: 12px;
+}
+
+.mobile-mode .decks-catalog-grid,
+.flutter-screen-wrapper.mobile-mode .decks-catalog-grid {
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
 @media (max-width: 600px) {
   .decks-overview-screen {
     padding: 12px;

@@ -479,6 +479,7 @@ body.mobile-mode.landscape-mode .deck-builder-header,
   overflow: hidden;
   position: relative;
   min-width: 0;
+  min-height: 0;
 }
 
 /* Material 3 Dialog (Custom Categories & Confirmations) */

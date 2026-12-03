@@ -8,21 +8,21 @@
   }
 
   function updateSyncPillUI() {
-    const pill = document.getElementById('btn-powersync-status');
-    const label = document.getElementById('powersync-status-label');
-    if (!pill || !label) return;
+    const pills = [
+      { pill: document.getElementById('btn-powersync-status'), label: document.getElementById('powersync-status-label') },
+      { pill: document.getElementById('home-btn-powersync'), label: document.getElementById('home-powersync-label') }
+    ];
 
     const appState = getAppState();
     const status = appState?.powerSyncStatus || 'synced';
-    pill.className = `powersync-status-pill ${status}`;
+    const text = status === 'synced' ? 'Synchronized' : (status === 'syncing' ? 'Syncing Changes...' : 'Offline Mode');
 
-    if (status === 'synced') {
-      label.textContent = 'Synchronized';
-    } else if (status === 'syncing') {
-      label.textContent = 'Syncing Changes...';
-    } else {
-      label.textContent = 'Offline Mode';
-    }
+    pills.forEach(({ pill, label }) => {
+      if (!pill) return;
+      pill.className = `powersync-status-pill ${status}`;
+      pill.title = `Sync Status: ${text}`;
+      if (label) label.textContent = text;
+    });
   }
 
   function openPowerSyncModal() {
